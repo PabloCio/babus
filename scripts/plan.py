@@ -6,6 +6,7 @@ Usage :
   python3 scripts/plan.py export [SORTIE]            ecrit le JSON du tableau de bord
   python3 scripts/plan.py taches [--qui ID] [--jalon ID] [--lot L] [--statut S] [--priorite P] [--ouvertes]
   python3 scripts/plan.py prochain                   prochain jalon et ses taches ouvertes
+  python3 scripts/plan.py consignes                  regenere projet/consignes/README.md
 
 Bibliotheque standard uniquement (Python 3.11+).
 """
@@ -21,6 +22,9 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 PLAN = RACINE / "projet" / "plan.toml"
 SORTIE = RACINE / "docs" / "tableau-de-bord" / "data.json"
+CONSIGNES = RACINE / "projet" / "consignes" / "consignes.toml"
+CONSIGNES_MD = RACINE / "projet" / "consignes" / "README.md"
+PUBLICS = {"tous", "M2", "B2"}
 STATUTS = {"propose", "a-faire", "en-cours", "bloque", "fait"}
 LOTS = {"gestion", "cdc", "produit", "qualite", "exploitation", "docs", "forum", "depot"}
 STATUTS_DECISION = {"ouverte", "tranchee"}
@@ -30,6 +34,49 @@ PRIORITES = {"must", "should", "could", "wont"}
 def charger() -> dict:
     with PLAN.open("rb") as f:
         return tomllib.load(f)
+
+
+def charger_consignes() -> dict:
+    with CONSIGNES.open("rb") as f:
+        return tomllib.load(f)
+
+
+def verifier_consignes(c: dict) -> list[str]:
+    erreurs: list[str] = []
+    vus = set()
+    for s in c.get("sections", []):
+        sid = s.get("id", "?")
+        if sid in vus:
+            erreurs.append(f"consigne {sid} en double")
+        vus.add(sid)
+        for champ in ("titre", "resume", "points", "source"):
+            if not s.get(champ):
+                erreurs.append(f"consigne {sid} : champ {champ} manquant")
+        if s.get("pour") not in PUBLICS:
+            erreurs.append(f"consigne {sid} : pour {s.get('pour')!r} hors de {sorted(PUBLICS)}")
+    if CONSIGNES_MD.read_text(encoding="utf-8") != consignes_md(c):
+        erreurs.append("projet/consignes/README.md n'est plus a jour : lancer `python3 scripts/plan.py consignes`")
+    return erreurs
+
+
+def consignes_md(c: dict) -> str:
+    m = c["meta"]
+    lignes = [
+        f"# {m['titre']}", "",
+        "<!-- Fichier genere par `python3 scripts/plan.py consignes` depuis consignes.toml : ne pas le modifier a la main. -->", "",
+        "Synthèse rédigée par l'équipe. Elle s'affiche aussi dans l'espace « Consignes » du "
+        "[tableau de bord](https://pablocio.github.io/babus/tableau-de-bord/#consignes). "
+        "Pour la modifier : [`consignes.toml`](consignes.toml).", "",
+        "Documents d'origine, hors dépôt (dossier `sources/`, ignoré par git), téléchargeables dans OpenInov : "
+        + " ; ".join(m["documents"]) + ".", "",
+        "## À retenir", "",
+        *[f"- {x}" for x in m["a_retenir"]], "",
+    ]
+    for s in c["sections"]:
+        pour = "" if s["pour"] == "tous" else f" ({s['pour']})"
+        lignes += [f"## {s['titre']}{pour}", "", f"**{s['resume']}**", "",
+                   *[f"- {x}" for x in s["points"]], "", f"Source : {s['source']}.", ""]
+    return "\n".join(lignes)
 
 
 def verifier(plan: dict) -> list[str]:
@@ -99,6 +146,7 @@ def exporter(plan: dict) -> dict:
         "taches": taches,
         "rendus": plan.get("rendus", []),
         "decisions": plan.get("decisions", []),
+        "consignes": charger_consignes(),
     }
 
 
@@ -122,10 +170,17 @@ def main() -> int:
     ta.add_argument("--lot", choices=sorted(LOTS))
     ta.add_argument("--ouvertes", action="store_true", help="exclut les taches faites")
     sub.add_parser("prochain")
+    sub.add_parser("consignes")
     args = ap.parse_args()
 
+    if args.cmd == "consignes":
+        c = charger_consignes()
+        CONSIGNES_MD.write_text(consignes_md(c), encoding="utf-8")
+        print(f"ecrit : {CONSIGNES_MD.relative_to(RACINE)}")
+        return 0
+
     plan = charger()
-    erreurs = verifier(plan)
+    erreurs = verifier(plan) + verifier_consignes(charger_consignes())
     if erreurs:
         print("plan.toml invalide :", *erreurs, sep="\n  - ", file=sys.stderr)
         return 1

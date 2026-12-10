@@ -24,7 +24,7 @@ OBLIGATOIRES = [
     "docs/gouvernance/README.md", "docs/contexte/README.md", "docs/sessions/README.md",
     "docs/validation/README.md",
     # --- Suivi ---
-    "projet/plan.toml",
+    "projet/plan.toml", "projet/consignes/consignes.toml",
 ]
 IGNORES = {"node_modules", ".git", "site", "archives", "sources"}
 LIEN = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")

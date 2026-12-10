@@ -44,13 +44,6 @@ niveau = "M2"
 github = ""
 
 [[equipe]]
-id = "khalid"
-nom = "Khalid"
-roles = ["Infra"]
-niveau = "M2"
-github = ""
-
-[[equipe]]
 id = "rayane"
 nom = "Rayane"
 roles = ["à définir"]
@@ -894,7 +887,7 @@ decision = ""
 id = "Q2"
 question = "Qui est M2, qui est B2 ? Y a-t-il des nouveaux arrivants ?"
 statut = "tranchee"
-decision = "M2 : Pablo, Jérémy, Adil, Khalid. B2 : Rayane (2026-12-10)."
+decision = "Équipe de 4. M2 : Pablo, Jérémy, Adil. B2 : Rayane (2026-12-10)."
 
 [[decisions]]
 id = "Q3"
@@ -925,3 +918,9 @@ id = "Q7"
 question = "Licence du dépôt public (MIT, AGPL, CC BY-SA pour les fiches) ?"
 statut = "ouverte"
 decision = ""
+
+[[decisions]]
+id = "Q8"
+question = "Comment livrer et déployer la solution ?"
+statut = "tranchee"
+decision = "Docker Compose simple : l'archive finale est installable et testable par le jury. En local jusqu'au Forum, aucun hébergement payé pendant des mois. Pour le Forum : déploiement sur l'hébergement de notre choix, URL publique fonctionnelle (2026-12-10, ADR 002)."

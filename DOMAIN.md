@@ -21,7 +21,7 @@ Les mots du projet, à employer tels quels dans le code, l'interface et les docu
 
 | Mot | Sens |
 |---|---|
-| Innov-Lead | membre en M2 : Pablo, Jérémy, Adil, Khalid |
+| Innov-Lead | membre en M2 : Pablo, Jérémy, Adil |
 | Innov-Member | membre en B2 : Rayane, en stage du 14/12/2026 au 26/02/2027 |
 | coach | l'encadrant EPSI du sous-groupe, lecteur du tableau de bord |
 | OpenInov | la plateforme de l'école où se font les dépôts |

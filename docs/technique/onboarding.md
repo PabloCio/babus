@@ -359,7 +359,7 @@ Le POST `/fiches/upload` nécessite un token JWT. Créer un compte via `/auth/re
 **Équipe :**
 - Backend / Scrum Master : Pablo
 - Frontend : Jérémy
-- Infrastructure : Adil, Khalid, Rayane
+- Infrastructure : Adil, Rayane
 
 ---
 

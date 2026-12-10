@@ -11,9 +11,9 @@ Version finale industrialisée, avec tous ses documents et preuves, au Forum de 
 | Phase | Dates | Contenu | Jalon |
 |---|---|---|---|
 | 1 | 10/12/2026 → 04/03/2027 | CDC sur le modèle 2026-27, dépôt unique et CI, auteur des fiches, rôles et modération, maquettes. Assurée par les M2 : Rayane (B2) est en stage du 14/12 au 26/02 | dépôt D2 le 04/03, suivi N°2 le 11/03 |
-| 2 | 01/03 → 15/04/2027 | Votes, historique, recherche avancée, tests de l'API, production en ligne avec sauvegardes, premières documentations | dépôt D3 le 15/04, suivi N°3 le 22/04 |
+| 2 | 01/03 → 15/04/2027 | Votes, historique, recherche avancée, tests de l'API, installation Docker Compose reproductible, premières documentations | dépôt D3 le 15/04, suivi N°3 le 22/04 |
 | 3 | 22/04 → 02/06/2027 | Should retenus, RGPD dans l'application, audit de sécurité, tests avec de vrais utilisateurs | gel le 02/06 |
-| 4 | 02/06 → 23/06/2027 | Recette et rapport de tests, documentations finales, affiche, répétition de la démonstration | dépôt final le 16/06, Forum le 23/06 |
+| 4 | 02/06 → 23/06/2027 | Recette et rapport de tests, documentations finales, déploiement public pour le Forum (ADR 002), affiche, répétition de la démonstration | dépôt final le 16/06, Forum le 23/06 |
 
 ## Maintenant
 

@@ -5,6 +5,7 @@ Plateforme EdTech de partage de fiches de connaissances, « Wikipedia rencontre 
 Projet du Cycle d'Innovation Digitale de l'EPSI Montpellier (promotion 2427, sous-groupe 10, année M2B2 2026-27). La version finale est présentée au **Forum de l'Innovation le 23/06/2027**.
 
 - **Tableau de bord** (jalons, tâches, qui fait quoi) : https://pablocio.github.io/babus/tableau-de-bord/
+- **Consignes de l'école** (objectif, posture, rôles, évaluation, Forum) : https://pablocio.github.io/babus/tableau-de-bord/#consignes
 - **Documentation** : https://pablocio.github.io/babus/
 
 ## Organisation du dépôt
@@ -42,5 +43,5 @@ Règles de contribution : [`CONTRIBUTING.md`](CONTRIBUTING.md) ; règles des age
 
 ## Équipe
 
-Innov-Leads (M2) : Pablo (Scrum Master, backend, infra), Jérémy (frontend, UI/UX), Adil (infra, déploiement), Khalid (infra).
+Innov-Leads (M2) : Pablo (Scrum Master, backend, infra), Jérémy (frontend, UI/UX), Adil (infra, déploiement).
 Innov-Member (B2) : Rayane, en stage du 14/12/2026 au 26/02/2027.

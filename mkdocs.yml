@@ -47,11 +47,13 @@ validation:
 nav:
   - Accueil: index.md
   - Tableau de bord: tableau-de-bord/index.html
+  - Consignes: https://pablocio.github.io/babus/tableau-de-bord/#consignes
   - Projet:
       - Contexte: contexte/README.md
       - Gouvernance: gouvernance/README.md
       - Décisions: decisions/README.md
       - ADR 001, GitHub: decisions/001-github-depot-unique.md
+      - ADR 002, déploiement: decisions/002-docker-compose-deploiement-forum.md
       - Comptes rendus: sessions/README.md
       - Preuves de recette: validation/README.md
       - Structure du dépôt: template-depot.md
