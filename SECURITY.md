@@ -20,7 +20,6 @@ Signaler une faille : en message privé à un membre de l'équipe, jamais dans u
 
 Chacune a sa tâche dans [`projet/plan.toml`](projet/plan.toml).
 
-- **Dépôt anonyme** : `POST /api/fiches/upload` n'exige pas de compte. Seule l'extension est contrôlée, ni la taille ni le type réel (T71).
 - **Pas d'auteur** : une fiche n'est pas rattachée à qui l'a déposée, donc aucun contrôle de propriété (T28).
 - **Clé de signature** : sans `SECRET_KEY`, le code retombe sur une valeur connue écrite dans le dépôt. Une variable vide dans `.env` signe les jetons avec une clé vide (T74).
 - **CORS** : `compose.prod.yaml` fixe `ALLOWED_ORIGINS` à `*` (T74).

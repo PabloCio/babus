@@ -5,6 +5,11 @@
 	encode gzip
 
 	# Routes de l'API → backend FastAPI
+	# Dépôt de fiches : 20 Mo côté API, marge pour l'enveloppe multipart
+	request_body /fiches/upload {
+		max_size 21MB
+	}
+
 	@api {
 		path /auth* /fiches* /search* /favoris* /admin* /uploads* /docs /redoc /openapi.json
 	}
