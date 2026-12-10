@@ -255,7 +255,7 @@ Upload une nouvelle fiche avec ses métadonnées et son fichier.
 | `titre` | `string` | ✅ | Titre de la fiche |
 | `description` | `string` | ✅ | Description courte |
 | `tags` | `string` | ❌ | Tags séparés par des virgules (ex: `"Linux,DevOps"`) |
-| `file` | `file` | ✅ | Fichier à uploader (PDF, .md, .txt) |
+| `file` | `file` | ✅ | Fichier à uploader (PDF, .md, .txt), 20 Mo maximum |
 
 > Le fichier est sauvegardé sous un nom UUID unique. Le nom original est conservé dans `original_filename`.
 
@@ -275,8 +275,9 @@ curl -X POST http://localhost:9000/fiches/upload \
 
 | Code | Description |
 |---|---|
-| `400 Bad Request` | Format de fichier non supporté |
+| `400 Bad Request` | Format non supporté, fichier vide ou contenu différent de l'extension |
 | `401 Unauthorized` | Token absent ou invalide |
+| `413 Payload Too Large` | Fichier de plus de 20 Mo |
 
 **Formats acceptés :** `.pdf`, `.md`, `.txt`
 

@@ -127,7 +127,10 @@
         </div>
       </div>
 
-      <button type="submit" :disabled="loading" class="btn-primary w-full justify-center py-3 disabled:opacity-50">
+      <p v-if="!isAuthenticated" class="text-sm text-center text-text-secondary">
+        <RouterLink to="/login" class="text-accent underline">Connecte-toi</RouterLink> pour déposer une fiche.
+      </p>
+      <button type="submit" :disabled="loading || !isAuthenticated" class="btn-primary w-full justify-center py-3 disabled:opacity-50">
         <svg v-if="loading" class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
           <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v8z"/>
@@ -140,6 +143,12 @@
 
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue'
+import { useAuth } from '../composables/useAuth'
+import { useToast } from '../composables/useToast'
+
+const MAX_UPLOAD_MB = 20
+const { isAuthenticated, authHeaders } = useAuth()
+const toast = useToast()
 
 const PREDEFINED_TAGS = ['Réseau', 'Linux', 'Sécurité', 'DevOps', 'Système']
 const tagSuggestions = ref([])
@@ -200,7 +209,11 @@ function clearFile() {
 }
 
 async function submit() {
-  if (!form.file) return
+  if (!form.file || !isAuthenticated.value) return
+  if (form.file.size > MAX_UPLOAD_MB * 1024 * 1024) {
+    toast.error(`Fichier trop volumineux (${MAX_UPLOAD_MB} Mo maximum)`)
+    return
+  }
   loading.value = true
   uploadProgress.value = 0
   const allTags = [...form.tags, ...customTags.value]
@@ -210,19 +223,31 @@ async function submit() {
   fd.append('tags', allTags.join(','))
   fd.append('file', form.file)
 
-  await new Promise((resolve, reject) => {
-    const xhr = new XMLHttpRequest()
-    xhr.open('POST', '/fiches/upload')
-    xhr.upload.onprogress = (e) => {
-      if (e.lengthComputable) uploadProgress.value = Math.round((e.loaded / e.total) * 100)
-    }
-    xhr.onload = () => xhr.status < 300 ? resolve() : reject(new Error(xhr.statusText))
-    xhr.onerror = () => reject(new Error('Erreur réseau'))
-    xhr.send(fd)
-  })
+  try {
+    await new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest()
+      xhr.open('POST', '/fiches/upload')
+      Object.entries(authHeaders()).forEach(([k, v]) => xhr.setRequestHeader(k, v))
+      xhr.upload.onprogress = (e) => {
+        if (e.lengthComputable) uploadProgress.value = Math.round((e.loaded / e.total) * 100)
+      }
+      xhr.onload = () => {
+        if (xhr.status < 300) return resolve()
+        let detail
+        try { detail = JSON.parse(xhr.responseText).detail } catch {}
+        reject(new Error(typeof detail === 'string' ? detail : `Erreur ${xhr.status}`))
+      }
+      xhr.onerror = () => reject(new Error('Erreur réseau'))
+      xhr.send(fd)
+    })
+  } catch (e) {
+    toast.error(e.message)
+    return
+  } finally {
+    loading.value = false
+    uploadProgress.value = 0
+  }
 
-  loading.value = false
-  uploadProgress.value = 0
   success.value = true
   Object.assign(form, { titre: '', description: '', tags: [], file: null })
   customTags.value = []

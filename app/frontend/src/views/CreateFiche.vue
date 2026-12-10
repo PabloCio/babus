@@ -7,6 +7,9 @@
         <div>
           <h1 class="text-xl font-bold text-text-primary">{{ isEditMode ? 'Modifier la fiche' : 'Créer une fiche' }}</h1>
           <p class="text-text-secondary text-sm mt-0.5">Rédige directement en Markdown — aperçu en temps réel</p>
+          <p v-if="!isAuthenticated" class="text-sm mt-1 text-text-secondary">
+            <RouterLink to="/login" class="text-accent underline">Connecte-toi</RouterLink> pour publier.
+          </p>
         </div>
         <div class="flex items-center gap-3">
           <button @click="toggleLayout" class="btn-secondary px-3 py-2 text-sm hidden sm:flex items-center gap-2">
@@ -106,7 +109,7 @@ import DOMPurify from 'dompurify'
 import { useAuth } from '../composables/useAuth'
 
 const router = useRouter()
-const { authHeaders } = useAuth()
+const { authHeaders, isAuthenticated } = useAuth()
 
 // Éditeur en création uniquement : le backend (socle scaffold) n'expose pas
 // d'endpoint d'édition de contenu — la gestion des fiches passe par /admin.
@@ -144,7 +147,7 @@ const error = ref('')
 const showPreview = ref(true)
 
 const canSubmit = computed(() =>
-  titre.value.trim() && description.value.trim() && content.value.trim()
+  isAuthenticated.value && titre.value.trim() && description.value.trim() && content.value.trim()
 )
 
 // Aperçu assaini (DOMPurify) — même protection XSS que la page fiche.

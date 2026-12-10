@@ -1,5 +1,5 @@
+import codecs
 import os
-import shutil
 import uuid
 from typing import List
 from typing import Optional
@@ -10,12 +10,35 @@ from sqlalchemy import text, func
 from app.database import get_db
 from app.models import Fiche, FavoriDossierFiche, Like
 from app.schemas import FicheOut, FichePatch
-from app.auth import get_current_admin
+from app.auth import get_current_admin, get_current_user
 
 router = APIRouter(prefix="/fiches", tags=["fiches"])
 
 UPLOADS_DIR = os.getenv("UPLOADS_DIR", "/uploads")
 ALLOWED_TYPES = {"pdf", "md", "txt"}
+MAX_UPLOAD_MB = 20
+
+
+def _read_checked(file: UploadFile, ext: str) -> bytes:
+    """Lit le fichier en bornant sa taille et vérifie que son contenu correspond à l'extension."""
+    limit = MAX_UPLOAD_MB * 1024 * 1024
+    data = file.file.read(limit + 1)
+    if len(data) > limit:
+        raise HTTPException(status_code=413, detail=f"Fichier trop volumineux ({MAX_UPLOAD_MB} Mo maximum)")
+    if not data:
+        raise HTTPException(status_code=400, detail="Fichier vide")
+    if ext == "pdf":
+        valid = data.startswith(b"%PDF-")
+    else:
+        # Markdown et texte : de l'UTF-8 sans octet nul (écarte les binaires renommés).
+        try:
+            codecs.decode(data, "utf-8")
+            valid = b"\x00" not in data
+        except UnicodeDecodeError:
+            valid = False
+    if not valid:
+        raise HTTPException(status_code=400, detail=f"Le contenu ne correspond pas à un fichier .{ext}")
+    return data
 
 
 @router.get("", response_model=List[FicheOut])
@@ -114,11 +137,13 @@ async def upload_fiche(
     tags: str = Form(""),  # CSV côté frontend
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
+    _=Depends(get_current_user),
 ):
     ext = file.filename.rsplit(".", 1)[-1].lower()
     if ext not in ALLOWED_TYPES:
         raise HTTPException(status_code=400, detail=f"Format non supporté : {ext}")
 
+    data = _read_checked(file, ext)
     tags_list = [t.strip() for t in tags.split(",") if t.strip()]
 
     # Nom de stockage unique (UUID) : évite l'écrasement de fiches existantes
@@ -130,7 +155,7 @@ async def upload_fiche(
     os.makedirs(UPLOADS_DIR, exist_ok=True)
     dest = os.path.join(UPLOADS_DIR, stored_name)
     with open(dest, "wb") as f:
-        shutil.copyfileobj(file.file, f)
+        f.write(data)
 
     fiche = Fiche(titre=titre, description=description, tags=tags_list,
                   filename=stored_name, original_filename=original_name, filetype=ext)
