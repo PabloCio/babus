@@ -25,6 +25,8 @@ class FicheOut(FicheBase):
     filetype: str
     views: int = 0
     created_at: datetime
+    user_id: Optional[int] = None
+    auteur: Optional[str] = None
 
     class Config:
         from_attributes = True

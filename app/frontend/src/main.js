@@ -11,6 +11,7 @@ const router = createRouter({
         { path: '/recherche', component: () => import('./views/Search.vue') },
         { path: '/upload',    component: () => import('./views/Upload.vue'), meta: { requiresAuth: true } },
         { path: '/creer',     component: () => import('./views/CreateFiche.vue'), meta: { requiresAuth: true } },
+        { path: '/mes-fiches', component: () => import('./views/MesFiches.vue'), meta: { requiresAuth: true } },
         { path: '/tags',      component: () => import('./views/Tags.vue') },
         { path: '/fiche/:id', component: () => import('./views/Fiche.vue') },
         { path: '/favoris',                component: () => import('./views/Favoris.vue') },

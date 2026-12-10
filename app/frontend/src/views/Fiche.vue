@@ -22,6 +22,7 @@
           <div>
             <h1 class="text-2xl font-bold text-text-primary">{{ fiche.titre }}</h1>
             <p class="text-text-secondary mt-1 text-sm">{{ fiche.description }}</p>
+            <p v-if="fiche.auteur" class="text-text-muted mt-1 text-xs">Par {{ fiche.auteur }}</p>
           </div>
 
           <div class="flex items-center gap-2 flex-shrink-0 mt-1">
@@ -29,8 +30,8 @@
               {{ fiche.filetype }}
             </span>
 
-            <!-- Boutons admin -->
-            <template v-if="isAdmin">
+            <!-- Boutons de l'auteur ou de l'admin -->
+            <template v-if="canEdit">
               <button @click="openEditModal" class="admin-btn admin-btn--edit" title="Modifier la fiche">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
@@ -274,6 +275,8 @@ const toast = useToast()
 const { pushFiche } = useHistory()
 
 const isAdmin = computed(() => user.value?.role === 'admin')
+// L'API refait ce contrôle : ici on ne fait qu'afficher ou masquer les boutons
+const canEdit = computed(() => isAdmin.value || (!!user.value && fiche.value?.user_id === user.value.id))
 
 const fiche = ref(null)
 const fileContent = ref('')

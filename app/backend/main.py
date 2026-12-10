@@ -313,6 +313,11 @@ async def lifespan(app: FastAPI):
         conn.execute(text(
             "ALTER TABLE fiches ADD COLUMN IF NOT EXISTS domaine VARCHAR(50)"
         ))
+        conn.execute(text(
+            "ALTER TABLE fiches ADD COLUMN IF NOT EXISTS user_id INTEGER "
+            "REFERENCES users(id) ON DELETE SET NULL"
+        ))
+        conn.execute(text("CREATE INDEX IF NOT EXISTS ix_fiches_user_id ON fiches (user_id)"))
         # Recherche insensible aux accents (unaccent) : "demo" trouve "démographie".
         conn.execute(text("CREATE EXTENSION IF NOT EXISTS unaccent"))
         conn.execute(text(

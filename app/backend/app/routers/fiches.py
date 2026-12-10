@@ -8,15 +8,25 @@ from sqlalchemy.orm import Session
 from sqlalchemy import text, func
 
 from app.database import get_db
-from app.models import Fiche, FavoriDossierFiche, Like
+from app.models import Comment, Fiche, FavoriDossierFiche, Like, User
 from app.schemas import FicheOut, FichePatch
-from app.auth import get_current_admin, get_current_user
+from app.auth import get_current_user
 
 router = APIRouter(prefix="/fiches", tags=["fiches"])
 
 UPLOADS_DIR = os.getenv("UPLOADS_DIR", "/uploads")
 ALLOWED_TYPES = {"pdf", "md", "txt"}
 MAX_UPLOAD_MB = 20
+
+
+def _get_editable(fiche_id: int, user: User, db: Session) -> Fiche:
+    """Renvoie la fiche si le membre peut la modifier : son auteur ou un admin."""
+    fiche = db.query(Fiche).filter(Fiche.id == fiche_id).first()
+    if not fiche:
+        raise HTTPException(status_code=404, detail="Fiche non trouvée")
+    if fiche.user_id != user.id and user.role != "admin":
+        raise HTTPException(status_code=403, detail="Seul l'auteur ou un administrateur peut modifier cette fiche")
+    return fiche
 
 
 def _read_checked(file: UploadFile, ext: str) -> bytes:
@@ -104,6 +114,12 @@ def list_domaines(db: Session = Depends(get_db)):
     return ordered
 
 
+# Déclarée avant /{fiche_id}, sinon « mine » serait lu comme un identifiant.
+@router.get("/mine", response_model=List[FicheOut])
+def my_fiches(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    return db.query(Fiche).filter(Fiche.user_id == user.id).order_by(Fiche.created_at.desc()).all()
+
+
 @router.get("/{fiche_id}", response_model=FicheOut)
 def get_fiche(fiche_id: int, db: Session = Depends(get_db)):
     fiche = db.query(Fiche).filter(Fiche.id == fiche_id).first()
@@ -137,7 +153,7 @@ async def upload_fiche(
     tags: str = Form(""),  # CSV côté frontend
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
-    _=Depends(get_current_user),
+    user: User = Depends(get_current_user),
 ):
     ext = file.filename.rsplit(".", 1)[-1].lower()
     if ext not in ALLOWED_TYPES:
@@ -158,7 +174,8 @@ async def upload_fiche(
         f.write(data)
 
     fiche = Fiche(titre=titre, description=description, tags=tags_list,
-                  filename=stored_name, original_filename=original_name, filetype=ext)
+                  filename=stored_name, original_filename=original_name, filetype=ext,
+                  user_id=user.id)
     db.add(fiche)
     db.commit()
     db.refresh(fiche)
@@ -175,10 +192,9 @@ async def upload_fiche(
 
 
 @router.patch("/{fiche_id}", response_model=FicheOut)
-def patch_fiche(fiche_id: int, body: FichePatch, db: Session = Depends(get_db), _=Depends(get_current_admin)):
-    fiche = db.query(Fiche).filter(Fiche.id == fiche_id).first()
-    if not fiche:
-        raise HTTPException(status_code=404, detail="Fiche non trouvée")
+def patch_fiche(fiche_id: int, body: FichePatch, db: Session = Depends(get_db),
+                user: User = Depends(get_current_user)):
+    fiche = _get_editable(fiche_id, user, db)
     if body.titre is not None:
         fiche.titre = body.titre
     if body.description is not None:
@@ -197,13 +213,13 @@ def patch_fiche(fiche_id: int, body: FichePatch, db: Session = Depends(get_db), 
 
 
 @router.delete("/{fiche_id}", status_code=204)
-def delete_fiche(fiche_id: int, db: Session = Depends(get_db), _=Depends(get_current_admin)):
-    fiche = db.query(Fiche).filter(Fiche.id == fiche_id).first()
-    if not fiche:
-        raise HTTPException(status_code=404, detail="Fiche non trouvée")
-    db.query(FavoriDossierFiche).filter(FavoriDossierFiche.fiche_id == fiche_id).delete()
+def delete_fiche(fiche_id: int, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    fiche = _get_editable(fiche_id, user, db)
+    # Les tables liées n'ont pas de suppression en cascade : on les vide d'abord.
+    for model in (FavoriDossierFiche, Comment, Like):
+        db.query(model).filter(model.fiche_id == fiche_id).delete()
     filepath = os.path.join(UPLOADS_DIR, fiche.filename)
-    if os.path.exists(filepath):
-        os.remove(filepath)
     db.delete(fiche)
     db.commit()
+    if os.path.exists(filepath):
+        os.remove(filepath)
