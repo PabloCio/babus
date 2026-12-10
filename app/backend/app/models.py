@@ -38,7 +38,7 @@ class User(Base):
     username = Column(String(100), unique=True, nullable=False, index=True)
     email = Column(String(255), unique=True, nullable=False, index=True)
     hashed_password = Column(String(255), nullable=False)
-    role = Column(String(20), nullable=False, default="standard")
+    role = Column(String(20), nullable=False, default="contributeur")
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
 
     dossiers = relationship("FavoriDossier", back_populates="user", cascade="all, delete-orphan")

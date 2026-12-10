@@ -1,6 +1,6 @@
 import re
 from datetime import datetime
-from typing import List, Optional
+from typing import List, Literal, Optional
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
 
@@ -71,6 +71,10 @@ class UserOut(BaseModel):
 
     class Config:
         from_attributes = True
+
+
+class RoleUpdate(BaseModel):
+    role: Literal["lecteur", "contributeur", "moderateur", "admin"]
 
 
 class TokenOut(BaseModel):

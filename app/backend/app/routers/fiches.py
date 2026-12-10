@@ -10,7 +10,7 @@ from sqlalchemy import text, func
 from app.database import get_db
 from app.models import Comment, Fiche, FavoriDossierFiche, Like, User
 from app.schemas import FicheOut, FichePatch
-from app.auth import get_current_user
+from app.auth import get_current_contributor, get_current_user, has_role
 
 router = APIRouter(prefix="/fiches", tags=["fiches"])
 
@@ -20,12 +20,13 @@ MAX_UPLOAD_MB = 20
 
 
 def _get_editable(fiche_id: int, user: User, db: Session) -> Fiche:
-    """Renvoie la fiche si le membre peut la modifier : son auteur ou un admin."""
+    """Renvoie la fiche si le membre peut la modifier : son auteur (contributeur) ou un modérateur."""
     fiche = db.query(Fiche).filter(Fiche.id == fiche_id).first()
     if not fiche:
         raise HTTPException(status_code=404, detail="Fiche non trouvée")
-    if fiche.user_id != user.id and user.role != "admin":
-        raise HTTPException(status_code=403, detail="Seul l'auteur ou un administrateur peut modifier cette fiche")
+    own = fiche.user_id == user.id and has_role(user, "contributeur")
+    if not own and not has_role(user, "moderateur"):
+        raise HTTPException(status_code=403, detail="Seul l'auteur ou un modérateur peut modifier cette fiche")
     return fiche
 
 
@@ -153,7 +154,7 @@ async def upload_fiche(
     tags: str = Form(""),  # CSV côté frontend
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_current_contributor),
 ):
     ext = file.filename.rsplit(".", 1)[-1].lower()
     if ext not in ALLOWED_TYPES:

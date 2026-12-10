@@ -30,7 +30,7 @@
               {{ fiche.filetype }}
             </span>
 
-            <!-- Boutons de l'auteur ou de l'admin -->
+            <!-- Boutons de l'auteur ou d'un modérateur -->
             <template v-if="canEdit">
               <button @click="openEditModal" class="admin-btn admin-btn--edit" title="Modifier la fiche">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -212,7 +212,7 @@
                 <p class="text-sm text-text-secondary leading-relaxed whitespace-pre-wrap">{{ c.contenu }}</p>
               </div>
               <button
-                v-if="isAuthenticated && (user?.id === c.user_id || isAdmin)"
+                v-if="isAuthenticated && (user?.id === c.user_id || canModerate)"
                 @click="deleteComment(c.id)"
                 class="opacity-0 group-hover:opacity-100 transition-opacity text-text-muted hover:text-red-400 flex-shrink-0 mt-0.5"
                 title="Supprimer"
@@ -270,13 +270,11 @@ import FicheCard from '../components/FicheCard.vue'
 
 const route = useRoute()
 const router = useRouter()
-const { isAuthenticated, authHeaders, user } = useAuth()
+const { isAuthenticated, canModerate, canContribute, authHeaders, user } = useAuth()
 const toast = useToast()
 const { pushFiche } = useHistory()
 
-const isAdmin = computed(() => user.value?.role === 'admin')
-// L'API refait ce contrôle : ici on ne fait qu'afficher ou masquer les boutons
-const canEdit = computed(() => isAdmin.value || (!!user.value && fiche.value?.user_id === user.value.id))
+const canEdit = computed(() => canModerate.value || (canContribute.value && fiche.value?.user_id === user.value.id))
 
 const fiche = ref(null)
 const fileContent = ref('')

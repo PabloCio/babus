@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import Comment, Fiche, Like, User
 from app.schemas import CommentCreate, CommentOut, LikeOut
-from app.auth import get_current_user, get_current_admin
+from app.auth import get_current_user, get_current_admin, has_role
 
 router = APIRouter(prefix="/fiches", tags=["comments", "likes"])
 
@@ -73,7 +73,7 @@ def delete_comment(
     ).first()
     if not comment:
         raise HTTPException(status_code=404, detail="Commentaire non trouvé")
-    if comment.user_id != current_user.id and current_user.role != "admin":
+    if comment.user_id != current_user.id and not has_role(current_user, "moderateur"):
         raise HTTPException(status_code=403, detail="Action non autorisée")
     db.delete(comment)
     db.commit()

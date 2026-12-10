@@ -137,7 +137,7 @@ Backend/
         ├── favoris.py   → GET/POST/DELETE /favoris/{fiche_id} (JWT requis)
         ├── fiches.py    → GET /fiches, GET /fiches/{id},
         │                  POST /fiches/upload (JWT requis),
-        │                  PATCH, DELETE /fiches/{id} (auteur ou admin)
+        │                  PATCH, DELETE /fiches/{id} (auteur ou modérateur)
         ├── search.py    → GET /search (full-text + filtrage tags)
         └── stats.py     → GET /stats (nb_fiches, nb_tags)
 ```

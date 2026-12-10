@@ -41,21 +41,21 @@
         <span class="sb-label">Rechercher</span>
       </RouterLink>
 
-      <RouterLink v-if="isAuthenticated" to="/upload" class="sidebar-item" title="Uploader" active-class="sidebar-item-active">
+      <RouterLink v-if="canContribute" to="/upload" class="sidebar-item" title="Uploader" active-class="sidebar-item-active">
         <svg class="nav-icon flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M12 12V4m0 0L8 8m4-4 4 4"/>
         </svg>
         <span class="sb-label">Uploader</span>
       </RouterLink>
 
-      <RouterLink v-if="isAuthenticated" to="/creer" class="sidebar-item" title="Créer une fiche" active-class="sidebar-item-active">
+      <RouterLink v-if="canContribute" to="/creer" class="sidebar-item" title="Créer une fiche" active-class="sidebar-item-active">
         <svg class="nav-icon flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
         </svg>
         <span class="sb-label">Créer une fiche</span>
       </RouterLink>
 
-      <RouterLink v-if="isAuthenticated" to="/mes-fiches" class="sidebar-item" title="Mes fiches" active-class="sidebar-item-active">
+      <RouterLink v-if="canContribute" to="/mes-fiches" class="sidebar-item" title="Mes fiches" active-class="sidebar-item-active">
         <svg class="nav-icon flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
         </svg>
@@ -245,8 +245,7 @@ import { useTheme, THEMES } from '../composables/useTheme'
 import { useHistory } from '../composables/useHistory'
 
 const { isOpen, toggle } = useSidebar()
-const { isAuthenticated, user, authHeaders, logout } = useAuth()
-const isAdmin = computed(() => user.value?.role === 'admin')
+const { isAuthenticated, isAdmin, canContribute, user, authHeaders, logout } = useAuth()
 const toast = useToast()
 const router = useRouter()
 const { theme, setTheme } = useTheme()

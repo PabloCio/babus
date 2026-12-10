@@ -4,8 +4,19 @@ import { ref, computed } from 'vue'
 const token = ref(localStorage.getItem('babus_token'))
 const user = ref(null)
 
+export const ROLE_LABELS = {
+  lecteur: 'Lecteur',
+  contributeur: 'Contributeur',
+  moderateur: 'Modérateur',
+  admin: 'Admin',
+}
+
 export function useAuth() {
   const isAuthenticated = computed(() => !!token.value)
+  // L'API refait ces contrôles : côté écran, on ne fait qu'afficher ou masquer
+  const isAdmin = computed(() => user.value?.role === 'admin')
+  const canModerate = computed(() => ['moderateur', 'admin'].includes(user.value?.role))
+  const canContribute = computed(() => ['contributeur', 'moderateur', 'admin'].includes(user.value?.role))
 
   function authHeaders() {
     return token.value ? { Authorization: `Bearer ${token.value}` } : {}
@@ -67,5 +78,5 @@ export function useAuth() {
     localStorage.removeItem('babus_token')
   }
 
-  return { user, isAuthenticated, checkAuth, login, register, logout, authHeaders }
+  return { user, isAuthenticated, isAdmin, canModerate, canContribute, checkAuth, login, register, logout, authHeaders }
 }

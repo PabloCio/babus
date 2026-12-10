@@ -171,10 +171,10 @@ def _seed_demo_users_and_engagement():
         return
     demo_users = [
         ("admin", "admin@babus.fr", demo_password, "admin"),
-        ("marie.dupont", "marie@babus.fr", demo_password, "standard"),
-        ("lucas.martin", "lucas@babus.fr", demo_password, "standard"),
-        ("sofia.lopez", "sofia@babus.fr", demo_password, "standard"),
-        ("thomas.bernard", "thomas@babus.fr", demo_password, "standard"),
+        ("marie.dupont", "marie@babus.fr", demo_password, "contributeur"),
+        ("lucas.martin", "lucas@babus.fr", demo_password, "contributeur"),
+        ("sofia.lopez", "sofia@babus.fr", demo_password, "contributeur"),
+        ("thomas.bernard", "thomas@babus.fr", demo_password, "contributeur"),
     ]
     comments_pool = [
         "Super clair, merci pour le partage !",
@@ -302,8 +302,11 @@ async def lifespan(app: FastAPI):
     # 2) Migrations idempotentes : colonnes ajoutées après coup + index.
     with engine.connect() as conn:
         conn.execute(text(
-            "ALTER TABLE users ADD COLUMN IF NOT EXISTS role VARCHAR(20) NOT NULL DEFAULT 'standard'"
+            "ALTER TABLE users ADD COLUMN IF NOT EXISTS role VARCHAR(20) NOT NULL DEFAULT 'contributeur'"
         ))
+        # Ancien rôle unique « standard » : devient « contributeur »
+        conn.execute(text("UPDATE users SET role = 'contributeur' WHERE role = 'standard'"))
+        conn.execute(text("ALTER TABLE users ALTER COLUMN role SET DEFAULT 'contributeur'"))
         conn.execute(text(
             "ALTER TABLE fiches ADD COLUMN IF NOT EXISTS views INTEGER NOT NULL DEFAULT 0"
         ))

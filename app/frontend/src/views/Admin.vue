@@ -23,6 +23,8 @@
       </RouterLink>
     </div>
 
+    <AdminUsers />
+
     <!-- KPI cards -->
     <div v-if="stats" class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
       <div class="stat-card">
@@ -204,15 +206,14 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useAuth } from '../composables/useAuth'
 import { useToast } from '../composables/useToast'
 import Pagination from '../components/Pagination.vue'
+import AdminUsers from '../components/AdminUsers.vue'
 
-const { user, authHeaders } = useAuth()
+const { isAdmin, authHeaders } = useAuth()
 const toast = useToast()
-
-const isAdmin = computed(() => user.value?.role === 'admin')
 
 const stats = ref(null)
 const fiches = ref([])

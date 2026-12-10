@@ -43,6 +43,20 @@ def get_current_user(
     return user
 
 
+# Rôles, du moins au plus permissif. Un visiteur (sans compte) n'a pas de rôle.
+ROLES = ("lecteur", "contributeur", "moderateur", "admin")
+
+
+def has_role(user: User, minimum: str) -> bool:
+    return user.role in ROLES and ROLES.index(user.role) >= ROLES.index(minimum)
+
+
+def get_current_contributor(user: User = Depends(get_current_user)) -> User:
+    if not has_role(user, "contributeur"):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Ton compte est en lecture seule")
+    return user
+
+
 def get_current_admin(user: User = Depends(get_current_user)) -> User:
     if user.role != "admin":
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Accès réservé aux administrateurs")
