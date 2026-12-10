@@ -37,7 +37,7 @@ Source : Consignes §1 ; modèle de CDC, chapitre 1 ; note pédagogique, Notatio
 
 ## Rôle des Innov-Leads (M2) (M2)
 
-**Pablo, Jérémy, Adil, Khalid : on mène le projet, on encadre Rayane, on industrialise.**
+**Pablo, Jérémy, Adil : on mène le projet, on encadre Rayane, on industrialise.**
 
 - Gérer le projet : planifier, suivre, ajuster pour tenir les délais et les objectifs.
 - Encadrer techniquement et méthodologiquement l'Innov-Member, évaluer ses progrès et lui faire des retours.

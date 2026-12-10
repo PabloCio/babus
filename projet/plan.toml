@@ -44,13 +44,6 @@ niveau = "M2"
 github = ""
 
 [[equipe]]
-id = "khalid"
-nom = "Khalid"
-roles = ["Infra"]
-niveau = "M2"
-github = ""
-
-[[equipe]]
 id = "rayane"
 nom = "Rayane"
 roles = ["à définir"]
@@ -894,7 +887,7 @@ decision = ""
 id = "Q2"
 question = "Qui est M2, qui est B2 ? Y a-t-il des nouveaux arrivants ?"
 statut = "tranchee"
-decision = "M2 : Pablo, Jérémy, Adil, Khalid. B2 : Rayane (2026-12-10)."
+decision = "Équipe de 4. M2 : Pablo, Jérémy, Adil. B2 : Rayane (2026-12-10)."
 
 [[decisions]]
 id = "Q3"

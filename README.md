@@ -43,5 +43,5 @@ Règles de contribution : [`CONTRIBUTING.md`](CONTRIBUTING.md) ; règles des age
 
 ## Équipe
 
-Innov-Leads (M2) : Pablo (Scrum Master, backend, infra), Jérémy (frontend, UI/UX), Adil (infra, déploiement), Khalid (infra).
+Innov-Leads (M2) : Pablo (Scrum Master, backend, infra), Jérémy (frontend, UI/UX), Adil (infra, déploiement).
 Innov-Member (B2) : Rayane, en stage du 14/12/2026 au 26/02/2027.

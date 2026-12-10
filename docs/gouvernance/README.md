@@ -6,7 +6,7 @@ Qui décide quoi.
 
 | Rôle | Qui | Décide |
 |---|---|---|
-| Innov-Leads (M2) | Pablo, Jérémy, Adil, Khalid | le périmètre, les priorités, la répartition, les dépôts OpenInov |
+| Innov-Leads (M2) | Pablo, Jérémy, Adil | le périmètre, les priorités, la répartition, les dépôts OpenInov |
 | Innov-Member (B2) | Rayane | ses tâches, avec les Innov-Leads ; en stage du 14/12/2026 au 26/02/2027 |
 | Scrum Master | Pablo | l'animation, le plan et ce dépôt |
 | Coach EPSI | encadrant du sous-groupe | rien dans le dépôt : il lit le tableau de bord et donne son avis aux suivis |
