@@ -28,6 +28,7 @@ navigateur ──HTTPS──> Caddy ──> frontend (Vue 3, fichiers statiques)
 | Variable | Rôle | Production |
 |---|---|---|
 | `DATABASE_URL` | connexion PostgreSQL | depuis `POSTGRES_PASSWORD` |
+| `APP_ENV` | `development` autorise les valeurs par défaut | absente (le backend refuse alors une configuration faible) |
 | `SECRET_KEY` | signature des JWT et du captcha | obligatoire, longue et aléatoire |
 | `ALLOWED_ORIGINS` | origines CORS, séparées par des virgules | le domaine public, jamais `*` |
 | `UPLOADS_DIR` | dossier des fichiers déposés | volume sauvegardé |

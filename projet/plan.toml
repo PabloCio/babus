@@ -838,7 +838,7 @@ titre = "Refuser le démarrage en production sans SECRET_KEY et restreindre ALLO
 lot = "qualite"
 jalon = "D3"
 responsables = ["adil"]
-statut = "a-faire"
+statut = "fait"
 priorite = "must"
 detail = "Une SECRET_KEY vide ou absente signe les JWT avec une clé connue ; compose.prod.yaml ouvre CORS à tous. Voir SECURITY.md."
 

@@ -6,7 +6,6 @@ pas la lire en décodant le token) + une expiration. À la vérification, on
 recalcule le hash de la réponse soumise et on compare. Stateless : survit aux
 redémarrages et fonctionne même avec plusieurs workers.
 """
-import os
 import time
 import json
 import hmac
@@ -14,7 +13,8 @@ import base64
 import random
 import hashlib
 
-SECRET_KEY = os.getenv("SECRET_KEY", "babus-secret-key-change-in-production")
+from app.config import SECRET_KEY
+
 CAPTCHA_TTL = 600  # 10 minutes
 
 
