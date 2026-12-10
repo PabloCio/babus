@@ -29,7 +29,7 @@
         Rechercher des cours
       </RouterLink>
 
-      <RouterLink to="/upload" class="btn-hero-upload">
+      <RouterLink v-if="isAuthenticated" to="/upload" class="btn-hero-upload">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M12 12V4m0 0L8 8m4-4 4 4"/>
         </svg>
@@ -41,6 +41,9 @@
 </template>
 
 <script setup>
+import { useAuth } from '../composables/useAuth'
+
+const { isAuthenticated } = useAuth()
 </script>
 
 <style scoped>

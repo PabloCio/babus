@@ -38,13 +38,14 @@
 
 <script setup>
 import { reactive, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useAuth } from '../composables/useAuth'
 import { useToast } from '../composables/useToast'
 
 const { login } = useAuth()
 const toast = useToast()
 const router = useRouter()
+const route = useRoute()
 
 const form = reactive({ email: '', password: '' })
 const loading = ref(false)
@@ -55,7 +56,9 @@ async function submit() {
   error.value = ''
   try {
     await login(form.email, form.password)
-    router.push('/')
+    // Retour à la page demandée, uniquement si c'est un chemin interne
+    const { redirect } = route.query
+    router.push(typeof redirect === 'string' && redirect.startsWith('/') ? redirect : '/')
   } catch (e) {
     error.value = e.message
     toast.error(e.message)
