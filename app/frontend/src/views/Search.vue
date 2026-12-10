@@ -86,7 +86,8 @@
 
     <div v-else-if="fiches.length === 0 && hasFilter" class="text-center py-16">
       <p class="text-text-muted text-lg">Aucune fiche trouvée.</p>
-      <p class="text-text-muted text-sm mt-1">Essaie d'autres termes ou
+      <p v-if="!isAuthenticated" class="text-text-muted text-sm mt-1">Essaie d'autres termes.</p>
+      <p v-else class="text-text-muted text-sm mt-1">Essaie d'autres termes ou
         <RouterLink to="/upload" class="text-accent-light hover:underline">uploade la première !</RouterLink>
       </p>
     </div>
@@ -107,10 +108,13 @@
 </template>
 
 <script setup>
+import { useAuth } from '../composables/useAuth'
 import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import FicheCard from '../components/FicheCard.vue'
 import Pagination from '../components/Pagination.vue'
+
+const { isAuthenticated } = useAuth()
 
 // Tags dynamiques : alimentés par /fiches/tags (tous les domaines, triés par popularité).
 const availableTags = ref([])
