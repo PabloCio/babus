@@ -20,7 +20,6 @@ Signaler une faille : en message privé à un membre de l'équipe, jamais dans u
 
 Chacune a sa tâche dans [`projet/plan.toml`](projet/plan.toml).
 
-- **Pas d'auteur** : une fiche n'est pas rattachée à qui l'a déposée, donc aucun contrôle de propriété (T28).
 - **Clé de signature** : sans `SECRET_KEY`, le code retombe sur une valeur connue écrite dans le dépôt. Une variable vide dans `.env` signe les jetons avec une clé vide (T74).
 - **CORS** : `compose.prod.yaml` fixe `ALLOWED_ORIGINS` à `*` (T74).
 - **Limiteur de tentatives** : en mémoire, remis à zéro au redémarrage. Il lit la première valeur de `X-Forwarded-For`, que le client peut forger pour le contourner.

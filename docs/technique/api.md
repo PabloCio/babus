@@ -24,7 +24,9 @@
 | `GET` | `/fiches` | — | Liste toutes les fiches |
 | `GET` | `/fiches/{id}` | — | Détail d'une fiche |
 | `POST` | `/fiches/upload` | JWT | Upload d'une nouvelle fiche |
-| `PUT` | `/fiches/{id}` | JWT | Mise à jour d'une fiche |
+| `GET` | `/fiches/mine` | JWT | Fiches déposées par le membre connecté |
+| `PATCH` | `/fiches/{id}` | JWT, auteur ou admin | Mise à jour du titre, de la description et des tags |
+| `DELETE` | `/fiches/{id}` | JWT, auteur ou admin | Suppression d'une fiche et de son fichier |
 | `GET` | `/search` | — | Recherche full-text + filtres |
 | `GET` | `/favoris` | JWT | Fiches favorites de l'utilisateur |
 | `POST` | `/favoris/{fiche_id}` | JWT | Ajouter une fiche aux favoris |
@@ -283,38 +285,36 @@ curl -X POST http://localhost:9000/fiches/upload \
 
 ---
 
-### PUT `/fiches/{id}`
+### PATCH `/fiches/{id}`
 
-Met à jour les métadonnées d'une fiche existante, avec remplacement optionnel du fichier.
+Met à jour les métadonnées d'une fiche. Le fichier n'est pas modifiable.
 
-**Auth :** JWT requis  
-**Content-Type :** `multipart/form-data`
+**Auth :** JWT, auteur de la fiche ou administrateur  
+**Content-Type :** `application/json`
 
-**Paramètres de chemin :**
+**Corps de la requête** (chaque champ est facultatif) :
 
-| Paramètre | Type | Requis | Description |
-|---|---|---|---|
-| `id` | `integer` | ✅ | Identifiant de la fiche à mettre à jour |
-
-**Corps de la requête :**
-
-| Champ | Type | Requis | Description |
-|---|---|---|---|
-| `titre` | `string` | ✅ | Nouveau titre |
-| `description` | `string` | ✅ | Nouvelle description |
-| `tags` | `string` | ❌ | Tags séparés par virgule |
-| `file` | `file` | ❌ | Nouveau fichier (si fourni, remplace l'ancien) |
-
-> Si un nouveau fichier est fourni, l'ancien fichier est supprimé du disque et remplacé par le nouveau (UUID régénéré).
+| Champ | Type | Description |
+|---|---|---|
+| `titre` | `string` | Nouveau titre |
+| `description` | `string` | Nouvelle description |
+| `tags` | `string[]` | Nouvelle liste de tags |
 
 **Réponse :** `200 OK` — Objet `FicheOut` mis à jour
 
-**Erreurs :**
+### DELETE `/fiches/{id}`
+
+Supprime la fiche, son fichier, ses commentaires, ses likes et ses favoris.
+
+**Auth :** JWT, auteur de la fiche ou administrateur  
+**Réponse :** `204 No Content`
+
+**Erreurs de PATCH et DELETE :**
 
 | Code | Description |
 |---|---|
-| `400 Bad Request` | Format de fichier non supporté |
 | `401 Unauthorized` | Token absent ou invalide |
+| `403 Forbidden` | Ni l'auteur, ni un administrateur |
 | `404 Not Found` | Fiche non trouvée |
 
 ---

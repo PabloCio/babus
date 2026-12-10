@@ -21,6 +21,14 @@ class Fiche(Base):
     views = Column(Integer, nullable=False, default=0)
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
     search_vector = Column(TSVECTOR)
+    # Auteur : le membre qui a déposé la fiche. Vide pour les fiches importées au démarrage.
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)
+
+    author = relationship("User", lazy="joined")
+
+    @property
+    def auteur(self):
+        return self.author.username if self.author else None
 
 
 class User(Base):

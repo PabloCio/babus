@@ -137,7 +137,7 @@ Backend/
         ├── favoris.py   → GET/POST/DELETE /favoris/{fiche_id} (JWT requis)
         ├── fiches.py    → GET /fiches, GET /fiches/{id},
         │                  POST /fiches/upload (JWT requis),
-        │                  PUT /fiches/{id} (JWT requis)
+        │                  PATCH, DELETE /fiches/{id} (auteur ou admin)
         ├── search.py    → GET /search (full-text + filtrage tags)
         └── stats.py     → GET /stats (nb_fiches, nb_tags)
 ```
@@ -159,7 +159,8 @@ CREATE TABLE fiches (
     original_filename VARCHAR(255),            -- Nom original du fichier uploadé
     filetype          VARCHAR(10)  NOT NULL,   -- 'pdf', 'md', 'txt'
     created_at        TIMESTAMP    DEFAULT NOW(),
-    search_vector     TSVECTOR
+    search_vector     TSVECTOR,
+    user_id           INTEGER REFERENCES users(id) ON DELETE SET NULL  -- auteur
 );
 
 CREATE INDEX idx_fiches_search ON fiches USING gin(search_vector);
