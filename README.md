@@ -5,6 +5,7 @@ Plateforme EdTech de partage de fiches de connaissances, « Wikipedia rencontre 
 Projet du Cycle d'Innovation Digitale de l'EPSI Montpellier (promotion 2427, sous-groupe 10, année M2B2 2026-27). La version finale est présentée au **Forum de l'Innovation le 23/06/2027**.
 
 - **Tableau de bord** (jalons, tâches, qui fait quoi) : https://pablocio.github.io/babus/tableau-de-bord/
+- **Consignes de l'école** (objectif, posture, rôles, évaluation, Forum) : https://pablocio.github.io/babus/tableau-de-bord/#consignes
 - **Documentation** : https://pablocio.github.io/babus/
 
 ## Organisation du dépôt

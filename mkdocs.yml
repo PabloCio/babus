@@ -47,6 +47,7 @@ validation:
 nav:
   - Accueil: index.md
   - Tableau de bord: tableau-de-bord/index.html
+  - Consignes: https://pablocio.github.io/babus/tableau-de-bord/#consignes
   - Projet:
       - Contexte: contexte/README.md
       - Gouvernance: gouvernance/README.md

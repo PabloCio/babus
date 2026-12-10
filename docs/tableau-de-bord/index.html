@@ -88,6 +88,22 @@ dialog ol{padding-left:20px;margin:8px 0}
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100vw - 32px)}
 #toast.on{opacity:1}
 footer{color:var(--muted);font-size:13px;margin-top:32px}
+.retenir{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 12px;padding:0;list-style:none}
+.retenir li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;font-weight:550}
+.cons{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;align-items:start}
+.cons details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.cons summary{cursor:pointer;list-style:none}
+.cons summary::-webkit-details-marker{display:none}
+.cons summary .n{font-weight:650;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.cons summary .n::after{content:"+";color:var(--muted);font-weight:400}
+.cons details[open] summary .n::after{content:"−"}
+.cons summary .r{color:var(--muted);font-size:14px;margin-top:4px}
+.cons ul{margin:10px 0 6px;padding-left:18px;font-size:14px}
+.cons li{margin:4px 0}
+.cons .src{font-size:12px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--ink);padding:5px 12px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
 @media (max-width:1100px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:720px){
   .board{grid-template-columns:1fr}
@@ -104,6 +120,8 @@ footer{color:var(--muted);font-size:13px;margin-top:32px}
       <p class="sub" id="pitch"></p>
     </div>
     <nav>
+      <a href="#consignes"><b>Consignes</b></a>
+      <a href="#taches">Tâches</a>
       <a href="../">Documentation</a>
       <a id="lien-plan" href="#">Source du plan</a>
       <span class="mode" id="mode"></span>
@@ -113,7 +131,24 @@ footer{color:var(--muted);font-size:13px;margin-top:32px}
 
   <div class="kpis" id="kpis"></div>
 
-  <section>
+  <section id="consignes">
+    <div class="head">
+      <h2>Consignes de l'école : ce qu'on attend de nous</h2>
+      <div class="filters">
+        <div class="seg" role="group" aria-label="Pour qui">
+          <button type="button" data-pour="tous" aria-pressed="true">Toute l'équipe</button>
+          <button type="button" data-pour="M2" aria-pressed="false">M2</button>
+          <button type="button" data-pour="B2" aria-pressed="false">B2</button>
+        </div>
+        <button class="btn" type="button" id="cons-tout">Tout déplier</button>
+      </div>
+    </div>
+    <ul class="retenir" id="retenir"></ul>
+    <div class="cons" id="cons"></div>
+    <p class="mode" id="cons-src"></p>
+  </section>
+
+  <section id="taches">
     <div class="head">
       <h2>Tâches</h2>
       <div class="filters">
@@ -252,8 +287,30 @@ function init(d) {
   $("#btn-auth").addEventListener("click", () => token ? logout() : openAuth());
   $("#form-auth").addEventListener("submit", onAuth);
   $("#form-task").addEventListener("submit", onSaveTask);
+  document.querySelectorAll("#consignes .seg button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#consignes .seg button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    drawConsignes();
+  }));
+  $("#cons-tout").addEventListener("click", () => {
+    const ds = [...document.querySelectorAll("#cons details")], ouvrir = ds.some(d => !d.open);
+    ds.forEach(d => d.open = ouvrir); $("#cons-tout").textContent = ouvrir ? "Tout replier" : "Tout déplier";
+  });
   drawAuth();
   drawAll();
+  drawConsignes();
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+}
+
+function drawConsignes() {
+  const c = D.consignes; if (!c) { $("#consignes").hidden = true; return; }
+  const pour = document.querySelector("#consignes .seg button[aria-pressed=true]").dataset.pour;
+  $("#retenir").innerHTML = c.meta.a_retenir.map(x => `<li>${esc(x)}</li>`).join("");
+  const ss = c.sections.filter(s => pour === "tous" || s.pour === "tous" || s.pour === pour);
+  $("#cons").innerHTML = ss.map(s => `<details id="c-${esc(s.id)}"><summary><div class="n"><span>${esc(s.titre)}${s.pour === "tous" ? "" : ` <span class="tag b2">${esc(s.pour)}</span>`}</span></div><div class="r">${esc(s.resume)}</div></summary>
+    <ul>${s.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul><div class="src">Source : ${esc(s.source)}</div></details>`).join("");
+  $("#cons-tout").textContent = "Tout déplier";
+  const src = repo ? `https://github.com/${repo.owner}/${repo.name}/blob/main/projet/consignes/consignes.toml` : "";
+  $("#cons-src").innerHTML = `Synthèse de l'équipe, d'après : ${esc(c.meta.documents.join(" ; "))}. Originaux dans OpenInov.${src ? ` Modifier : <a href="${src}" target="_blank" rel="noopener">projet/consignes/consignes.toml</a>.` : ""}`;
 }
 
 function drawAll() { drawKpis(); drawBoard(); drawTimeline(); drawTeam(); drawLists(); }

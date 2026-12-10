@@ -12,7 +12,7 @@ Ce fichier s'adresse aux agents (Claude Code, Codex, Copilot…) et aux humains.
 | Le vocabulaire | `DOMAIN.md` |
 | La carte du code, la configuration | `ARCHITECTURE.md` |
 | Pourquoi un choix, qui décide | `docs/decisions/`, `docs/gouvernance/` ; index complet : `docs/README.md` |
-| Ce que l'école exige | `projet/consignes/README.md` (synthèse) ; les PDF originaux restent hors dépôt |
+| Ce que l'école exige, notre posture | `projet/consignes/consignes.toml` (source, affichée dans l'espace Consignes du tableau de bord) ; `README.md` à côté est généré par `python3 scripts/plan.py consignes` ; les PDF originaux restent hors dépôt |
 | Le produit (vision, PRD, charte) | `docs/produit/` |
 | L'architecture, l'API | `docs/technique/` |
 | Déployer, exploiter | `docs/exploitation/` |
