@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+    paths-ignore: ["projet/plan.toml"]   # les deplacements du kanban ne relancent pas toute la CI
 
 permissions:
   contents: read

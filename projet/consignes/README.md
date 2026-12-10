@@ -1,6 +1,6 @@
 # Consignes du Cycle d'Innovation Digitale, M2B2 2026-27
 
-Synthèse rédigée par l'équipe. Les documents originaux de l'EPSI (consignes, note pédagogique, modèle de CDC) ne sont pas publiés : chaque membre les range dans `projet/consignes/sources/`, dossier ignoré par git. Ils se téléchargent dans OpenInov.
+Synthèse rédigée par l'équipe à partir des consignes M2B2, de la note pédagogique (v11-2026-003) et du modèle de CDC v11-2026-001. Les documents originaux de l'EPSI (consignes, note pédagogique, modèle de CDC) ne sont pas publiés : chaque membre les range dans `projet/consignes/sources/`, dossier ignoré par git. Ils se téléchargent dans OpenInov.
 
 ## L'essentiel
 
@@ -55,3 +55,7 @@ Le CDC est un fichier Word propre à l'école : il ne vit pas dans ce dépôt, m
 ## Évaluation
 
 Note annuelle : présence et participation aux suivis, respect des consignes, professionnalisme, contenu du CDC, documentations, livrable final, et notes des jurys au Forum (via le QR-code du stand). Les pondérations ne sont pas communiquées.
+
+## Consignes des années précédentes
+
+Celles de M1B1 (2025-26) ne sont pas dans ce dépôt. Elles sont dans le dossier Google Drive de l'ancien groupe, avec le CDC v5 et le logo v2. Les consignes de cette année les remplacent pour tout ce qui compte maintenant : calendrier, rendus et modèle de CDC.

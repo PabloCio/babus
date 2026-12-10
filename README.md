@@ -27,11 +27,12 @@ Frontend sur http://localhost:5173, API sur http://localhost:8000/docs. Détails
 
 ## Suivre et faire avancer le projet
 
-Tout le suivi tient dans [`projet/plan.toml`](projet/plan.toml) : jalons, tâches, responsables, rendus, décisions. Le tableau de bord le lit.
+Tout le suivi tient dans [`projet/plan.toml`](projet/plan.toml) : jalons, tâches, responsables, rendus, décisions. Le tableau de bord l'affiche en kanban, et un membre connecté peut y déplacer les cartes ou changer le responsable : chaque modification devient un commit sur ce fichier.
 
 ```bash
 python3 scripts/plan.py prochain              # le prochain jalon et ce qui reste à faire
 python3 scripts/plan.py taches --qui jeremy   # les tâches d'une personne
+python3 scripts/plan.py taches --statut propose --lot cdc   # les tâches du CDC à valider
 python3 scripts/plan.py check                 # valider le plan après une modification
 ```
 

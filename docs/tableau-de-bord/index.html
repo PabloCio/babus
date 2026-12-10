@@ -6,67 +6,90 @@
 <title>Babbus · Tableau de bord</title>
 <style>
 :root{
-  --bg:#f7f7f5;--surface:#fff;--ink:#1d1d1b;--muted:#6b6b66;--line:#e4e4df;
-  --accent:#2f5bd3;--ok:#2e7d4f;--warn:#b26a00;--bad:#c0392b;--chip:#efefea;
+  --bg:#f6f6f3;--surface:#fff;--col:#ececE7;--ink:#1d1d1b;--muted:#6b6b66;--line:#e2e2dc;
+  --accent:#2f5bd3;--ok:#2e7d4f;--warn:#a66300;--bad:#c0392b;--chip:#efefea;--drop:#dfe7fb;
 }
 @media (prefers-color-scheme:dark){:root{
-  --bg:#141413;--surface:#1d1d1b;--ink:#ecece8;--muted:#a3a39c;--line:#33332f;
-  --accent:#7b9cff;--ok:#5cc28a;--warn:#e0a040;--bad:#ef6f61;--chip:#2a2a27;
+  --bg:#131312;--surface:#1e1e1c;--col:#191917;--ink:#ecece8;--muted:#a3a39c;--line:#34342f;
+  --accent:#7b9cff;--ok:#5cc28a;--warn:#e0a040;--bad:#ef6f61;--chip:#2a2a27;--drop:#26304a;
 }}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--accent)}
-.wrap{max-width:1120px;margin:0 auto;padding:24px 16px 64px}
-header{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1360px;margin:0 auto;padding:24px 16px 64px}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
 h1{font-size:28px;margin:0;letter-spacing:-.01em}
-h2{font-size:17px;margin:0 0 12px}
-.sub{color:var(--muted);margin:4px 0 0}
-nav a{margin-left:16px;font-size:14px}
+h2{font-size:17px;margin:0}
+.sub{color:var(--muted);margin:4px 0 0;max-width:70ch}
+nav{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:6px 12px;font-size:14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
-.kpi .v{font-size:28px;font-weight:650;font-variant-numeric:tabular-nums}
+.kpi .v{font-size:26px;font-weight:650;font-variant-numeric:tabular-nums}
 .kpi .l{color:var(--muted);font-size:13px}
 .kpi.next .v{font-size:20px}
-section{margin-bottom:24px}
-.timeline{display:grid;gap:8px}
-.jal{display:grid;grid-template-columns:52px 110px 1fr 140px;gap:12px;align-items:center;padding:10px 12px;border-radius:8px}
-.jal.past{opacity:.55}
+section{margin-bottom:28px}
+.head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input[type=search],input[type=password]{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+label.chk{font-size:14px;display:flex;gap:6px;align-items:center;color:var(--muted)}
+.mode{font-size:13px;color:var(--muted)}
+.mode b{color:var(--ok)}
+.board{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:12px;align-items:start}
+.colk{background:var(--col);border-radius:10px;padding:10px;min-height:120px;border:2px solid transparent}
+.colk.over{border-color:var(--accent);background:var(--drop)}
+.colk h3{font-size:13px;font-weight:600;margin:2px 4px 10px;display:flex;justify-content:space-between;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tcard{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;cursor:pointer}
+.tcard:hover{border-color:var(--accent)}
+.tcard[draggable=true]{cursor:grab}
+.tcard.saving{opacity:.55}
+.tcard .t{font-size:14px;margin:4px 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 6px;font-size:12px;color:var(--muted);align-items:center}
+.tag{background:var(--chip);border-radius:4px;padding:0 6px;white-space:nowrap}
+.tag.b2{color:var(--accent)}
+.tag.late{color:var(--bad);font-weight:600}
+.who{margin-left:auto;font-weight:600;color:var(--ink)}
+.who.none{color:var(--warn);font-weight:500}
+.mono{font-family:ui-monospace,monospace}
+.timeline{display:grid;gap:6px}
+.jal{display:grid;grid-template-columns:52px 110px 1fr 150px;gap:12px;align-items:center;padding:8px 12px;border-radius:8px}
 .jal.current{background:var(--chip)}
-.jal .id{font-weight:650;font-family:ui-monospace,monospace}
+.jal.past{opacity:.55}
 .jal .d{color:var(--muted);font-variant-numeric:tabular-nums;font-size:14px}
-.bar{height:8px;background:var(--chip);border-radius:4px;overflow:hidden}
+.bar{height:8px;background:var(--chip);border-radius:4px;overflow:hidden;flex:1}
 .bar>i{display:block;height:100%;background:var(--ok)}
 .jal .p{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
-.jal .p .bar{flex:1}
 .prop{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:6px}
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 .team .n{font-weight:650}
-.team .r{color:var(--muted);font-size:13px}
-.team .c{margin-top:8px;font-size:13px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-select,input{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
-input{flex:1;min-width:160px}
-.table{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-weight:500;font-size:13px}
-td.mono{font-family:ui-monospace,monospace;white-space:nowrap}
-td.date{white-space:nowrap;font-variant-numeric:tabular-nums}
-.st{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;background:var(--chip);white-space:nowrap}
-.st.fait{color:var(--ok)}.st.en-cours{color:var(--accent)}.st.bloque{color:var(--bad)}
-.late td.date{color:var(--bad);font-weight:600}
-.nobody{color:var(--warn)}
+.team .r,.team .c{color:var(--muted);font-size:13px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 ul.plain{list-style:none;margin:0;padding:0}
-ul.plain li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;justify-content:space-between}
+ul.plain li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;justify-content:space-between;font-size:14px}
 ul.plain li:last-child{border-bottom:0}
+.st{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;background:var(--chip);white-space:nowrap;align-self:flex-start}
+.st.fait{color:var(--ok)}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:20px;width:min(560px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 4px;font-size:18px}
+dialog .row{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;margin:10px 0}
+dialog .row label{color:var(--muted);font-size:14px}
+dialog .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+dialog p{margin:8px 0}
+dialog ol{padding-left:20px;margin:8px 0}
+.msg{font-size:13px;margin-top:8px}
+.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100vw - 32px)}
+#toast.on{opacity:1}
 footer{color:var(--muted);font-size:13px;margin-top:32px}
-.err{color:var(--bad)}
+@media (max-width:1100px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:720px){
-  .jal{grid-template-columns:44px 1fr;}
-  .jal .d{grid-column:2}.jal .t{grid-column:1/-1}.jal .p{grid-column:1/-1}
+  .board{grid-template-columns:1fr}
+  .jal{grid-template-columns:44px 1fr}.jal .t,.jal .p{grid-column:1/-1}
   .two{grid-template-columns:1fr}
-  nav a{margin:0 16px 0 0}
 }
 </style>
 </head>
@@ -77,131 +100,336 @@ footer{color:var(--muted);font-size:13px;margin-top:32px}
       <h1 id="nom">Babbus</h1>
       <p class="sub" id="pitch"></p>
     </div>
-    <nav><a href="../">Documentation</a><a id="lien-plan" href="#">Modifier le plan</a></nav>
+    <nav>
+      <a href="../">Documentation</a>
+      <a id="lien-plan" href="#">Source du plan</a>
+      <span class="mode" id="mode"></span>
+      <button class="btn" id="btn-auth" type="button">Se connecter pour modifier</button>
+    </nav>
   </header>
 
   <div class="kpis" id="kpis"></div>
 
+  <section>
+    <div class="head">
+      <h2>Tâches</h2>
+      <div class="filters">
+        <select id="f-qui" aria-label="Responsable"></select>
+        <select id="f-jalon" aria-label="Jalon"></select>
+        <select id="f-lot" aria-label="Lot"></select>
+        <input id="f-texte" type="search" placeholder="Rechercher…" aria-label="Rechercher">
+        <label class="chk"><input type="checkbox" id="f-b2"> Faisables par un B2</label>
+      </div>
+    </div>
+    <div class="board" id="board"></div>
+  </section>
+
   <section class="card">
-    <h2>Jalons</h2>
+    <div class="head"><h2>Jalons</h2></div>
     <div class="timeline" id="timeline"></div>
   </section>
 
   <section>
-    <h2>Qui fait quoi</h2>
+    <div class="head"><h2>Qui fait quoi</h2></div>
     <div class="team" id="team"></div>
   </section>
 
-  <section class="card">
-    <h2>Tâches</h2>
-    <div class="filters">
-      <select id="f-qui" aria-label="Responsable"></select>
-      <select id="f-jalon" aria-label="Jalon"></select>
-      <select id="f-statut" aria-label="Statut">
-        <option value="ouvertes">Ouvertes</option>
-        <option value="">Toutes</option>
-        <option value="a-faire">À faire</option>
-        <option value="en-cours">En cours</option>
-        <option value="bloque">Bloquées</option>
-        <option value="fait">Faites</option>
-      </select>
-      <input id="f-texte" type="search" placeholder="Rechercher…" aria-label="Rechercher">
-    </div>
-    <div class="table"><table>
-      <thead><tr><th>ID</th><th>Tâche</th><th>Qui</th><th>Jalon</th><th>Échéance</th><th>Statut</th></tr></thead>
-      <tbody id="taches"></tbody>
-    </table></div>
-  </section>
-
   <div class="two">
-    <section class="card"><h2>Rendus OpenInov</h2><ul class="plain" id="rendus"></ul></section>
-    <section class="card"><h2>Décisions à prendre</h2><ul class="plain" id="decisions"></ul></section>
+    <section class="card"><div class="head"><h2>Rendus OpenInov</h2></div><ul class="plain" id="rendus"></ul></section>
+    <section class="card"><div class="head"><h2>Décisions à prendre</h2></div><ul class="plain" id="decisions"></ul></section>
   </div>
 
   <footer id="footer"></footer>
 </div>
+
+<dialog id="dlg-task">
+  <form method="dialog" id="form-task">
+    <h3 id="dt-titre"></h3>
+    <div class="meta" id="dt-meta"></div>
+    <p id="dt-detail"></p>
+    <div class="row"><label for="dt-statut">Statut</label><select id="dt-statut"></select></div>
+    <div class="row"><label for="dt-qui">Responsable</label><select id="dt-qui"></select></div>
+    <div class="row"><label for="dt-jalon">Jalon</label><select id="dt-jalon"></select></div>
+    <p class="msg" id="dt-msg"></p>
+    <div class="actions">
+      <a class="btn" id="dt-gh" target="_blank" rel="noopener">Voir sur GitHub</a>
+      <button class="btn" value="cancel" formnovalidate>Fermer</button>
+      <button class="btn primary" id="dt-save" value="save">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-auth">
+  <form method="dialog" id="form-auth">
+    <h3>Modifier le plan depuis cette page</h3>
+    <p>Chaque modification devient un commit sur <code>projet/plan.toml</code>, signé de votre compte GitHub. Il faut être collaborateur du dépôt et créer un jeton limité à ce seul dépôt :</p>
+    <ol>
+      <li>Ouvrir <a id="lien-token" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">la création de jeton GitHub</a> (fine-grained).</li>
+      <li>Repository access : <b>Only select repositories</b>, choisir <span class="mono" id="nom-depot"></span>.</li>
+      <li>Permissions : <b>Contents</b> en <b>Read and write</b>. Rien d'autre.</li>
+      <li>Coller le jeton ci-dessous.</li>
+    </ol>
+    <p class="mode">Le jeton reste dans ce navigateur uniquement (stockage local). « Se déconnecter » l'efface.</p>
+    <input type="password" id="auth-token" placeholder="github_pat_…" autocomplete="off" style="width:100%">
+    <p class="msg" id="auth-msg"></p>
+    <div class="actions">
+      <button class="btn" value="cancel" formnovalidate>Annuler</button>
+      <button class="btn primary" id="auth-ok" value="ok">Vérifier et enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const STATUT = {"a-faire":"À faire","en-cours":"En cours","fait":"Fait","bloque":"Bloquée"};
+const COLONNES = [["propose","Proposé"],["a-faire","À faire"],["en-cours","En cours"],["bloque","Bloqué"],["fait","Fait"]];
+const STATUT = Object.fromEntries(COLONNES);
+const LOTS = {gestion:"Gestion",cdc:"CDC",produit:"Produit",qualite:"Qualité",exploitation:"Exploitation",docs:"Documents",forum:"Forum",depot:"Dépôt"};
+const PLAN_PATH = "projet/plan.toml";
+const K_TOKEN = "babus-token", K_PENDING = "babus-pending", K_FILTRES = "babus-filtres";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = iso => new Date(iso + "T12:00:00").toLocaleDateString("fr-FR", {day:"2-digit", month:"short", year:"numeric"});
 const today = new Date().toISOString().slice(0, 10);
 const daysTo = iso => Math.round((new Date(iso + "T12:00:00") - new Date(today + "T12:00:00")) / 864e5);
+const store = {
+  get(k, def) { try { const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch { return def; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+let D, membres, jalons, repo = null, token = store.get(K_TOKEN, null), current = null;
 
-fetch("data.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(render).catch(e => {
-  $("#kpis").innerHTML = `<p class="err">Impossible de lire data.json (${esc(e.message)}). Lancer <code>python3 scripts/plan.py export</code>.</p>`;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 3200); }
+
+fetch("data.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(init).catch(e => {
+  $("#kpis").innerHTML = `<p class="msg err">Impossible de lire data.json (${esc(e.message)}). En local : <code>python3 scripts/plan.py export</code>.</p>`;
 });
 
-function render(d) {
-  const membres = Object.fromEntries(d.equipe.map(m => [m.id, m]));
-  const jalons = Object.fromEntries(d.jalons.map(j => [j.id, j]));
-  const ouvertes = d.taches.filter(t => t.statut !== "fait");
-  const retard = ouvertes.filter(t => t.echeance < today);
-  const prochain = d.jalons.find(j => j.date >= today);
-  const forum = d.jalons[d.jalons.length - 1];
-  const faites = d.taches.length - ouvertes.length;
+function init(d) {
+  D = d;
+  membres = Object.fromEntries(d.equipe.map(m => [m.id, m]));
+  jalons = Object.fromEntries(d.jalons.map(j => [j.id, j]));
+  const m = (d.projet.depot || "").match(/github\.com\/([^/]+)\/([^/#?]+)/);
+  if (m) repo = {owner: m[1], name: m[2].replace(/\.git$/, "")};
+  // Modifications enregistrées mais pas encore publiées par GitHub Pages : on les réapplique.
+  const pending = store.get(K_PENDING, {});
+  for (const [id, p] of Object.entries(pending)) {
+    if (new Date(p.at) <= new Date(d.genere_le)) { delete pending[id]; continue; }
+    const t = d.taches.find(x => x.id === id); if (t) applyLocal(t, p.changes);
+  }
+  store.set(K_PENDING, pending);
 
   $("#nom").textContent = d.projet.nom;
   $("#pitch").textContent = d.projet.objectif;
-  if (d.projet.depot) $("#lien-plan").href = d.projet.depot + "/edit/main/projet/plan.toml";
-  else $("#lien-plan").remove();
+  if (repo) { $("#lien-plan").href = `https://github.com/${repo.owner}/${repo.name}/blob/main/${PLAN_PATH}`; $("#nom-depot").textContent = `${repo.owner}/${repo.name}`; }
+  else { $("#lien-plan").remove(); $("#btn-auth").remove(); }
 
+  const opt = (v, l) => `<option value="${esc(v)}">${esc(l)}</option>`;
+  $("#f-qui").innerHTML = opt("*", "Tout le monde") + d.equipe.map(x => opt(x.id, x.nom)).join("") + opt("", "Non attribuées");
+  $("#f-jalon").innerHTML = opt("", "Tous les jalons") + d.jalons.map(j => opt(j.id, `${j.id} · ${j.titre}`)).join("");
+  $("#f-lot").innerHTML = opt("", "Tous les lots") + Object.entries(LOTS).map(([k, v]) => opt(k, v)).join("");
+  $("#dt-statut").innerHTML = COLONNES.map(([k, v]) => opt(k, v)).join("");
+  $("#dt-qui").innerHTML = opt("", "Non attribuée") + d.equipe.map(x => opt(x.id, x.nom)).join("");
+  $("#dt-jalon").innerHTML = d.jalons.map(j => opt(j.id, `${j.id} · ${j.titre} (${fmt(j.date)})`)).join("");
+  const f = store.get(K_FILTRES, {});
+  for (const [k, sel] of [["qui", "#f-qui"], ["jalon", "#f-jalon"], ["lot", "#f-lot"]]) if (f[k] !== undefined) $(sel).value = f[k];
+  $("#f-b2").checked = !!f.b2;
+  ["#f-qui", "#f-jalon", "#f-lot", "#f-texte", "#f-b2"].forEach(s => $(s).addEventListener("input", () => {
+    store.set(K_FILTRES, {qui: $("#f-qui").value, jalon: $("#f-jalon").value, lot: $("#f-lot").value, b2: $("#f-b2").checked});
+    drawBoard();
+  }));
+  $("#btn-auth").addEventListener("click", () => token ? logout() : openAuth());
+  $("#form-auth").addEventListener("submit", onAuth);
+  $("#form-task").addEventListener("submit", onSaveTask);
+  drawAuth();
+  drawAll();
+}
+
+function drawAll() { drawKpis(); drawBoard(); drawTimeline(); drawTeam(); drawLists(); }
+
+function drawKpis() {
+  const ouvertes = D.taches.filter(t => t.statut !== "fait");
+  const retard = ouvertes.filter(t => t.statut !== "propose" && t.echeance < today);
+  const prochain = D.jalons.find(j => j.date >= today);
+  const forum = D.jalons[D.jalons.length - 1];
   const nj = prochain ? daysTo(prochain.date) : null;
+  const nb = s => D.taches.filter(t => t.statut === s).length;
   $("#kpis").innerHTML = [
     prochain ? `<div class="card kpi next"><div class="v">${esc(prochain.id)} · ${nj === 0 ? "aujourd'hui" : "J-" + nj}</div><div class="l">${esc(prochain.titre)}, ${fmt(prochain.date)}${prochain.heure ? " " + esc(prochain.heure) : ""}</div></div>` : "",
     `<div class="card kpi"><div class="v">J-${daysTo(forum.date)}</div><div class="l">${esc(forum.titre)}</div></div>`,
-    `<div class="card kpi"><div class="v">${faites} / ${d.taches.length}</div><div class="l">tâches faites</div></div>`,
-    `<div class="card kpi"><div class="v" style="color:${retard.length ? "var(--bad)" : "inherit"}">${retard.length}</div><div class="l">tâches en retard</div></div>`,
-    `<div class="card kpi"><div class="v">${d.decisions.filter(x => x.statut === "ouverte").length}</div><div class="l">décisions ouvertes</div></div>`,
+    `<div class="card kpi"><div class="v">${nb("fait")} / ${D.taches.length}</div><div class="l">tâches faites</div></div>`,
+    `<div class="card kpi"><div class="v">${nb("propose")}</div><div class="l">tâches à valider</div></div>`,
+    `<div class="card kpi"><div class="v">${ouvertes.filter(t => !t.responsable).length}</div><div class="l">sans responsable</div></div>`,
+    `<div class="card kpi"><div class="v" style="color:${retard.length ? "var(--bad)" : "inherit"}">${retard.length}</div><div class="l">en retard</div></div>`,
   ].join("");
+}
 
-  $("#timeline").innerHTML = d.jalons.map(j => {
-    const ts = d.taches.filter(t => t.jalon === j.id);
-    const ok = ts.filter(t => t.statut === "fait").length;
-    const pct = ts.length ? Math.round(100 * ok / ts.length) : 0;
-    const cls = j === prochain ? "current" : (j.date < today && ok === ts.length ? "past" : "");
-    return `<div class="jal ${cls}" title="${esc(j.detail)}">
-      <span class="id">${esc(j.id)}</span>
-      <span class="d">${fmt(j.date)}</span>
-      <span class="t">${esc(j.titre)}${j.propose ? '<span class="prop">proposé</span>' : ""}</span>
-      <span class="p">${ts.length ? `<span class="bar"><i style="width:${pct}%"></i></span>${ok}/${ts.length}` : "—"}</span>
-    </div>`;
+function filtrees() {
+  const qui = $("#f-qui").value, jal = $("#f-jalon").value, lot = $("#f-lot").value, b2 = $("#f-b2").checked;
+  const q = $("#f-texte").value.trim().toLowerCase();
+  return D.taches.filter(t => (qui === "*" || (t.responsable || "") === qui) && (!jal || t.jalon === jal) &&
+    (!lot || t.lot === lot) && (!b2 || t.pour_b2) && (!q || (t.id + " " + t.titre + " " + (t.detail || "")).toLowerCase().includes(q)));
+}
+
+function drawBoard() {
+  const ts = filtrees().sort((a, b) => a.echeance.localeCompare(b.echeance) || a.id.localeCompare(b.id));
+  const edit = !!token;
+  $("#board").innerHTML = COLONNES.map(([k, label]) => {
+    const cards = ts.filter(t => t.statut === k);
+    return `<div class="colk" data-statut="${k}"><h3><span>${label}</span><span>${cards.length}</span></h3>${cards.map(t => card(t, edit)).join("")}</div>`;
   }).join("");
+  document.querySelectorAll(".tcard").forEach(el => {
+    el.addEventListener("click", () => openTask(el.dataset.id));
+    el.addEventListener("keydown", e => { if (e.key === "Enter") openTask(el.dataset.id); });
+    if (edit) el.addEventListener("dragstart", e => { e.dataTransfer.setData("text/plain", el.dataset.id); e.dataTransfer.effectAllowed = "move"; });
+  });
+  if (edit) document.querySelectorAll(".colk").forEach(col => {
+    col.addEventListener("dragover", e => { e.preventDefault(); col.classList.add("over"); });
+    col.addEventListener("dragleave", () => col.classList.remove("over"));
+    col.addEventListener("drop", e => {
+      e.preventDefault(); col.classList.remove("over");
+      const id = e.dataTransfer.getData("text/plain"), t = D.taches.find(x => x.id === id);
+      if (t && t.statut !== col.dataset.statut) save(t, {statut: col.dataset.statut});
+    });
+  });
+}
 
-  const nonAttribuees = ouvertes.filter(t => !t.responsable);
-  $("#team").innerHTML = d.equipe.map(m => {
+function card(t, edit) {
+  const m = membres[t.responsable];
+  const late = t.statut !== "fait" && t.statut !== "propose" && t.echeance < today;
+  return `<div class="tcard${t._saving ? " saving" : ""}" data-id="${esc(t.id)}" tabindex="0" ${edit ? 'draggable="true"' : ""}>
+    <div class="meta"><span class="mono">${esc(t.id)}</span><span class="tag">${esc(LOTS[t.lot] || t.lot)}</span>${t.pour_b2 ? '<span class="tag b2">B2</span>' : ""}</div>
+    <div class="t">${esc(t.titre)}</div>
+    <div class="meta"><span class="tag${late ? " late" : ""}">${esc(t.jalon)} · ${fmt(t.echeance)}${late ? " · retard" : ""}</span>
+    <span class="who${m ? "" : " none"}">${m ? esc(m.nom) : "à attribuer"}</span></div></div>`;
+}
+
+function drawTimeline() {
+  const prochain = D.jalons.find(j => j.date >= today);
+  $("#timeline").innerHTML = D.jalons.map(j => {
+    const ts = D.taches.filter(t => t.jalon === j.id), ok = ts.filter(t => t.statut === "fait").length;
+    const cls = j === prochain ? "current" : (j.date < today && ok === ts.length ? "past" : "");
+    return `<div class="jal ${cls}" title="${esc(j.detail)}"><span class="mono"><b>${esc(j.id)}</b></span><span class="d">${fmt(j.date)}</span>
+      <span class="t">${esc(j.titre)}${j.propose ? '<span class="prop">proposé</span>' : ""}</span>
+      <span class="p">${ts.length ? `<span class="bar"><i style="width:${Math.round(100 * ok / ts.length)}%"></i></span>${ok}/${ts.length}` : "—"}</span></div>`;
+  }).join("");
+}
+
+function drawTeam() {
+  const ouvertes = D.taches.filter(t => t.statut !== "fait");
+  $("#team").innerHTML = D.equipe.map(m => {
     const mes = ouvertes.filter(t => t.responsable === m.id).sort((a, b) => a.echeance.localeCompare(b.echeance));
-    const next = mes[0];
-    return `<div class="card"><div class="n">${esc(m.nom)} <span class="prop">${esc(m.niveau)}</span></div>
-      <div class="r">${esc(m.roles.join(" · "))}</div>
-      <div class="c">${mes.length} tâche(s) ouverte(s)${next ? `<br>Prochaine : <b>${esc(next.id)}</b> ${esc(next.titre)} (${fmt(next.echeance)})` : ""}</div></div>`;
-  }).join("") + (nonAttribuees.length ? `<div class="card"><div class="n nobody">Non attribuées</div><div class="c">${nonAttribuees.length} tâche(s) sans responsable : ${nonAttribuees.map(t => esc(t.id)).join(", ")}</div></div>` : "");
+    return `<div class="card"><div class="n">${esc(m.nom)} <span class="prop">${esc(m.niveau)}</span></div><div class="r">${esc(m.roles.join(" · "))}</div>
+      <div class="c" style="margin-top:6px">${mes.length} tâche(s) ouverte(s)${mes[0] ? `<br>Prochaine : <b>${esc(mes[0].id)}</b> ${esc(mes[0].titre)}` : ""}</div></div>`;
+  }).join("") + `<div class="card"><div class="n" style="color:var(--warn)">À attribuer</div><div class="c" style="margin-top:6px">${ouvertes.filter(t => !t.responsable).length} tâche(s) ouverte(s) sans responsable</div></div>`;
+}
 
-  $("#f-qui").innerHTML = `<option value="*">Tout le monde</option>` + d.equipe.map(m => `<option value="${esc(m.id)}">${esc(m.nom)}</option>`).join("") + `<option value="">Non attribuées</option>`;
-  $("#f-jalon").innerHTML = `<option value="">Tous les jalons</option>` + d.jalons.map(j => `<option value="${esc(j.id)}">${esc(j.id)} · ${esc(j.titre)}</option>`).join("");
-  const draw = () => {
-    const qui = $("#f-qui").value, jal = $("#f-jalon").value, st = $("#f-statut").value, q = $("#f-texte").value.trim().toLowerCase();
-    const rows = d.taches.filter(t =>
-      (qui === "*" || (t.responsable || "") === qui) && (!jal || t.jalon === jal) &&
-      (st === "" || (st === "ouvertes" ? t.statut !== "fait" : t.statut === st)) &&
-      (!q || (t.id + " " + t.titre).toLowerCase().includes(q))
-    ).sort((a, b) => a.echeance.localeCompare(b.echeance) || a.id.localeCompare(b.id));
-    $("#taches").innerHTML = rows.map(t => {
-      const m = membres[t.responsable];
-      const late = t.statut !== "fait" && t.echeance < today;
-      const titre = t.livrable && d.projet.depot ? `${esc(t.titre)} · <a href="${esc(d.projet.depot)}/tree/main/${esc(t.livrable)}">${esc(t.livrable)}</a>` : esc(t.titre);
-      return `<tr class="${late ? "late" : ""}"><td class="mono">${esc(t.id)}</td><td>${titre}</td>
-        <td>${m ? esc(m.nom) : '<span class="nobody">personne</span>'}</td><td class="mono">${esc(t.jalon)}</td>
-        <td class="date">${fmt(t.echeance)}${late ? " · retard" : ""}</td><td><span class="st ${esc(t.statut)}">${esc(STATUT[t.statut] || t.statut)}</span></td></tr>`;
-    }).join("") || `<tr><td colspan="6" style="color:var(--muted)">Aucune tâche.</td></tr>`;
-  };
-  ["#f-qui", "#f-jalon", "#f-statut", "#f-texte"].forEach(s => $(s).addEventListener("input", draw));
-  draw();
+function drawLists() {
+  $("#rendus").innerHTML = D.rendus.map(r => `<li><span>${esc(r.titre)}${r.obligatoire ? "" : '<span class="prop">facultatif</span>'}</span><span class="st ${esc(r.statut)}">${esc(STATUT[r.statut] || r.statut)}</span></li>`).join("");
+  $("#decisions").innerHTML = D.decisions.map(x => `<li><span><b>${esc(x.id)}</b> ${esc(x.question)}${x.decision ? `<br><span class="mode">→ ${esc(x.decision)}</span>` : ""}</span><span class="st ${x.statut === "tranchee" ? "fait" : ""}">${x.statut === "tranchee" ? "Tranchée" : "Ouverte"}</span></li>`).join("");
+  $("#footer").innerHTML = `Source unique : <code>${PLAN_PATH}</code>, publiée le ${new Date(D.genere_le).toLocaleString("fr-FR")}. Une modification met une à deux minutes à apparaître pour les autres visiteurs.`;
+}
 
-  $("#rendus").innerHTML = d.rendus.map(r => `<li><span>${esc(r.titre)}${r.obligatoire ? "" : ' <span class="prop">facultatif</span>'}</span><span class="st ${esc(r.statut)}">${esc(STATUT[r.statut] || r.statut)}</span></li>`).join("");
-  $("#decisions").innerHTML = d.decisions.map(x => `<li><span><b>${esc(x.id)}</b> ${esc(x.question)}${x.decision ? `<br><span style="color:var(--muted)">→ ${esc(x.decision)}</span>` : ""}</span><span class="st ${x.statut === "tranchee" ? "fait" : ""}">${x.statut === "tranchee" ? "Tranchée" : "Ouverte"}</span></li>`).join("");
+// --- Détail et édition d'une tâche ---
+function openTask(id) {
+  const t = D.taches.find(x => x.id === id); if (!t) return;
+  current = t;
+  $("#dt-titre").textContent = `${t.id} · ${t.titre}`;
+  $("#dt-meta").innerHTML = `<span class="tag">${esc(LOTS[t.lot] || t.lot)}</span>${t.pour_b2 ? '<span class="tag b2">faisable par un B2</span>' : ""}<span class="tag">échéance ${fmt(t.echeance)}</span>${t.livrable ? `<span class="tag">livrable : ${esc(t.livrable)}</span>` : ""}`;
+  $("#dt-detail").textContent = t.detail || "";
+  $("#dt-statut").value = t.statut; $("#dt-qui").value = t.responsable || ""; $("#dt-jalon").value = t.jalon;
+  for (const s of ["#dt-statut", "#dt-qui", "#dt-jalon"]) $(s).disabled = !token;
+  $("#dt-save").hidden = !token;
+  $("#dt-msg").className = "msg"; $("#dt-msg").textContent = token ? "" : "Lecture seule : « Se connecter pour modifier » en haut de la page.";
+  if (repo) $("#dt-gh").href = `https://github.com/${repo.owner}/${repo.name}/blob/main/${PLAN_PATH}`;
+  $("#dlg-task").showModal();
+}
 
-  $("#footer").innerHTML = `Source unique : <code>projet/plan.toml</code>. Généré le ${new Date(d.genere_le).toLocaleString("fr-FR")}.`;
+async function onSaveTask(e) {
+  if (e.submitter?.value !== "save" || !current) return;
+  e.preventDefault();
+  const changes = {};
+  if ($("#dt-statut").value !== current.statut) changes.statut = $("#dt-statut").value;
+  if ($("#dt-qui").value !== (current.responsable || "")) changes.responsable = $("#dt-qui").value;
+  if ($("#dt-jalon").value !== current.jalon) changes.jalon = $("#dt-jalon").value;
+  if (!Object.keys(changes).length) { $("#dlg-task").close(); return; }
+  $("#dt-save").disabled = true; $("#dt-msg").className = "msg"; $("#dt-msg").textContent = "Enregistrement…";
+  const ok = await save(current, changes);
+  $("#dt-save").disabled = false;
+  if (ok) $("#dlg-task").close(); else { $("#dt-msg").className = "msg err"; $("#dt-msg").textContent = save.lastError; }
+}
+
+function applyLocal(t, changes) {
+  Object.assign(t, changes);
+  if (changes.jalon && jalons[changes.jalon]) t.echeance = jalons[changes.jalon].date;
+}
+
+// --- Écriture dans projet/plan.toml via l'API GitHub ---
+const api = (path, opts = {}) => fetch(`https://api.github.com/repos/${repo.owner}/${repo.name}${path}`, {
+  ...opts, headers: {"Accept": "application/vnd.github+json", "Authorization": `Bearer ${token}`, "X-GitHub-Api-Version": "2022-11-28", ...(opts.headers || {})},
+});
+const b64decode = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), c => c.charCodeAt(0)));
+const b64encode = s => { let b = ""; for (const x of new TextEncoder().encode(s)) b += String.fromCharCode(x); return btoa(b); };
+
+function editToml(text, id, changes) {
+  const lines = text.split("\n");
+  const i = lines.findIndex((l, k) => l.trim() === `id = "${id}"` && lines[k - 1]?.trim() === "[[taches]]");
+  if (i < 0) throw new Error(`tâche ${id} introuvable dans ${PLAN_PATH}`);
+  let end = i + 1;
+  while (end < lines.length && !/^\s*(\[|#)/.test(lines[end])) end++;
+  for (const [key, val] of Object.entries(changes)) {
+    const line = `${key} = ${JSON.stringify(val)}`;
+    const k = lines.slice(i + 1, end).findIndex(l => l.startsWith(key + " ="));
+    if (k >= 0) lines[i + 1 + k] = line; else { lines.splice(i + 1, 0, line); end++; }
+  }
+  return lines.join("\n");
+}
+
+async function save(t, changes) {
+  const before = {statut: t.statut, responsable: t.responsable, jalon: t.jalon, echeance: t.echeance};
+  applyLocal(t, changes); t._saving = true; drawAll();
+  const resume = Object.entries(changes).map(([k, v]) => `${k} ${v || "aucun"}`).join(", ");
+  try {
+    for (let essai = 0; essai < 3; essai++) {
+      const r = await api(`/contents/${PLAN_PATH}?ref=main`, {cache: "no-store"});
+      if (!r.ok) throw new Error(r.status === 401 ? "jeton refusé ou expiré" : `lecture du plan impossible (HTTP ${r.status})`);
+      const f = await r.json();
+      const texte = editToml(b64decode(f.content), t.id, changes);
+      const w = await api(`/contents/${PLAN_PATH}`, {method: "PUT", body: JSON.stringify({
+        message: `chore(plan): ${t.id} ${resume}`, content: b64encode(texte), sha: f.sha, branch: "main"})});
+      if (w.ok) {
+        const p = store.get(K_PENDING, {}); p[t.id] = {changes: {...(p[t.id]?.changes || {}), ...changes}, at: new Date().toISOString()}; store.set(K_PENDING, p);
+        t._saving = false; drawAll(); toast(`${t.id} enregistrée (${resume}).`); return true;
+      }
+      if (w.status !== 409 && w.status !== 422) throw new Error(w.status === 403 || w.status === 404 ? "ce compte n'a pas le droit d'écrire dans le dépôt" : `écriture refusée (HTTP ${w.status})`);
+    }
+    throw new Error("conflit répété avec une autre modification, réessayer");
+  } catch (err) {
+    Object.assign(t, before); t._saving = false; drawAll();
+    save.lastError = `Non enregistré : ${err.message}.`; toast(save.lastError); return false;
+  }
+}
+
+// --- Connexion ---
+function drawAuth() {
+  $("#btn-auth").textContent = token ? "Se déconnecter" : "Se connecter pour modifier";
+  $("#mode").innerHTML = token ? "<b>Édition active</b> : glisser une carte ou l'ouvrir pour la modifier." : "Lecture seule.";
+}
+function openAuth() { $("#auth-token").value = ""; $("#auth-msg").textContent = ""; $("#dlg-auth").showModal(); }
+function logout() { token = null; store.del(K_TOKEN); drawAuth(); drawBoard(); toast("Jeton effacé de ce navigateur."); }
+async function onAuth(e) {
+  if (e.submitter?.value !== "ok") return;
+  e.preventDefault();
+  const candidat = $("#auth-token").value.trim(); if (!candidat) return;
+  $("#auth-ok").disabled = true; $("#auth-msg").className = "msg"; $("#auth-msg").textContent = "Vérification…";
+  try {
+    const r = await fetch(`https://api.github.com/repos/${repo.owner}/${repo.name}`, {headers: {"Accept": "application/vnd.github+json", "Authorization": `Bearer ${candidat}`}});
+    if (!r.ok) throw new Error(r.status === 401 ? "jeton invalide" : `dépôt inaccessible avec ce jeton (HTTP ${r.status})`);
+    const info = await r.json();
+    if (!info.permissions?.push) throw new Error("ce jeton ne peut pas écrire dans le dépôt (Contents : Read and write, et être collaborateur)");
+    token = candidat; store.set(K_TOKEN, token); $("#dlg-auth").close(); drawAuth(); drawBoard(); toast("Édition activée.");
+  } catch (err) { $("#auth-msg").className = "msg err"; $("#auth-msg").textContent = err.message + "."; }
+  finally { $("#auth-ok").disabled = false; }
 }
 </script>
 </body>

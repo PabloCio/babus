@@ -17,7 +17,9 @@ Ce fichier s'adresse aux agents (Claude Code, Codex, Copilot…) et aux humains.
 
 ## Prendre et terminer une tâche
 
-1. Choisir une tâche ouverte dans `projet/plan.toml`, de préférence celle du prochain jalon qui vous est attribuée.
+Statuts d'une tâche : `propose` (proposée, pas encore validée par l'équipe), `a-faire`, `en-cours`, `bloque`, `fait`. Un agent ne valide pas une tâche proposée et ne s'attribue pas une tâche : c'est l'équipe qui le fait.
+
+1. Choisir une tâche `a-faire` dans `projet/plan.toml`, de préférence celle du prochain jalon qui vous est attribuée.
 2. Passer son `statut` à `"en-cours"` dans la même branche que le travail.
 3. Travailler sur une branche `<type>/<tTT>-<sujet>`, par exemple `docs/t23-installation`. Types : `feat`, `fix`, `docs`, `chore`, `refactor`.
 4. Quand c'est fini : `statut = "fait"`, puis `python3 scripts/plan.py check`.
@@ -39,7 +41,7 @@ Conventional Commits en français : `feat(backend): ...`, `docs(livrables): ...`
 - Ajouter des supports de cours de tiers dans `app/demo-content/` : seulement des fiches écrites par l'équipe.
 - Écrire le nom de famille d'un membre de l'équipe : prénoms uniquement.
 - Déposer quoi que ce soit dans OpenInov, ou décider à la place de l'équipe d'une question listée dans `[[decisions]]`.
-- Pousser directement sur `main` : tout passe par une pull request.
+- Pousser directement sur `main` : tout passe par une pull request. Seule exception : les changements de statut, de responsable ou de jalon faits depuis le kanban du tableau de bord, qui commitent `projet/plan.toml` directement.
 
 ## Vérifier avant de proposer
 

@@ -4,7 +4,7 @@
 Usage :
   python3 scripts/plan.py check                      valide le plan (code 1 si erreur)
   python3 scripts/plan.py export [SORTIE]            ecrit le JSON du tableau de bord
-  python3 scripts/plan.py taches [--qui ID] [--jalon ID] [--statut S] [--ouvertes]
+  python3 scripts/plan.py taches [--qui ID] [--jalon ID] [--lot L] [--statut S] [--ouvertes]
   python3 scripts/plan.py prochain                   prochain jalon et ses taches ouvertes
 
 Bibliotheque standard uniquement (Python 3.11+).
@@ -21,7 +21,8 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 PLAN = RACINE / "projet" / "plan.toml"
 SORTIE = RACINE / "docs" / "tableau-de-bord" / "data.json"
-STATUTS = {"a-faire", "en-cours", "fait", "bloque"}
+STATUTS = {"propose", "a-faire", "en-cours", "bloque", "fait"}
+LOTS = {"gestion", "cdc", "produit", "qualite", "exploitation", "docs", "forum", "depot"}
 STATUTS_DECISION = {"ouverte", "tranchee"}
 
 
@@ -47,7 +48,7 @@ def verifier(plan: dict) -> list[str]:
         if tid in vues:
             erreurs.append(f"tache {tid} en double")
         vues.add(tid)
-        for champ in ("titre", "jalon", "statut"):
+        for champ in ("titre", "lot", "jalon", "statut"):
             if not t.get(champ):
                 erreurs.append(f"tache {tid} : champ {champ} manquant")
         if t.get("jalon") and t["jalon"] not in jalons:
@@ -56,6 +57,8 @@ def verifier(plan: dict) -> list[str]:
             erreurs.append(f"tache {tid} : responsable inconnu {t['responsable']!r}")
         if t.get("statut") and t["statut"] not in STATUTS:
             erreurs.append(f"tache {tid} : statut {t['statut']!r} hors de {sorted(STATUTS)}")
+        if t.get("lot") and t["lot"] not in LOTS:
+            erreurs.append(f"tache {tid} : lot {t['lot']!r} hors de {sorted(LOTS)}")
         if t.get("echeance"):
             try:
                 dt.date.fromisoformat(t["echeance"])
@@ -90,7 +93,7 @@ def exporter(plan: dict) -> dict:
 def afficher(taches: list[dict]) -> None:
     for t in taches:
         qui = t.get("responsable") or "personne"
-        print(f"{t['id']}  {t['statut']:<8}  {t['jalon']:<3}  {t['echeance']}  {qui:<8}  {t['titre']}")
+        print(f"{t['id']}  {t['statut']:<8}  {t.get('lot', ''):<12}  {t['jalon']:<3}  {t['echeance']}  {qui:<8}  {t['titre']}")
 
 
 def main() -> int:
@@ -103,6 +106,7 @@ def main() -> int:
     ta.add_argument("--qui")
     ta.add_argument("--jalon")
     ta.add_argument("--statut", choices=sorted(STATUTS))
+    ta.add_argument("--lot", choices=sorted(LOTS))
     ta.add_argument("--ouvertes", action="store_true", help="exclut les taches faites")
     sub.add_parser("prochain")
     args = ap.parse_args()
@@ -130,6 +134,8 @@ def main() -> int:
             taches = [t for t in taches if t.get("responsable", "") == args.qui]
         if args.jalon:
             taches = [t for t in taches if t["jalon"] == args.jalon]
+        if args.lot:
+            taches = [t for t in taches if t.get("lot") == args.lot]
         if args.statut:
             taches = [t for t in taches if t["statut"] == args.statut]
         if args.ouvertes:
