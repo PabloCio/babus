@@ -3,12 +3,12 @@
 > ⚠️ **Cadrage branche** — La vision produit (§1-4, §7-10) vaut pour toutes les branches.
 > L'inventaire « features en place » (§5) a été établi sur la lignée **`main`** ; sur cette
 > branche d'intégration (`dev/integration-scaffold`) le périmètre livré diffère —
-> voir [INTEGRATION_SCAFFOLD.md](INTEGRATION_SCAFFOLD.md) §3.
+> voir [INTEGRATION_SCAFFOLD.md](../archives/integration-scaffold.md) §3.
 
 > **Product Requirements Document** — Document maître produit de la plateforme Babbus.
 > Source de vérité du *quoi* et du *pourquoi*. Le *comment* technique est détaillé dans
-> [02_ARCHITECTURE.md](02_ARCHITECTURE.md) et la revue de l'existant dans
-> [06_REVIEW_TECHNIQUE.md](06_REVIEW_TECHNIQUE.md).
+> [02_ARCHITECTURE.md](../technique/architecture.md) et la revue de l'existant dans
+> [06_REVIEW_TECHNIQUE.md](../technique/revue-technique.md).
 
 | Champ | Valeur |
 |---|---|
@@ -282,4 +282,4 @@ Détail : [Scrum/ROADMAP.md](https://github.com/PabloCio/babus/blob/main/projet/
 ---
 
 *PRD maintenu par Pablo (Scrum Master · Lead Backend). À relire à chaque fin de sprint.*
-*Voir aussi : [01_VISION_PROJET.md](01_VISION_PROJET.md) · [02_ARCHITECTURE.md](02_ARCHITECTURE.md) · [03_API_REFERENCE.md](03_API_REFERENCE.md) · [06_REVIEW_TECHNIQUE.md](06_REVIEW_TECHNIQUE.md)*
+*Voir aussi : [01_VISION_PROJET.md](vision.md) · [02_ARCHITECTURE.md](../technique/architecture.md) · [03_API_REFERENCE.md](../technique/api.md) · [06_REVIEW_TECHNIQUE.md](../technique/revue-technique.md)*

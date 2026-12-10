@@ -352,8 +352,8 @@ Le POST `/fiches/upload` nécessite un token JWT. Créer un compte via `/auth/re
 | Vue.js docs | https://vuejs.org/guide |
 | TailwindCSS docs | https://tailwindcss.com/docs |
 | PostgreSQL FTS | https://www.postgresql.org/docs/current/textsearch.html |
-| Architecture | [02_ARCHITECTURE.md](02_ARCHITECTURE.md) |
-| API Reference | [03_API_REFERENCE.md](03_API_REFERENCE.md) |
+| Architecture | [02_ARCHITECTURE.md](architecture.md) |
+| API Reference | [03_API_REFERENCE.md](api.md) |
 | Backlog | [../Scrum/BACKLOG.md](https://github.com/PabloCio/babus/blob/main/projet/scrum/BACKLOG.md) |
 
 **Équipe :**

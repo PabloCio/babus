@@ -4,7 +4,7 @@
 > `dev/integration-scaffold`, l'API diffère : port backend **8000**, endpoints favoris en
 > **dossiers** (`/favoris/dossiers…`), `/admin/*`, likes & commentaires (`/fiches/{id}/like`,
 > `/comments`), pagination (`/fiches?page&limit&sort`). Référence à jour : Swagger `/docs`.
-> Voir [INTEGRATION_SCAFFOLD.md](INTEGRATION_SCAFFOLD.md) §3.
+> Voir [INTEGRATION_SCAFFOLD.md](../archives/integration-scaffold.md) §3.
 
 > **Base URL (dev) :** `http://localhost:9000`  
 > **Documentation interactive :** `http://localhost:9000/docs` (Swagger UI)  

@@ -4,7 +4,7 @@
 > (modèle favoris à plat, pas d'admin/likes/commentaires). Sur la branche d'intégration
 > `dev/integration-scaffold`, le modèle de données et les endpoints diffèrent
 > (dossiers favoris, rôles, likes, commentaires, vues) — voir
-> [INTEGRATION_SCAFFOLD.md](INTEGRATION_SCAFFOLD.md). Recalibration à prévoir.
+> [INTEGRATION_SCAFFOLD.md](../archives/integration-scaffold.md). Recalibration à prévoir.
 
 > Ce document décrit l'architecture de la plateforme Babbus : les composants, leurs interactions, et les choix techniques qui ont été faits.
 

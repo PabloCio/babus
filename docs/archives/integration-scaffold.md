@@ -76,7 +76,7 @@ Commit `fix(poc): corrections fonctionnelles — sécurité upload, recherche, X
 - Sortir `SECRET_KEY` du défaut (via `.env`).
 
 **Projet / doc**
-- **Recalibrer** [00_PRD.md](00_PRD.md) et [06_REVIEW_TECHNIQUE.md](06_REVIEW_TECHNIQUE.md) sur le code de cette branche (ils décrivent la lignée `main`).
+- **Recalibrer** [00_PRD.md](../produit/prd.md) et [06_REVIEW_TECHNIQUE.md](../technique/revue-technique.md) sur le code de cette branche (ils décrivent la lignée `main`).
 - Décider de la **stratégie de réconciliation** avec `main` (cette branche devient-elle la nouvelle référence ?).
 - Mettre à jour le backlog Scrum (features réellement livrées ici).
 

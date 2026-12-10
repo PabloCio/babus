@@ -3,11 +3,11 @@
 > ⚠️ **Cadrage branche** — Cette revue a été rédigée sur la lignée **`main`**. Sur la branche
 > d'intégration `dev/integration-scaffold` (socle = scaffold), plusieurs findings sont **déjà
 > résolus** (recherche `websearch_to_tsquery`, upload UUID + path traversal, XSS Markdown,
-> ajout de favoris via dossiers) — détail dans [INTEGRATION_SCAFFOLD.md](INTEGRATION_SCAFFOLD.md) §4.
+> ajout de favoris via dossiers) — détail dans [INTEGRATION_SCAFFOLD.md](../archives/integration-scaffold.md) §4.
 > Une recalibration complète de cette revue sur le code scaffold reste à faire.
 
 > Audit de l'existant (code + infra + doc) au **8 juin 2026**, réalisé par lecture directe du code.
-> Complète le [PRD](00_PRD.md).
+> Complète le [PRD](../produit/prd.md).
 > Objectif : état des lieux honnête, forces, dette technique et priorités avant le Forum Public (Juin 2026).
 
 **Verdict en une ligne :** POC **sain, lisible et bien structuré** pour son niveau d'ambition,
