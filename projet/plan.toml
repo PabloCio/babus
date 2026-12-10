@@ -138,7 +138,7 @@ titre = "Se connecter à OpenInov avec les identifiants 2026-27 (chaque membre)"
 lot = "gestion"
 jalon = "N1"
 responsable = ""
-statut = "a-faire"
+statut = "propose"
 
 [[taches]]
 id = "T03"
