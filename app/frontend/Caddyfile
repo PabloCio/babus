@@ -1,0 +1,21 @@
+# Caddy = point d'entrée unique (single-origin).
+# Sert le build statique du front + relaie l'API vers le backend.
+# Tout est sur la même origine → aucun problème de CORS via le tunnel.
+:80 {
+	encode gzip
+
+	# Routes de l'API → backend FastAPI
+	@api {
+		path /auth* /fiches* /search* /favoris* /admin* /uploads* /docs /redoc /openapi.json
+	}
+	handle @api {
+		reverse_proxy backend:8000
+	}
+
+	# Tout le reste → SPA Vue (fallback index.html pour le routage côté client)
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

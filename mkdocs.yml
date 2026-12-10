@@ -1,0 +1,69 @@
+site_name: Babbus
+site_description: Plateforme EdTech de partage de fiches de connaissances
+site_url: https://pablocio.github.io/babus/
+repo_url: https://github.com/PabloCio/babus
+edit_uri: edit/main/docs/
+docs_dir: docs
+
+theme:
+  name: material
+  language: fr
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - content.action.edit
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle: {icon: material/weather-night, name: Mode sombre}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle: {icon: material/weather-sunny, name: Mode clair}
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.superfences:
+      custom_fences:
+        - {name: mermaid, class: mermaid, format: !!python/name:pymdownx.superfences.fence_code_format}
+
+validation:
+  nav:
+    not_found: info
+  links:
+    not_found: warn
+    anchors: info
+    unrecognized_links: info
+
+nav:
+  - Accueil: index.md
+  - Tableau de bord: tableau-de-bord/index.html
+  - Produit:
+      - Vision: produit/vision.md
+      - PRD: produit/prd.md
+      - Charte graphique: produit/charte-graphique.md
+  - Technique:
+      - Architecture: technique/architecture.md
+      - API: technique/api.md
+      - Prise en main: technique/onboarding.md
+      - Revue technique: technique/revue-technique.md
+  - Exploitation:
+      - Déploiement local: exploitation/deploiement.md
+      - Déploiement sur VPS: exploitation/deploiement-vps.md
+  - Livrables:
+      - Documentation technique: livrables/technique.md
+      - Installation: livrables/installation.md
+      - Maintenance: livrables/maintenance.md
+      - Utilisateur: livrables/utilisateur.md
+      - Tests et recette: livrables/tests-recette.md
+      - Étude financière: livrables/etude-financiere.md
+      - Mise en production: livrables/mise-en-production.md
+  - Archives:
+      - Intégration du scaffold: archives/integration-scaffold.md
+      - Rapport d'analyse: archives/rapport-analyse.md
+      - Prompt projet: archives/prompt-projet.md
+      - Prompt InovMind: archives/prompt-inovmind.md

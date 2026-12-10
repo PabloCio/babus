@@ -1,0 +1,476 @@
+# Plan du projet Babbus : SOURCE UNIQUE des jalons, taches, livrables et decisions.
+# Le tableau de bord (docs/tableau-de-bord/) et `python3 scripts/plan.py` lisent ce fichier.
+# Pour mettre a jour une tache : changer son `statut`, puis `python3 scripts/plan.py check`.
+# Statuts : "a-faire", "en-cours", "fait", "bloque".
+
+[projet]
+nom = "Babbus"
+pitch = "Plateforme EdTech de partage de fiches de connaissances : Wikipedia rencontre Notion."
+cycle = "Cycle d'Innovation Digitale EPSI, M2B2 2026-27, promotion 2427, sous-groupe 10"
+objectif = "Présenter la version finale industrialisée, avec tous ses documents et preuves, au Forum de l'Innovation du 23/06/2027."
+consignes = "projet/consignes/README.md"
+# Adresse du depot GitHub (liens du tableau de bord). A ajuster si le nom change.
+depot = "https://github.com/PabloCio/babus"
+
+# --- Equipe ---
+# `niveau` : M2 (Innov-Lead) ou B2 (Innov-Member), a confirmer au suivi N1.
+# `github` : identifiant GitHub, a renseigner par chacun.
+
+[[equipe]]
+id = "pablo"
+nom = "Pablo"
+roles = ["Scrum Master", "Backend", "Infra"]
+niveau = "M2"
+github = "PabloCio"
+
+[[equipe]]
+id = "jeremy"
+nom = "Jeremy"
+roles = ["Frontend", "UI/UX"]
+niveau = "a-confirmer"
+github = ""
+
+[[equipe]]
+id = "adil"
+nom = "Adil"
+roles = ["Infra", "Déploiement"]
+niveau = "a-confirmer"
+github = ""
+
+[[equipe]]
+id = "khalid"
+nom = "Khalid"
+roles = ["Infra"]
+niveau = "a-confirmer"
+github = ""
+
+[[equipe]]
+id = "rayane"
+nom = "Rayane"
+roles = ["à définir"]
+niveau = "a-confirmer"
+github = ""
+
+# --- Jalons ---
+# `date` au format AAAA-MM-JJ, `heure` facultative. `propose = true` : date interne, pas imposee par l'ecole.
+
+[[jalons]]
+id = "N1"
+titre = "Lancement et suivi N1"
+date = "2026-12-10"
+heure = "09:00"
+detail = "Point projet, CDC mis à jour, ajustements d'équipe, tâches B2 à confier."
+
+[[jalons]]
+id = "B2"
+titre = "Départ en stage des B2"
+date = "2026-12-14"
+detail = "Retour le 01/03/2027 : leurs tâches sont confiees avant le départ."
+
+[[jalons]]
+id = "M3"
+titre = "V1 utilisateurs et rôles"
+date = "2027-01-31"
+propose = true
+detail = "Jalon produit interne (ancienne roadmap : janvier 2027)."
+
+[[jalons]]
+id = "D2"
+titre = "Dépôt OpenInov avant le suivi N2"
+date = "2027-03-04"
+heure = "09:00"
+detail = "CDC .docx, logo, lien outil, application, documents."
+
+[[jalons]]
+id = "N2"
+titre = "Réunion de suivi N2"
+date = "2027-03-11"
+detail = "Les versions déposées sont verrouillées le jour de la réunion."
+
+[[jalons]]
+id = "D3"
+titre = "Dépôt OpenInov avant le suivi N3"
+date = "2027-04-15"
+heure = "09:00"
+detail = "CDC v2, archives de l'application, documentations."
+
+[[jalons]]
+id = "N3"
+titre = "Réunion de suivi N3"
+date = "2027-04-22"
+detail = "Les versions déposées sont verrouillées le jour de la réunion."
+
+[[jalons]]
+id = "M4"
+titre = "V1 cœur figée"
+date = "2027-05-31"
+propose = true
+detail = "Validation, recherche avancée, gel du périmètre avant le dépôt final."
+
+[[jalons]]
+id = "DF"
+titre = "Dépôt final OpenInov"
+date = "2027-06-16"
+heure = "10:00"
+detail = "Application finale et tous les documents."
+
+[[jalons]]
+id = "FIN"
+titre = "Forum de l'Innovation"
+date = "2027-06-23"
+heure = "10:00"
+detail = "Démonstration de la solution finale devant le jury."
+
+# --- Taches ---
+# `jalon` : la tache doit etre faite avant ce jalon. `responsable` : un id d'equipe, ou "" si non attribuee.
+# `livrable` : chemin du fichier produit dans le depot, s'il y en a un.
+
+[[taches]]
+id = "T01"
+titre = "Migrer le dépôt de GitLab vers GitHub, nettoyé et réorganisé"
+jalon = "N1"
+responsable = "pablo"
+statut = "en-cours"
+
+[[taches]]
+id = "T02"
+titre = "Se connecter à OpenInov avec les identifiants 2026-27"
+jalon = "N1"
+responsable = ""
+statut = "a-faire"
+
+[[taches]]
+id = "T03"
+titre = "Faire le point équipe : M2 / B2, nouveaux arrivants, rôle de Rayane"
+jalon = "N1"
+responsable = "pablo"
+statut = "a-faire"
+
+[[taches]]
+id = "T04"
+titre = "Trancher le périmètre de la V1 finale (Q&A, flashcards, sécurité)"
+jalon = "N1"
+responsable = "pablo"
+statut = "a-faire"
+
+[[taches]]
+id = "T05"
+titre = "Renseigner l'identifiant GitHub de chaque membre dans ce plan"
+jalon = "N1"
+responsable = ""
+statut = "a-faire"
+
+[[taches]]
+id = "T06"
+titre = "Confier aux B2 leurs tâches avant le départ en stage"
+jalon = "B2"
+responsable = "pablo"
+statut = "a-faire"
+
+[[taches]]
+id = "T07"
+titre = "Planifier la contribution des B2 à la version finale (retour le 01/03)"
+jalon = "B2"
+responsable = "pablo"
+statut = "a-faire"
+
+[[taches]]
+id = "T08"
+titre = "Choisir l'outil de gestion de projet (ce tableau de bord ou Trello) et y inviter le coach en lecture"
+jalon = "B2"
+responsable = "pablo"
+statut = "a-faire"
+
+[[taches]]
+id = "T09"
+titre = "Livrer la V1 utilisateurs et rôles (backend)"
+jalon = "M3"
+responsable = "pablo"
+statut = "a-faire"
+
+[[taches]]
+id = "T10"
+titre = "Interface utilisateurs et rôles (écrans, parcours)"
+jalon = "M3"
+responsable = "jeremy"
+statut = "a-faire"
+
+[[taches]]
+id = "T11"
+titre = "Télécharger le modèle CDC 2026-27 dans OpenInov et y recopier le CDC v5"
+jalon = "D2"
+responsable = "pablo"
+statut = "a-faire"
+
+[[taches]]
+id = "T12"
+titre = "Rédiger les nouveaux chapitres du CDC : modèle économique, tests et recette, risques, usage de l'IA"
+jalon = "D2"
+responsable = "pablo"
+statut = "a-faire"
+
+[[taches]]
+id = "T13"
+titre = "Page de garde du CDC (M2-B2, code projet, alias, membres) et historique des versions (v1)"
+jalon = "D2"
+responsable = "pablo"
+statut = "a-faire"
+
+[[taches]]
+id = "T14"
+titre = "Refaire le logo 512 x 512 px (svg, png ou jpg)"
+jalon = "D2"
+responsable = "jeremy"
+statut = "a-faire"
+livrable = "projet/livrables/logo/"
+
+[[taches]]
+id = "T15"
+titre = "Inscrire le lien de l'outil de gestion dans OpenInov et dans le CDC (chapitre 8)"
+jalon = "D2"
+responsable = "pablo"
+statut = "a-faire"
+
+[[taches]]
+id = "T16"
+titre = "Préparer l'archive Front web (zip depuis Git, 500 Mo max, installable)"
+jalon = "D2"
+responsable = "jeremy"
+statut = "a-faire"
+
+[[taches]]
+id = "T17"
+titre = "Préparer l'archive API back-end (zip depuis Git, 500 Mo max, installable)"
+jalon = "D2"
+responsable = "pablo"
+statut = "a-faire"
+
+[[taches]]
+id = "T18"
+titre = "Demander au coach si un dépôt partiel est accepté aux suivis N2 et N3"
+jalon = "D2"
+responsable = "pablo"
+statut = "a-faire"
+
+[[taches]]
+id = "T19"
+titre = "Déposer le CDC .docx dans OpenInov avant le 04/03 à 9h00"
+jalon = "D2"
+responsable = "pablo"
+statut = "a-faire"
+
+[[taches]]
+id = "T20"
+titre = "Séparer le contenu de démo des fichiers téléversés à l'exécution"
+jalon = "D2"
+responsable = "pablo"
+statut = "a-faire"
+
+[[taches]]
+id = "T21"
+titre = "Rédiger le plan de tests et les critères de recette (CDC 4.3)"
+jalon = "N2"
+responsable = "pablo"
+statut = "a-faire"
+livrable = "docs/livrables/tests-recette.md"
+
+[[taches]]
+id = "T22"
+titre = "Mettre en place la CI applicative et les tests automatisés"
+jalon = "N2"
+responsable = "adil"
+statut = "a-faire"
+
+[[taches]]
+id = "T23"
+titre = "Rédiger la documentation d'installation"
+jalon = "D3"
+responsable = "adil"
+statut = "a-faire"
+livrable = "docs/livrables/installation.md"
+
+[[taches]]
+id = "T24"
+titre = "Rédiger la documentation de maintenance et le runbook"
+jalon = "D3"
+responsable = "khalid"
+statut = "a-faire"
+livrable = "docs/livrables/maintenance.md"
+
+[[taches]]
+id = "T25"
+titre = "Rédiger la documentation technique (architecture, API)"
+jalon = "D3"
+responsable = "pablo"
+statut = "a-faire"
+livrable = "docs/livrables/technique.md"
+
+[[taches]]
+id = "T26"
+titre = "Rédiger la documentation utilisateur"
+jalon = "D3"
+responsable = "jeremy"
+statut = "a-faire"
+livrable = "docs/livrables/utilisateur.md"
+
+[[taches]]
+id = "T27"
+titre = "Chiffrer l'étude financière (coûts, revenus, modèle économique)"
+jalon = "D3"
+responsable = ""
+statut = "a-faire"
+livrable = "docs/livrables/etude-financiere.md"
+
+[[taches]]
+id = "T28"
+titre = "Mettre à jour le CDC (v2) et son historique des versions"
+jalon = "D3"
+responsable = "pablo"
+statut = "a-faire"
+
+[[taches]]
+id = "T29"
+titre = "Déposer CDC, logo, lien, archives et documents avant le 15/04 à 9h00"
+jalon = "D3"
+responsable = "pablo"
+statut = "a-faire"
+
+[[taches]]
+id = "T30"
+titre = "Livrer la validation et la recherche avancée, puis geler le périmètre"
+jalon = "M4"
+responsable = "pablo"
+statut = "a-faire"
+
+[[taches]]
+id = "T31"
+titre = "Sécuriser la version finale : secrets, CORS, RGPD (CDC 4.2)"
+jalon = "M4"
+responsable = "adil"
+statut = "a-faire"
+
+[[taches]]
+id = "T32"
+titre = "Exécuter la recette et ecrire le rapport de tests avec preuves"
+jalon = "M4"
+responsable = ""
+statut = "a-faire"
+livrable = "docs/livrables/tests-recette.md"
+
+[[taches]]
+id = "T33"
+titre = "Rédiger la simulation de mise en production et d'accompagnement des utilisateurs"
+jalon = "M4"
+responsable = "khalid"
+statut = "a-faire"
+livrable = "docs/livrables/mise-en-production.md"
+
+[[taches]]
+id = "T34"
+titre = "Concevoir l'affiche produit du Forum"
+jalon = "M4"
+responsable = "jeremy"
+statut = "a-faire"
+livrable = "projet/livrables/affiche/"
+
+[[taches]]
+id = "T35"
+titre = "Finaliser le CDC (chapitres 3, 4.3, 7 et 9 soignés)"
+jalon = "DF"
+responsable = "pablo"
+statut = "a-faire"
+
+[[taches]]
+id = "T36"
+titre = "Déposer l'application finale (un zip par partie) et tous les documents avant le 16/06 à 10h00"
+jalon = "DF"
+responsable = "pablo"
+statut = "a-faire"
+
+[[taches]]
+id = "T37"
+titre = "Écrire et répéter le pitch et la démo scénarisée"
+jalon = "FIN"
+responsable = ""
+statut = "a-faire"
+livrable = "projet/livrables/forum/"
+
+[[taches]]
+id = "T38"
+titre = "Préparer le stand : affiche, matériel, 2 tables, multiprise, totem"
+jalon = "FIN"
+responsable = ""
+statut = "a-faire"
+
+[[taches]]
+id = "T39"
+titre = "Remettre une instance de production en ligne pour la démo"
+jalon = "FIN"
+responsable = "adil"
+statut = "a-faire"
+
+# --- Rendus OpenInov ---
+# Redeposes a chaque depot (D2, D3, DF). `statut` : etat du rendu pour le prochain depot.
+
+[[rendus]]
+titre = "Logo 512 x 512 px"
+obligatoire = true
+statut = "a-faire"
+
+[[rendus]]
+titre = "Cahier des charges (.docx, modèle 2026-27)"
+obligatoire = true
+statut = "a-faire"
+
+[[rendus]]
+titre = "Lien vers l'outil de gestion de projet"
+obligatoire = true
+statut = "a-faire"
+
+[[rendus]]
+titre = "Application finale (un .zip par partie, 500 Mo max)"
+obligatoire = true
+statut = "a-faire"
+
+[[rendus]]
+titre = "Autres documents (doc technique, installation, maintenance, utilisateur, tests, étude financière, affiche, mise en production)"
+obligatoire = true
+statut = "a-faire"
+
+[[rendus]]
+titre = "Lien Figma"
+obligatoire = false
+statut = "a-faire"
+
+# --- Decisions a prendre ---
+# `statut` : "ouverte" ou "tranchee" ; une fois tranchee, renseigner `decision`.
+
+[[decisions]]
+id = "Q1"
+question = "Périmètre de la V1 finale : Q&A, flashcards et sécurité entrent-ils avant le 23/06/2027 ?"
+statut = "ouverte"
+decision = ""
+
+[[decisions]]
+id = "Q2"
+question = "Qui est M2, qui est B2 ? Nouveaux arrivants ?"
+statut = "ouverte"
+decision = ""
+
+[[decisions]]
+id = "Q3"
+question = "Un dépôt partiel est-il accepté aux suivis N2 et N3 ?"
+statut = "ouverte"
+decision = ""
+
+[[decisions]]
+id = "Q4"
+question = "Modalités du Forum : sous-groupes matin / après-midi, durée de présentation ?"
+statut = "ouverte"
+decision = ""
+
+[[decisions]]
+id = "Q5"
+question = "Outil de gestion de projet officiel : ce tableau de bord ou Trello ?"
+statut = "ouverte"
+decision = ""

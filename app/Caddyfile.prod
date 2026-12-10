@@ -1,0 +1,19 @@
+# Caddy prod — HTTPS automatique Let's Encrypt via le domaine {$DOMAIN}.
+# Monté en volume dans compose.prod.yaml (override le Caddyfile dev).
+
+{$DOMAIN} {
+	encode gzip
+
+	@api {
+		path /auth* /fiches* /search* /favoris* /admin* /uploads* /docs /redoc /openapi.json
+	}
+	handle @api {
+		reverse_proxy backend:8000
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

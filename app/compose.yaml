@@ -1,0 +1,47 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: babus
+      POSTGRES_PASSWORD: babus
+      POSTGRES_DB: babus
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U babus"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./backend:/app
+      - ./demo-content:/uploads
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://babus:babus@db:5432/babus
+      UPLOADS_DIR: /uploads
+      ALLOWED_ORIGINS: "http://localhost:5173"
+      DEMO_PASSWORD: "demo-local"   # dev uniquement
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

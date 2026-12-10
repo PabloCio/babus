@@ -1,0 +1,1055 @@
+{
+  "version": 2,
+  "defaults": {
+    "description": "Fiche de la base communautaire BABUS"
+  },
+  "files": [
+    {
+      "filename": "algo_arbres-et-graphes-algorithmique-structures-babbusteam_2026-04_v1.pdf",
+      "titre": "Arbres et graphes",
+      "description": "Structures arborescentes, parcours (DFS/BFS), graphes orientés et pondérés, et leurs algorithmes fondamentaux.",
+      "tags": [
+        "Algorithmique",
+        "Structures"
+      ]
+    },
+    {
+      "filename": "algo_complexite-big-o-algorithmique-bigo-babbusteam_2026-04_v1.md",
+      "titre": "Complexité algorithmique (Big-O)",
+      "description": "Notation asymptotique O(n), comparaison des coûts temps/mémoire et choix d'algorithmes selon l'échelle des données.",
+      "tags": [
+        "Algorithmique",
+        "Big-O",
+        "Complexité"
+      ]
+    },
+    {
+      "filename": "algo_piles-et-files-algorithmique-structures-babbusteam_2026-04_v1.md",
+      "titre": "Piles et files",
+      "description": "Structures LIFO et FIFO : principes, opérations, et cas d'usage (pile d'appels, file de tâches).",
+      "tags": [
+        "Algorithmique",
+        "Structures"
+      ]
+    },
+    {
+      "filename": "algo_programmation-dynamique-algorithmique-optimisation-babbusteam_2026-04_v1.md",
+      "titre": "Programmation dynamique",
+      "description": "Découper un problème en sous-problèmes chevauchants, mémoïsation et tabulation pour optimiser le temps de calcul.",
+      "tags": [
+        "Algorithmique",
+        "Optimisation"
+      ]
+    },
+    {
+      "filename": "algo_programmation-orientee-objet-programmation-python-babbusteam_2026-04_v1.md",
+      "titre": "Programmation orientée objet en Python",
+      "description": "Classes, objets, héritage, encapsulation et polymorphisme illustrés en Python.",
+      "tags": [
+        "Programmation",
+        "Python"
+      ]
+    },
+    {
+      "filename": "algo_python-bases-syntaxe-programmation-python-babbusteam_2026-04_v1.pdf",
+      "titre": "Python — les bases de la syntaxe",
+      "description": "Variables, types, conditions, boucles et fonctions : la syntaxe fondamentale de Python.",
+      "tags": [
+        "Programmation",
+        "Python"
+      ]
+    },
+    {
+      "filename": "algo_recursivite-algorithmique-python-babbusteam_2026-04_v1.md",
+      "titre": "La récursivité",
+      "description": "Fonctions récursives, cas de base, pile d'appels et comparaison avec l'itératif.",
+      "tags": [
+        "Algorithmique",
+        "Python",
+        "Récursivité"
+      ]
+    },
+    {
+      "filename": "algo_structures-donnees-listes-algorithmique-structures-babbusteam_2026-04_v1.pdf",
+      "titre": "Structures de données : les listes",
+      "description": "Listes chaînées et tableaux dynamiques : insertion, suppression, accès et complexités associées.",
+      "tags": [
+        "Algorithmique",
+        "Structures"
+      ]
+    },
+    {
+      "filename": "algo_tri-et-recherche-algorithmique-tri-babbusteam_2026-04_v1.pdf",
+      "titre": "Algorithmes de tri et de recherche",
+      "description": "Tri à bulles, tri rapide, tri fusion et recherche dichotomique avec leurs complexités.",
+      "tags": [
+        "Algorithmique"
+      ]
+    },
+    {
+      "filename": "art_mouvements-artistiques-babbusteam_2026-06_v1.md",
+      "titre": "Grands mouvements artistiques",
+      "description": "Repères chronologiques des principaux mouvements de l'histoire de l'art occidental.",
+      "tags": [
+        "Art",
+        "Histoire de l'art"
+      ]
+    },
+    {
+      "filename": "astro_big-bang-babbusteam_2026-06_v1.md",
+      "titre": "Le Big Bang et l'origine de l'Univers",
+      "description": "Théorie du Big Bang, expansion de l'Univers et preuves observationnelles.",
+      "tags": [
+        "Astronomie",
+        "Cosmologie"
+      ]
+    },
+    {
+      "filename": "astro_cycle-de-vie-etoiles-babbusteam_2026-06_v1.md",
+      "titre": "Le cycle de vie des étoiles",
+      "description": "De la nébuleuse à la naine blanche ou au trou noir : les grandes étapes de l'évolution stellaire.",
+      "tags": [
+        "Astronomie"
+      ]
+    },
+    {
+      "filename": "astro_systeme-solaire-babbusteam_2026-06_v1.md",
+      "titre": "Le système solaire",
+      "description": "Composition du système solaire, les huit planètes et leurs caractéristiques principales.",
+      "tags": [
+        "Astronomie",
+        "Espace"
+      ]
+    },
+    {
+      "filename": "astro_trous-noirs-babbusteam_2026-06_v1.md",
+      "titre": "Les trous noirs",
+      "description": "Qu'est-ce qu'un trou noir, comment il se forme et pourquoi même la lumière n'en sort pas.",
+      "tags": [
+        "Astronomie"
+      ]
+    },
+    {
+      "filename": "bio_adn-et-genetique-babbusteam_2026-06_v1.md",
+      "titre": "ADN et génétique",
+      "description": "Structure de l'ADN, gènes, réplication et transmission de l'information héréditaire.",
+      "tags": [
+        "Biologie",
+        "Génétique"
+      ]
+    },
+    {
+      "filename": "bio_cellule-vivante-babbusteam_2026-06_v1.md",
+      "titre": "La cellule, unité du vivant",
+      "description": "Structure de la cellule, différences entre cellules procaryotes et eucaryotes, et rôle des principaux organites.",
+      "tags": [
+        "Biologie",
+        "Cellule"
+      ]
+    },
+    {
+      "filename": "bio_classification-vivant-babbusteam_2026-06_v1.md",
+      "titre": "La classification du vivant",
+      "description": "Comment les êtres vivants sont classés : des règnes aux espèces, et la notion de parenté évolutive.",
+      "tags": [
+        "Biologie"
+      ]
+    },
+    {
+      "filename": "bio_ecosystemes-babbusteam_2026-06_v1.md",
+      "titre": "Les écosystèmes",
+      "description": "Notion d'écosystème, chaînes alimentaires, cycles de la matière et équilibre entre espèces et milieu.",
+      "tags": [
+        "Biologie",
+        "Écologie"
+      ]
+    },
+    {
+      "filename": "bio_evolution-darwin-babbusteam_2026-06_v1.md",
+      "titre": "L'évolution et la sélection naturelle",
+      "description": "Théorie de l'évolution de Darwin, sélection naturelle et origine de la biodiversité.",
+      "tags": [
+        "Biologie",
+        "Évolution"
+      ]
+    },
+    {
+      "filename": "bio_photosynthese-babbusteam_2026-06_v1.pdf",
+      "titre": "La photosynthèse",
+      "description": "Processus par lequel les plantes convertissent la lumière en énergie chimique, et son rôle pour la vie.",
+      "tags": [
+        "Biologie",
+        "Végétaux"
+      ]
+    },
+    {
+      "filename": "bio_systeme-nerveux-babbusteam_2026-06_v1.md",
+      "titre": "Le système nerveux",
+      "description": "Organisation du système nerveux, rôle des neurones et transmission de l'influx nerveux.",
+      "tags": [
+        "Biologie",
+        "Anatomie"
+      ]
+    },
+    {
+      "filename": "chimie_acides-et-bases-ph-babbusteam_2026-06_v1.md",
+      "titre": "Acides, bases et pH",
+      "description": "Notions d'acide et de base, échelle de pH et réactions de neutralisation.",
+      "tags": [
+        "Chimie"
+      ]
+    },
+    {
+      "filename": "chimie_etats-de-la-matiere-babbusteam_2026-06_v1.md",
+      "titre": "Les états de la matière",
+      "description": "Les trois états principaux, leurs changements et l'interprétation à l'échelle des molécules.",
+      "tags": [
+        "Chimie",
+        "Physique"
+      ]
+    },
+    {
+      "filename": "chimie_reactions-chimiques-babbusteam_2026-06_v1.md",
+      "titre": "Les réactions chimiques",
+      "description": "Réactifs, produits, conservation de la matière et types de réactions (combustion, acide-base, oxydoréduction).",
+      "tags": [
+        "Chimie"
+      ]
+    },
+    {
+      "filename": "chimie_tableau-periodique-babbusteam_2026-06_v1.md",
+      "titre": "Le tableau périodique des éléments",
+      "description": "Organisation du tableau de Mendeleïev, notions de période, groupe et propriétés chimiques associées.",
+      "tags": [
+        "Chimie",
+        "Atomes"
+      ]
+    },
+    {
+      "filename": "cinema_histoire-du-cinema-babbusteam_2026-06_v1.md",
+      "titre": "Petite histoire du cinéma",
+      "description": "Des frères Lumière au numérique : les grandes étapes de l'évolution du 7e art.",
+      "tags": [
+        "Cinéma",
+        "Histoire"
+      ]
+    },
+    {
+      "filename": "cinema_langage-cinematographique-babbusteam_2026-06_v1.md",
+      "titre": "Le langage cinématographique",
+      "description": "Plans, angles et mouvements de caméra : la grammaire visuelle du cinéma.",
+      "tags": [
+        "Cinéma",
+        "Audiovisuel"
+      ]
+    },
+    {
+      "filename": "cinema_montage-video-babbusteam_2026-06_v1.pdf",
+      "titre": "Les bases du montage vidéo",
+      "description": "Principes du montage, raccords et rythme pour donner du sens à une suite d'images.",
+      "tags": [
+        "Cinéma",
+        "Audiovisuel"
+      ]
+    },
+    {
+      "filename": "cuisine_equilibre-alimentaire-babbusteam_2026-06_v1.md",
+      "titre": "L'équilibre alimentaire",
+      "description": "Les grandes familles de nutriments et principes d'une alimentation équilibrée.",
+      "tags": [
+        "Cuisine",
+        "Nutrition"
+      ]
+    },
+    {
+      "filename": "cuisine_techniques-de-base-babbusteam_2026-06_v1.md",
+      "titre": "Techniques de cuisine de base",
+      "description": "Les modes de cuisson fondamentaux et quelques gestes techniques essentiels en cuisine.",
+      "tags": [
+        "Cuisine",
+        "Gastronomie"
+      ]
+    },
+    {
+      "filename": "devops_api-rest-design-guide-devops-api-babbusteam_2026-04_v1.md",
+      "titre": "Concevoir une API REST",
+      "description": "Principes REST, verbes HTTP, ressources, codes de statut et bonnes pratiques de versioning.",
+      "tags": [
+        "DevOps",
+        "API"
+      ]
+    },
+    {
+      "filename": "devops_ci-cd-pipeline-github-actions-devops-ci-cd-babbusteam_2026-04_v1.pdf",
+      "titre": "Pipeline CI/CD avec GitHub Actions",
+      "description": "Automatiser build, tests et déploiement via des workflows GitHub Actions.",
+      "tags": [
+        "DevOps",
+        "CI/CD"
+      ]
+    },
+    {
+      "filename": "devops_docker-compose-guide-devops-docker-babbusteam_2026-04_v1.pdf",
+      "titre": "Guide Docker Compose",
+      "description": "Orchestrer plusieurs conteneurs avec un fichier compose : services, réseaux, volumes.",
+      "tags": [
+        "DevOps",
+        "Docker"
+      ]
+    },
+    {
+      "filename": "devops_docker-introduction-devops-docker-babbusteam_2026-04_v1.md",
+      "titre": "Introduction à Docker",
+      "description": "Images, conteneurs, Dockerfile et isolation : les fondamentaux de la conteneurisation.",
+      "tags": [
+        "DevOps",
+        "Docker"
+      ]
+    },
+    {
+      "filename": "devops_git-branching-strategies-devops-git-babbusteam_2026-04_v1.md",
+      "titre": "Stratégies de branches Git",
+      "description": "Git Flow, GitHub Flow et trunk-based : organiser le travail collaboratif sur un dépôt.",
+      "tags": [
+        "DevOps",
+        "Git"
+      ]
+    },
+    {
+      "filename": "devops_infrastructure-as-code-terraform-devops-iac-babbusteam_2026-04_v1.pdf",
+      "titre": "Infrastructure as Code avec Terraform",
+      "description": "Déclarer et provisionner une infrastructure de façon reproductible avec Terraform.",
+      "tags": [
+        "DevOps",
+        "Terraform"
+      ]
+    },
+    {
+      "filename": "devops_kubernetes-concepts-base-devops-kubernetes-babbusteam_2026-04_v1.md",
+      "titre": "Kubernetes — concepts de base",
+      "description": "Pods, déploiements, services et orchestration de conteneurs à l'échelle.",
+      "tags": [
+        "DevOps",
+        "Kubernetes"
+      ]
+    },
+    {
+      "filename": "devops_linux-bash-scripting-linux-bash-babbusteam_2026-04_v1.pdf",
+      "titre": "Scripting Bash sous Linux",
+      "description": "Variables, conditions, boucles et automatisation de tâches en Bash.",
+      "tags": [
+        "Linux",
+        "DevOps"
+      ]
+    },
+    {
+      "filename": "devops_monitoring-et-observabilite-devops-monitoring-babbusteam_2026-04_v1.md",
+      "titre": "Monitoring et observabilité",
+      "description": "Métriques, logs et traces : les trois piliers pour surveiller un système distribué.",
+      "tags": [
+        "DevOps",
+        "Monitoring"
+      ]
+    },
+    {
+      "filename": "droit_droits-fondamentaux-babbusteam_2026-06_v1.md",
+      "titre": "Les droits fondamentaux",
+      "description": "Notion de droits fondamentaux, libertés individuelles et textes qui les garantissent.",
+      "tags": [
+        "Droit"
+      ]
+    },
+    {
+      "filename": "droit_organisation-justice-france-babbusteam_2026-06_v1.md",
+      "titre": "L'organisation de la justice en France",
+      "description": "Distinction entre justice civile, pénale et administrative, et hiérarchie des juridictions françaises.",
+      "tags": [
+        "Droit",
+        "France"
+      ]
+    },
+    {
+      "filename": "droit_types-de-contrats-babbusteam_2026-06_v1.md",
+      "titre": "Les grands types de contrats",
+      "description": "Définition d'un contrat, conditions de validité et principaux contrats du quotidien.",
+      "tags": [
+        "Droit"
+      ]
+    },
+    {
+      "filename": "eco_blockchain-crypto-babbusteam_2026-06_v1.md",
+      "titre": "Blockchain et cryptomonnaies",
+      "description": "Principe de la blockchain, fonctionnement des cryptomonnaies et notion de décentralisation.",
+      "tags": [
+        "Économie",
+        "Finance",
+        "Blockchain"
+      ]
+    },
+    {
+      "filename": "eco_budget-personnel-babbusteam_2026-06_v1.pdf",
+      "titre": "Gérer son budget personnel",
+      "description": "Méthode simple pour suivre ses revenus et dépenses, épargner et éviter le surendettement.",
+      "tags": [
+        "Finance",
+        "Vie pratique"
+      ]
+    },
+    {
+      "filename": "eco_epargne-et-interets-babbusteam_2026-06_v1.md",
+      "titre": "Épargne et intérêts composés",
+      "description": "Différence entre intérêts simples et composés, et puissance de la capitalisation dans le temps.",
+      "tags": [
+        "Finance",
+        "Épargne"
+      ]
+    },
+    {
+      "filename": "eco_inflation-babbusteam_2026-06_v1.md",
+      "titre": "L'inflation",
+      "description": "Définition de l'inflation, ses causes principales et ses effets sur le pouvoir d'achat.",
+      "tags": [
+        "Économie",
+        "Finance"
+      ]
+    },
+    {
+      "filename": "eco_mondialisation-babbusteam_2026-06_v1.md",
+      "titre": "La mondialisation",
+      "description": "Intégration croissante des économies mondiales, ses moteurs et ses effets contrastés.",
+      "tags": [
+        "Économie",
+        "Société"
+      ]
+    },
+    {
+      "filename": "eco_offre-et-demande-babbusteam_2026-06_v1.md",
+      "titre": "L'offre et la demande",
+      "description": "Mécanisme de formation des prix sur un marché par la confrontation de l'offre et de la demande.",
+      "tags": [
+        "Économie",
+        "Marché"
+      ]
+    },
+    {
+      "filename": "eco_pib-et-croissance-babbusteam_2026-06_v1.md",
+      "titre": "PIB et croissance économique",
+      "description": "Définition du PIB, ce qu'il mesure (et ne mesure pas) et notion de croissance.",
+      "tags": [
+        "Économie"
+      ]
+    },
+    {
+      "filename": "environnement_cycle-de-leau-babbusteam_2026-06_v1.md",
+      "titre": "Le cycle de l'eau",
+      "description": "Les étapes du cycle de l'eau et son rôle dans la régulation du climat et la vie.",
+      "tags": [
+        "Environnement"
+      ]
+    },
+    {
+      "filename": "environnement_effet-de-serre-babbusteam_2026-06_v1.md",
+      "titre": "L'effet de serre et le climat",
+      "description": "Mécanisme de l'effet de serre, gaz responsables et lien avec le réchauffement climatique.",
+      "tags": [
+        "Environnement",
+        "Climat"
+      ]
+    },
+    {
+      "filename": "geo_climats-du-monde-babbusteam_2026-06_v1.md",
+      "titre": "Les grands climats du monde",
+      "description": "Classification des zones climatiques (équatorial, désertique, tempéré, polaire) et facteurs qui les déterminent.",
+      "tags": [
+        "Géographie",
+        "Climat"
+      ]
+    },
+    {
+      "filename": "geo_demographie-babbusteam_2026-06_v1.pdf",
+      "titre": "Les bases de la démographie",
+      "description": "Indicateurs démographiques clés, transition démographique et enjeux du vieillissement.",
+      "tags": [
+        "Géographie",
+        "Démographie"
+      ]
+    },
+    {
+      "filename": "geo_fleuves-et-montagnes-babbusteam_2026-06_v1.md",
+      "titre": "Fleuves et montagnes du monde",
+      "description": "Les principaux fleuves et chaînes de montagnes de la planète et leur rôle géographique et humain.",
+      "tags": [
+        "Géographie"
+      ]
+    },
+    {
+      "filename": "geo_tectonique-des-plaques-babbusteam_2026-06_v1.md",
+      "titre": "La tectonique des plaques",
+      "description": "Dérive des continents, mouvements des plaques et leur lien avec séismes, volcans et reliefs.",
+      "tags": [
+        "Géographie",
+        "Géologie"
+      ]
+    },
+    {
+      "filename": "geo_urbanisation-mondiale-babbusteam_2026-06_v1.md",
+      "titre": "L'urbanisation dans le monde",
+      "description": "Croissance des villes, métropolisation et défis du développement urbain durable.",
+      "tags": [
+        "Géographie",
+        "Société"
+      ]
+    },
+    {
+      "filename": "geopolitique_onu-organisations-babbusteam_2026-06_v1.md",
+      "titre": "L'ONU et les organisations internationales",
+      "description": "Rôle de l'ONU et des principales organisations internationales dans la gouvernance mondiale.",
+      "tags": [
+        "Géopolitique",
+        "Société"
+      ]
+    },
+    {
+      "filename": "gestion_gestion-de-projet-agile-babbusteam_2026-06_v1.md",
+      "titre": "La gestion de projet agile",
+      "description": "Principes de l'agilité, méthode Scrum et différence avec la gestion en cascade.",
+      "tags": [
+        "Gestion",
+        "Management"
+      ]
+    },
+    {
+      "filename": "gestion_marketing-4p-babbusteam_2026-06_v1.md",
+      "titre": "Le marketing mix (les 4P)",
+      "description": "Les quatre piliers du marketing mix : produit, prix, place et promotion.",
+      "tags": [
+        "Gestion",
+        "Marketing"
+      ]
+    },
+    {
+      "filename": "histoire_decolonisation-babbusteam_2026-06_v1.md",
+      "titre": "La décolonisation",
+      "description": "Processus d'accession à l'indépendance des anciennes colonies au XXe siècle et ses conséquences.",
+      "tags": [
+        "Histoire",
+        "XXe siècle"
+      ]
+    },
+    {
+      "filename": "histoire_egypte-ancienne-babbusteam_2026-06_v1.pdf",
+      "titre": "L'Égypte ancienne",
+      "description": "Civilisation pharaonique : organisation, écriture hiéroglyphique, religion et grandes réalisations sur près de 3000 ans.",
+      "tags": [
+        "Histoire",
+        "Antiquité"
+      ]
+    },
+    {
+      "filename": "histoire_empire-romain-babbusteam_2026-06_v1.md",
+      "titre": "L'Empire romain",
+      "description": "De la fondation de Rome à la chute de l'Empire d'Occident : institutions, expansion et héritage de la civilisation romaine.",
+      "tags": [
+        "Histoire",
+        "Antiquité"
+      ]
+    },
+    {
+      "filename": "histoire_guerre-froide-babbusteam_2026-06_v1.md",
+      "titre": "La Guerre froide",
+      "description": "Affrontement idéologique USA/URSS de 1947 à 1991 : blocs, dissuasion nucléaire et grandes crises.",
+      "tags": [
+        "Histoire",
+        "XXe siècle"
+      ]
+    },
+    {
+      "filename": "histoire_moyen-age-feodalite-babbusteam_2026-06_v1.md",
+      "titre": "Le Moyen Âge et la féodalité",
+      "description": "Organisation féodale, société des trois ordres et grandes évolutions de l'Europe médiévale (Ve-XVe siècle).",
+      "tags": [
+        "Histoire",
+        "Moyen Âge"
+      ]
+    },
+    {
+      "filename": "histoire_revolution-francaise-babbusteam_2026-06_v1.md",
+      "titre": "La Révolution française (1789-1799)",
+      "description": "Causes, grandes étapes et héritage de la Révolution française, de la prise de la Bastille au coup d'État de Bonaparte.",
+      "tags": [
+        "Histoire",
+        "France"
+      ]
+    },
+    {
+      "filename": "histoire_seconde-guerre-mondiale-babbusteam_2026-06_v1.md",
+      "titre": "La Seconde Guerre mondiale",
+      "description": "Origines, principaux théâtres d'opérations et bilan du conflit le plus meurtrier de l'histoire (1939-1945).",
+      "tags": [
+        "Histoire",
+        "XXe siècle"
+      ]
+    },
+    {
+      "filename": "langues_allemand-bases-babbusteam_2026-06_v1.md",
+      "titre": "Allemand : les bases",
+      "description": "Salutations, présent de quelques verbes et particularité des articles allemands.",
+      "tags": [
+        "Langues",
+        "Allemand"
+      ]
+    },
+    {
+      "filename": "langues_anglais-temps-essentiels-babbusteam_2026-06_v1.md",
+      "titre": "Anglais : les temps essentiels",
+      "description": "Présent simple, présent continu, prétérit et present perfect — usages et pièges pour francophones.",
+      "tags": [
+        "Langues",
+        "Anglais"
+      ]
+    },
+    {
+      "filename": "langues_anglais-vocabulaire-pro-babbusteam_2026-06_v1.md",
+      "titre": "Anglais : vocabulaire professionnel",
+      "description": "Expressions et vocabulaire courants en anglais dans un contexte professionnel.",
+      "tags": [
+        "Langues",
+        "Anglais"
+      ]
+    },
+    {
+      "filename": "langues_conjugaison-francaise-babbusteam_2026-06_v1.md",
+      "titre": "Français : les temps de l'indicatif",
+      "description": "Présent, imparfait, passé composé et futur : repères pour bien employer les temps de l'indicatif.",
+      "tags": [
+        "Langues",
+        "Français"
+      ]
+    },
+    {
+      "filename": "langues_espagnol-bases-babbusteam_2026-06_v1.md",
+      "titre": "Espagnol : les bases",
+      "description": "Salutations, conjugaison du présent et particularité du genre des noms en espagnol.",
+      "tags": [
+        "Langues",
+        "Espagnol"
+      ]
+    },
+    {
+      "filename": "litterature_genres-litteraires-babbusteam_2026-06_v1.md",
+      "titre": "Les genres littéraires",
+      "description": "Distinction entre les grands genres (roman, poésie, théâtre, essai) et leurs caractéristiques.",
+      "tags": [
+        "Littérature"
+      ]
+    },
+    {
+      "filename": "maths_equation-second-degre-babbusteam_2026-06_v1.pdf",
+      "titre": "L'équation du second degré",
+      "description": "Résolution des équations du type ax² + bx + c = 0 grâce au discriminant.",
+      "tags": [
+        "Mathématiques",
+        "Algèbre"
+      ]
+    },
+    {
+      "filename": "maths_fonctions-derivees-babbusteam_2026-06_v1.md",
+      "titre": "Fonctions et dérivées",
+      "description": "Notion de fonction, de dérivée comme taux de variation instantané, et interprétation géométrique.",
+      "tags": [
+        "Mathématiques",
+        "Analyse"
+      ]
+    },
+    {
+      "filename": "maths_logarithmes-babbusteam_2026-06_v1.md",
+      "titre": "Logarithmes et exponentielles",
+      "description": "Notion de logarithme, lien avec l'exponentielle et exemples d'échelles logarithmiques.",
+      "tags": [
+        "Mathématiques"
+      ]
+    },
+    {
+      "filename": "maths_probabilites-bases-babbusteam_2026-06_v1.md",
+      "titre": "Les bases des probabilités",
+      "description": "Univers, événements, probabilité d'un événement et notions d'indépendance.",
+      "tags": [
+        "Mathématiques",
+        "Probabilités"
+      ]
+    },
+    {
+      "filename": "maths_statistiques-bases-babbusteam_2026-06_v1.md",
+      "titre": "Les bases des statistiques",
+      "description": "Moyenne, médiane, étendue et écart-type pour décrire un ensemble de données.",
+      "tags": [
+        "Mathématiques",
+        "Statistiques"
+      ]
+    },
+    {
+      "filename": "maths_theoreme-de-pythagore-babbusteam_2026-06_v1.md",
+      "titre": "Le théorème de Pythagore",
+      "description": "Énoncé, démonstration intuitive et applications du théorème de Pythagore dans le triangle rectangle.",
+      "tags": [
+        "Mathématiques",
+        "Géométrie"
+      ]
+    },
+    {
+      "filename": "maths_trigonometrie-babbusteam_2026-06_v1.md",
+      "titre": "Introduction à la trigonométrie",
+      "description": "Sinus, cosinus et tangente dans le triangle rectangle et sur le cercle trigonométrique.",
+      "tags": [
+        "Mathématiques",
+        "Géométrie"
+      ]
+    },
+    {
+      "filename": "musique_theorie-musicale-babbusteam_2026-06_v1.md",
+      "titre": "Bases de la théorie musicale",
+      "description": "Notes, gammes, rythme et accords : les fondations pour lire et comprendre la musique.",
+      "tags": [
+        "Musique",
+        "Théorie"
+      ]
+    },
+    {
+      "filename": "mythologie_mythologie-grecque-babbusteam_2026-06_v1.md",
+      "titre": "La mythologie grecque",
+      "description": "Principaux dieux de l'Olympe, héros et fonction des mythes dans la Grèce antique.",
+      "tags": [
+        "Mythologie",
+        "Histoire"
+      ]
+    },
+    {
+      "filename": "philo_argumentation-logique-babbusteam_2026-06_v1.md",
+      "titre": "Argumentation et logique",
+      "description": "Notions de prémisse, conclusion, validité d'un raisonnement et principaux sophismes à éviter.",
+      "tags": [
+        "Philosophie",
+        "Logique"
+      ]
+    },
+    {
+      "filename": "philo_courants-philosophiques-babbusteam_2026-06_v1.md",
+      "titre": "Grands courants philosophiques",
+      "description": "Tour d'horizon des principaux courants de la philosophie occidentale et de leurs idées maîtresses.",
+      "tags": [
+        "Philosophie"
+      ]
+    },
+    {
+      "filename": "philo_ethique-morale-babbusteam_2026-06_v1.md",
+      "titre": "Éthique et morale",
+      "description": "Distinction entre éthique et morale et présentation des grandes approches éthiques.",
+      "tags": [
+        "Philosophie",
+        "Éthique"
+      ]
+    },
+    {
+      "filename": "photo_composition-photo-babbusteam_2026-06_v1.md",
+      "titre": "Les règles de composition photo",
+      "description": "Règle des tiers, lignes directrices et cadrage pour des images plus percutantes.",
+      "tags": [
+        "Photographie",
+        "Art"
+      ]
+    },
+    {
+      "filename": "photo_exposition-triangle-babbusteam_2026-06_v1.md",
+      "titre": "Le triangle d'exposition",
+      "description": "Ouverture, vitesse et ISO : les trois réglages qui déterminent l'exposition d'une photo.",
+      "tags": [
+        "Photographie"
+      ]
+    },
+    {
+      "filename": "physique_electricite-bases-babbusteam_2026-06_v1.md",
+      "titre": "Les bases de l'électricité",
+      "description": "Tension, intensité, résistance et loi d'Ohm : les grandeurs fondamentales d'un circuit électrique.",
+      "tags": [
+        "Physique",
+        "Électricité"
+      ]
+    },
+    {
+      "filename": "physique_energie-et-puissance-babbusteam_2026-06_v1.md",
+      "titre": "Énergie et puissance",
+      "description": "Formes d'énergie, conservation, et distinction entre énergie (joule) et puissance (watt).",
+      "tags": [
+        "Physique",
+        "Énergie"
+      ]
+    },
+    {
+      "filename": "physique_lois-de-newton-babbusteam_2026-06_v1.md",
+      "titre": "Les lois de Newton",
+      "description": "Les trois lois du mouvement de Newton, fondements de la mécanique classique.",
+      "tags": [
+        "Physique",
+        "Mécanique"
+      ]
+    },
+    {
+      "filename": "physique_ondes-et-son-babbusteam_2026-06_v1.md",
+      "titre": "Les ondes et le son",
+      "description": "Notion d'onde, fréquence, longueur d'onde et propriétés du son.",
+      "tags": [
+        "Physique"
+      ]
+    },
+    {
+      "filename": "physique_relativite-vulgarisee-babbusteam_2026-06_v1.md",
+      "titre": "La relativité d'Einstein (vulgarisée)",
+      "description": "Idées clés de la relativité restreinte et générale, expliquées simplement.",
+      "tags": [
+        "Physique",
+        "Astronomie"
+      ]
+    },
+    {
+      "filename": "physique_thermodynamique-babbusteam_2026-06_v1.pdf",
+      "titre": "Introduction à la thermodynamique",
+      "description": "Chaleur, température, énergie interne et premiers principes de la thermodynamique.",
+      "tags": [
+        "Physique",
+        "Énergie"
+      ]
+    },
+    {
+      "filename": "psycho_biais-cognitifs-babbusteam_2026-06_v1.md",
+      "titre": "Les biais cognitifs",
+      "description": "Définition des biais cognitifs et présentation des plus courants qui faussent notre jugement.",
+      "tags": [
+        "Psychologie"
+      ]
+    },
+    {
+      "filename": "psycho_memoire-apprentissage-babbusteam_2026-06_v1.md",
+      "titre": "Mémoire et apprentissage",
+      "description": "Types de mémoire et techniques efficaces pour mieux apprendre et retenir.",
+      "tags": [
+        "Psychologie",
+        "Apprentissage"
+      ]
+    },
+    {
+      "filename": "reseau_adressage-ipv4-subnetting-reseau-ipv4-babbusteam_2026-04_v1.md",
+      "titre": "Adressage IPv4 et subnetting",
+      "description": "Classes d'adresses, masques de sous-réseau, CIDR et découpage en sous-réseaux.",
+      "tags": [
+        "Réseau",
+        "IPv4"
+      ]
+    },
+    {
+      "filename": "reseau_dns-fonctionnement-reseau-dns-babbusteam_2026-04_v1.md",
+      "titre": "Fonctionnement du DNS",
+      "description": "Résolution de noms, types d'enregistrements, hiérarchie des serveurs et cache.",
+      "tags": [
+        "Réseau",
+        "DNS"
+      ]
+    },
+    {
+      "filename": "reseau_firewall-et-filtrage-reseau-securite-babbusteam_2026-04_v1.pdf",
+      "titre": "Pare-feu et filtrage réseau",
+      "description": "Règles de filtrage, pare-feu stateful/stateless et politiques de sécurité réseau.",
+      "tags": [
+        "Réseau",
+        "Sécurité"
+      ]
+    },
+    {
+      "filename": "reseau_http-et-https-reseau-http-babbusteam_2026-04_v1.md",
+      "titre": "HTTP et HTTPS",
+      "description": "Requêtes/réponses, méthodes, codes de statut et apport du chiffrement TLS dans HTTPS.",
+      "tags": [
+        "Réseau",
+        "HTTP",
+        "HTTPS"
+      ]
+    },
+    {
+      "filename": "reseau_ipv6-migration-reseau-ipv6-babbusteam_2026-04_v1.pdf",
+      "titre": "Migration vers IPv6",
+      "description": "Notation, avantages d'IPv6 et stratégies de transition depuis IPv4.",
+      "tags": [
+        "Réseau",
+        "IPv6"
+      ]
+    },
+    {
+      "filename": "reseau_modele-tcp-ip-reseau-protocoles-babbusteam_2026-04_v1.md",
+      "titre": "Le modèle TCP/IP",
+      "description": "Les quatre couches du modèle TCP/IP et leur rôle dans la communication réseau.",
+      "tags": [
+        "Réseau",
+        "Protocoles"
+      ]
+    },
+    {
+      "filename": "reseau_routage-et-commutation-reseau-cisco-babbusteam_2026-04_v1.pdf",
+      "titre": "Routage et commutation",
+      "description": "Différence routeur/switch, tables de routage et commutation de niveau 2/3.",
+      "tags": [
+        "Réseau",
+        "Cisco"
+      ]
+    },
+    {
+      "filename": "reseau_vlans-et-trunking-reseau-cisco-babbusteam_2026-04_v1.md",
+      "titre": "VLANs et trunking",
+      "description": "Segmentation logique d'un réseau en VLANs et transport multi-VLAN via le trunking 802.1Q.",
+      "tags": [
+        "Réseau",
+        "Cisco"
+      ]
+    },
+    {
+      "filename": "reseau_wireshark-guide-pratique-reseau-outils-babbusteam_2026-04_v1.pdf",
+      "titre": "Wireshark — guide pratique",
+      "description": "Capturer et analyser le trafic réseau paquet par paquet avec Wireshark.",
+      "tags": [
+        "Réseau",
+        "Outils"
+      ]
+    },
+    {
+      "filename": "sante_sommeil-babbusteam_2026-06_v1.md",
+      "titre": "Le sommeil et ses cycles",
+      "description": "Phases du sommeil, rôle réparateur et conseils pour une bonne hygiène de sommeil.",
+      "tags": [
+        "Santé"
+      ]
+    },
+    {
+      "filename": "sante_systeme-immunitaire-babbusteam_2026-06_v1.md",
+      "titre": "Le système immunitaire",
+      "description": "Rôle du système immunitaire, immunité innée et adaptative, et principe de la vaccination.",
+      "tags": [
+        "Santé",
+        "Biologie"
+      ]
+    },
+    {
+      "filename": "secours_gestes-premiers-secours-babbusteam_2026-06_v1.pdf",
+      "titre": "Les gestes de premiers secours",
+      "description": "Conduite à tenir face à une urgence : alerter, et gestes de base (PLS, arrêt cardiaque, étouffement).",
+      "tags": [
+        "Santé",
+        "Vie pratique"
+      ]
+    },
+    {
+      "filename": "secu_attaques-injection-sql-securite-owasp-babbusteam_2026-04_v1.md",
+      "titre": "Attaques par injection SQL",
+      "description": "Principe de l'injection SQL, exemples d'exploitation et défenses (requêtes paramétrées).",
+      "tags": [
+        "Sécurité",
+        "OWASP",
+        "SQL"
+      ]
+    },
+    {
+      "filename": "secu_authentification-jwt-securite-jwt-babbusteam_2026-04_v1.md",
+      "titre": "Authentification par JWT",
+      "description": "Structure d'un JSON Web Token, signature, expiration et bonnes pratiques d'usage.",
+      "tags": [
+        "Sécurité",
+        "JWT"
+      ]
+    },
+    {
+      "filename": "secu_chiffrement-symetrique-asymetrique-securite-cryptographie-babbusteam_2026-04_v1.pdf",
+      "titre": "Chiffrement symétrique et asymétrique",
+      "description": "AES vs RSA : clés partagées contre paires de clés, et leurs usages combinés.",
+      "tags": [
+        "Sécurité",
+        "Cryptographie"
+      ]
+    },
+    {
+      "filename": "secu_cryptographie-bases-securite-cryptographie-babbusteam_2026-04_v1.md",
+      "titre": "Bases de la cryptographie",
+      "description": "Confidentialité, intégrité, hachage, chiffrement et signatures numériques.",
+      "tags": [
+        "Sécurité",
+        "Cryptographie"
+      ]
+    },
+    {
+      "filename": "secu_gestion-des-risques-securite-management-babbusteam_2026-04_v1.md",
+      "titre": "Gestion des risques en sécurité",
+      "description": "Identifier, évaluer et traiter les risques : méthode et matrice probabilité/impact.",
+      "tags": [
+        "Sécurité",
+        "Management"
+      ]
+    },
+    {
+      "filename": "secu_hardening-linux-linux-securite-babbusteam_2026-04_v1.md",
+      "titre": "Hardening d'un système Linux",
+      "description": "Durcissement : comptes, SSH, services, pare-feu et journalisation.",
+      "tags": [
+        "Linux",
+        "Sécurité"
+      ]
+    },
+    {
+      "filename": "secu_owasp-top10-2021-securite-owasp-babbusteam_2026-04_v1.pdf",
+      "titre": "OWASP Top 10 (2021)",
+      "description": "Les dix risques de sécurité applicative web les plus critiques selon l'OWASP.",
+      "tags": [
+        "Sécurité",
+        "OWASP"
+      ]
+    },
+    {
+      "filename": "secu_pentest-methodologie-securite-pentest-babbusteam_2026-04_v1.pdf",
+      "titre": "Méthodologie de test d'intrusion",
+      "description": "Phases d'un pentest : reconnaissance, scan, exploitation, post-exploitation, rapport.",
+      "tags": [
+        "Sécurité",
+        "Pentest"
+      ]
+    },
+    {
+      "filename": "secu_pki-et-certificats-ssl-securite-cryptographie-babbusteam_2026-04_v1.pdf",
+      "titre": "PKI et certificats SSL/TLS",
+      "description": "Autorités de certification, chaîne de confiance et fonctionnement des certificats.",
+      "tags": [
+        "Sécurité",
+        "Cryptographie"
+      ]
+    },
+    {
+      "filename": "socio_socialisation-babbusteam_2026-06_v1.md",
+      "titre": "La socialisation",
+      "description": "Comment l'individu intègre les normes et valeurs de sa société, et le rôle des agents de socialisation.",
+      "tags": [
+        "Sociologie"
+      ]
+    },
+    {
+      "filename": "sport_bienfaits-activite-physique-babbusteam_2026-06_v1.md",
+      "titre": "Les bienfaits de l'activité physique",
+      "description": "Effets de l'exercice régulier sur le corps et l'esprit, et recommandations de base.",
+      "tags": [
+        "Sport",
+        "Santé"
+      ]
+    },
+    {
+      "filename": "sport_regles-football-babbusteam_2026-06_v1.md",
+      "titre": "Les règles de base du football",
+      "description": "Principes essentiels du football : déroulé d'un match, hors-jeu et fautes courantes.",
+      "tags": [
+        "Sport"
+      ]
+    }
+  ]
+}
