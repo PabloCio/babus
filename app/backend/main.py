@@ -3,14 +3,17 @@ import json
 import re
 import hashlib
 import datetime
+from pathlib import Path
 from contextlib import asynccontextmanager
+from alembic import command
+from alembic.config import Config
 from fastapi import FastAPI
 from sqlalchemy import text
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app.config import ALLOWED_ORIGINS
-from app.database import Base, SessionLocal, engine
+from app.database import SessionLocal
 from app.routers import fiches, search, auth, favoris, comments, admin, reports
 from app.models import User, Fiche, Comment, Like
 from app.auth import hash_password
@@ -297,49 +300,8 @@ def _seed_demo_realism(uploads_dir: str):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # 1) Créer les tables d'abord — indispensable sur une base vierge,
-    #    sinon les ALTER TABLE ci-dessous échouent (la table n'existe pas encore).
-    Base.metadata.create_all(bind=engine)
-    # 2) Migrations idempotentes : colonnes ajoutées après coup + index.
-    with engine.connect() as conn:
-        conn.execute(text(
-            "ALTER TABLE users ADD COLUMN IF NOT EXISTS role VARCHAR(20) NOT NULL DEFAULT 'contributeur'"
-        ))
-        # Ancien rôle unique « standard » : devient « contributeur »
-        conn.execute(text("UPDATE users SET role = 'contributeur' WHERE role = 'standard'"))
-        conn.execute(text("ALTER TABLE users ALTER COLUMN role SET DEFAULT 'contributeur'"))
-        conn.execute(text(
-            "ALTER TABLE fiches ADD COLUMN IF NOT EXISTS views INTEGER NOT NULL DEFAULT 0"
-        ))
-        conn.execute(text(
-            "ALTER TABLE fiches ADD COLUMN IF NOT EXISTS original_filename VARCHAR(255)"
-        ))
-        conn.execute(text(
-            "ALTER TABLE fiches ADD COLUMN IF NOT EXISTS domaine VARCHAR(50)"
-        ))
-        conn.execute(text(
-            "ALTER TABLE fiches ADD COLUMN IF NOT EXISTS user_id INTEGER "
-            "REFERENCES users(id) ON DELETE SET NULL"
-        ))
-        conn.execute(text("CREATE INDEX IF NOT EXISTS ix_fiches_user_id ON fiches (user_id)"))
-        # Recherche insensible aux accents (unaccent) : "demo" trouve "démographie".
-        conn.execute(text("CREATE EXTENSION IF NOT EXISTS unaccent"))
-        conn.execute(text(
-            "ALTER TABLE favoris_dossiers ADD COLUMN IF NOT EXISTS public BOOLEAN NOT NULL DEFAULT FALSE"
-        ))
-        conn.execute(text(
-            "ALTER TABLE favoris_dossiers ADD COLUMN IF NOT EXISTS share_token VARCHAR(36)"
-        ))
-        conn.execute(text(
-            "CREATE UNIQUE INDEX IF NOT EXISTS uq_likes_fiche_user ON likes (fiche_id, user_id)"
-        ))
-        conn.execute(text(
-            "CREATE INDEX IF NOT EXISTS idx_fiches_domaine ON fiches (domaine)"
-        ))
-        conn.execute(text(
-            "CREATE INDEX IF NOT EXISTS idx_fiches_search_vector ON fiches USING GIN(search_vector)"
-        ))
-        conn.commit()
+    # Le schéma suit les migrations de migrations/versions/.
+    command.upgrade(Config(Path(__file__).with_name("alembic.ini")), "head")
     uploads_dir = os.getenv("UPLOADS_DIR", "/uploads")
     os.makedirs(uploads_dir, exist_ok=True)
     _seed_fiches_from_uploads(uploads_dir)

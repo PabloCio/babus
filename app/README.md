@@ -27,7 +27,8 @@ app/
 │   │   ├── schemas.py      # Pydantic validation
 │   │   ├── auth.py         # JWT + password hashing
 │   │   └── database.py     # Engine SQLAlchemy
-│   └── main.py             # FastAPI app + migrations idempotentes
+│   ├── migrations/         # versions du schéma (Alembic)
+│   └── main.py             # FastAPI app, applique les migrations au démarrage
 ├── frontend/
 │   └── src/
 │       ├── views/          # Home, Search, Upload, Fiche, Favoris, Admin, Profile…
@@ -52,6 +53,17 @@ docker compose up --build
 | Swagger docs | http://localhost:8000/docs |
 
 ---
+
+## Migrations de la base
+
+Le backend applique les migrations en attente à chaque démarrage. Après une modification de `app/models.py` (stack lancée, depuis `app/`) :
+
+```bash
+docker compose exec backend alembic revision --autogenerate -m "ajoute ..."
+docker compose exec backend alembic check   # le modèle et la base concordent
+```
+
+Relire le fichier généré dans `backend/migrations/versions/` avant de le committer.
 
 ## Comptes de démo
 
