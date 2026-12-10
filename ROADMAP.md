@@ -17,7 +17,11 @@ Version finale industrialisée, avec tous ses documents et preuves, au Forum de 
 
 ## Maintenant
 
-Phase 1. Toutes les tâches sont **proposées** : l'équipe les valide, les priorise et se les répartit (T03), avant le départ de Rayane le 14/12.
+Phase 1, après le suivi N°1 du 10/12/2026.
+
+- **Fait** : CDC v1 sur le modèle 2026-27, logo et lien de l'outil, déposés dans OpenInov le 10/12. Backlog MoSCoW dans [SPEC.md](SPEC.md).
+- **Reste pour le dépôt D2 du 04/03** : archives .zip de l'application (T49, Adil) et revue technique soldée (T39, Pablo).
+- **Répartition** : chaque tâche a un responsable. Pablo prend la gestion, le backend et les dépôts, Jérémy le frontend et l'UI, Adil l'infrastructure et le déploiement. Rayane (B2) est en stage du 14/12 au 26/02 : ses tâches commencent à son retour, le 01/03.
 
 ## En attente d'une décision
 
