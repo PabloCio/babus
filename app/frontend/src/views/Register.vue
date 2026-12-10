@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-[calc(100vh-56px)] flex items-center justify-center px-6">
     <div class="w-full max-w-md">
-      <div class="bg-white rounded-2xl shadow-sm border border-surface-border p-8">
+      <div class="bg-surface rounded-2xl shadow-sm border border-surface-border p-8">
 
         <h1 class="mb-1">Créer un compte</h1>
         <p class="text-text-secondary mb-8" style="font-size: 15px;">

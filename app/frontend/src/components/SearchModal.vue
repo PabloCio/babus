@@ -150,7 +150,7 @@ function typeColor(type) {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(15, 23, 42, 0.5);
+  background: rgb(var(--c-shadow) / 0.5);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: flex-start;
@@ -161,10 +161,10 @@ function typeColor(type) {
 .modal-panel {
   width: 100%;
   max-width: 640px;
-  background: rgba(255, 255, 255, 0.97);
+  background: rgb(var(--c-surface) / 0.97);
   border-radius: 16px;
-  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.25);
-  border: 1px solid rgba(27, 42, 74, 0.08);
+  box-shadow: 0 24px 64px rgb(var(--c-shadow) / 0.25);
+  border: 1px solid rgb(var(--c-ink) / 0.08);
   overflow: hidden;
 }
 
@@ -177,7 +177,7 @@ function typeColor(type) {
 .search-icon {
   width: 20px;
   height: 20px;
-  color: #9CA3AF;
+  color: rgb(var(--c-muted));
   flex-shrink: 0;
 }
 .search-input {
@@ -187,23 +187,23 @@ function typeColor(type) {
   outline: none;
   font-size: 17px;
   font-family: 'Montserrat', system-ui, sans-serif;
-  color: #1B2A4A;
-  caret-color: #4AADCE;
+  color: rgb(var(--c-heading));
+  caret-color: rgb(var(--c-accent));
 }
-.search-input::placeholder { color: #9CA3AF; }
+.search-input::placeholder { color: rgb(var(--c-muted)); }
 
 .kbd-hint {
   font-size: 11px;
   font-family: 'Montserrat', system-ui, sans-serif;
-  background: #F3F4F6;
-  color: #6B7280;
-  border: 1px solid #E5E7EB;
+  background: rgb(var(--c-surface-2));
+  color: rgb(var(--c-text-2));
+  border: 1px solid rgb(var(--c-border));
   border-radius: 4px;
   padding: 2px 6px;
   flex-shrink: 0;
 }
 
-.modal-divider { height: 1px; background: rgba(0,0,0,0.06); }
+.modal-divider { height: 1px; background: rgb(var(--c-shadow) / 0.06); }
 
 .results-list {
   max-height: 360px;
@@ -215,7 +215,7 @@ function typeColor(type) {
   padding: 24px;
   text-align: center;
   font-size: 14px;
-  color: #9CA3AF;
+  color: rgb(var(--c-muted));
   font-family: 'Montserrat', system-ui, sans-serif;
 }
 
@@ -230,7 +230,7 @@ function typeColor(type) {
   transition: background 120ms ease;
 }
 .result-item:hover,
-.result-item-active { background: rgba(74, 173, 206, 0.08); }
+.result-item-active { background: rgb(var(--c-accent) / 0.08); }
 
 .result-badge {
   font-size: 10px;
@@ -241,9 +241,9 @@ function typeColor(type) {
   border-radius: 5px;
   flex-shrink: 0;
 }
-.result-badge-pdf { background: rgba(239,68,68,0.12); color: #ef4444; }
-.result-badge-md  { background: rgba(59,130,246,0.12); color: #3b82f6; }
-.result-badge-txt { background: rgba(34,197,94,0.12);  color: #22c55e; }
+.result-badge-pdf { background: rgb(var(--c-danger) / 0.12); color: rgb(var(--c-danger)); }
+.result-badge-md  { background: rgb(var(--c-info) / 0.12); color: rgb(var(--c-info)); }
+.result-badge-txt { background: rgb(var(--c-success) / 0.12);  color: rgb(var(--c-success)); }
 
 .result-content {
   flex: 1;
@@ -255,7 +255,7 @@ function typeColor(type) {
 .result-title {
   font-size: 14px;
   font-weight: 600;
-  color: #1B2A4A;
+  color: rgb(var(--c-heading));
   font-family: 'Montserrat', system-ui, sans-serif;
   white-space: nowrap;
   overflow: hidden;
@@ -263,7 +263,7 @@ function typeColor(type) {
 }
 .result-desc {
   font-size: 12px;
-  color: #6B7280;
+  color: rgb(var(--c-text-2));
   font-family: 'Montserrat', system-ui, sans-serif;
   white-space: nowrap;
   overflow: hidden;
@@ -277,8 +277,8 @@ function typeColor(type) {
 }
 .result-tag {
   font-size: 11px;
-  background: #F3F4F6;
-  color: #6B7280;
+  background: rgb(var(--c-surface-2));
+  color: rgb(var(--c-text-2));
   border-radius: 4px;
   padding: 1px 6px;
   font-family: 'Montserrat', system-ui, sans-serif;
@@ -288,19 +288,19 @@ function typeColor(type) {
   display: flex;
   gap: 16px;
   padding: 10px 20px;
-  border-top: 1px solid rgba(0,0,0,0.06);
+  border-top: 1px solid rgb(var(--c-shadow) / 0.06);
   font-size: 11px;
-  color: #9CA3AF;
+  color: rgb(var(--c-muted));
   font-family: 'Montserrat', system-ui, sans-serif;
 }
 .kbd {
   display: inline-block;
-  background: #F3F4F6;
-  border: 1px solid #E5E7EB;
+  background: rgb(var(--c-surface-2));
+  border: 1px solid rgb(var(--c-border));
   border-radius: 3px;
   padding: 1px 5px;
   font-size: 10px;
-  color: #6B7280;
+  color: rgb(var(--c-text-2));
   margin-right: 3px;
 }
 

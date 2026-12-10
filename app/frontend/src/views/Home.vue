@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen flex flex-col items-center justify-center px-6 text-center"
-       style="background: radial-gradient(ellipse at bottom right, #FDF0E8 0%, #F0F6FA 50%, #E8F4F8 100%);">
+       style="background: radial-gradient(ellipse at bottom right, rgb(var(--c-cta) / .1) 0%, rgb(var(--c-bg)) 50%, rgb(var(--c-accent) / .1) 100%);">
 
     <!-- Logo : icône SVG vectorielle (~19 Ko) + wordmark en vrai texte HTML
          (Montserrat) — net partout, contrairement au texte embarqué dans le SVG
@@ -16,7 +16,7 @@
 
     <!-- Accroche -->
     <p class="max-w-md mx-auto leading-relaxed"
-       style="font-size: 20px; font-weight: 500; color: #1B2A4A; margin-bottom: 32px;">
+       style="font-size: 20px; font-weight: 500; color: rgb(var(--c-heading)); margin-bottom: 32px;">
       La base de connaissances construite par et pour sa communauté.
     </p>
 
@@ -50,14 +50,14 @@
   font-size: 88px;
   line-height: 1;
   letter-spacing: 0.01em;
-  color: #1B3A5C;
+  color: rgb(var(--c-heading));
 }
 .logo-baseline {
   font-family: 'Montserrat', system-ui, sans-serif;
   font-weight: 500;
   font-size: 28px;
   letter-spacing: 0.12em;
-  color: #1B3A5C;
+  color: rgb(var(--c-heading));
   margin-top: 6px;
   margin-bottom: 40px;
 }
@@ -68,14 +68,14 @@
   gap: 0.5rem;
   padding: 1rem 2rem;
   border-radius: 0.875rem;
-  background: #E8845A;
-  color: white;
+  background: rgb(var(--c-cta));
+  color: rgb(var(--c-surface));
   font-size: 17px;
   font-weight: 500;
   text-decoration: none;
   transition: background 200ms ease;
 }
-.btn-hero-primary:hover { background: #D5704A; }
+.btn-hero-primary:hover { background: rgb(var(--c-cta-hover)); }
 
 .btn-hero-upload {
   display: inline-flex;
@@ -83,13 +83,13 @@
   gap: 0.5rem;
   padding: 1rem 2rem;
   border-radius: 0.875rem;
-  border: 2px solid #E07840;
-  color: #E07840;
+  border: 2px solid rgb(var(--c-cta));
+  color: rgb(var(--c-cta));
   background: transparent;
   font-size: 17px;
   font-weight: 500;
   text-decoration: none;
   transition: background 200ms ease, color 200ms ease;
 }
-.btn-hero-upload:hover { background: #E07840; color: white; }
+.btn-hero-upload:hover { background: rgb(var(--c-cta)); color: rgb(var(--c-surface)); }
 </style>

@@ -17,9 +17,9 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
         </button>
-        <span class="sb-label font-display font-bold tracking-wide" style="font-size: 22px; color: #1B2A4A;">BABUS</span>
+        <span class="sb-label font-display font-bold tracking-wide" style="font-size: 22px; color: rgb(var(--c-heading));">BABUS</span>
       </div>
-      <p class="sb-label mt-1 italic" style="font-size: 13px; color: #6B7280; padding-left: 3.5rem;">Base de connaissances</p>
+      <p class="sb-label mt-1 italic" style="font-size: 13px; color: rgb(var(--c-text-2)); padding-left: 3.5rem;">Base de connaissances</p>
     </div>
 
     <div class="separator mx-2" />
@@ -108,7 +108,7 @@
               @keydown.esc="showNewDossier = false"
               type="text"
               placeholder="Nom du dossier…"
-              class="flex-1 text-xs px-2 py-1.5 rounded-lg border border-surface-border focus:outline-none focus:border-accent bg-white"
+              class="flex-1 text-xs px-2 py-1.5 rounded-lg border border-surface-border focus:outline-none focus:border-accent bg-surface"
               autofocus
             />
             <button @click="createDossier" class="px-2 py-1 rounded-lg bg-accent/10 text-accent text-xs hover:bg-accent/20 transition-colors">
@@ -120,7 +120,7 @@
         <!-- Liste des dossiers -->
         <Transition name="expand">
           <div v-if="isOpen && favOpen" class="mt-0.5 ml-9 space-y-0.5">
-            <div v-if="dossiers.length === 0" class="px-3 py-2 text-xs" style="color: #9CA3AF;">
+            <div v-if="dossiers.length === 0" class="px-3 py-2 text-xs" style="color: rgb(var(--c-muted));">
               Aucun dossier
             </div>
             <div
@@ -187,20 +187,30 @@
     <!-- Footer -->
     <div class="separator mx-2" />
     <div class="sidebar-footer py-5">
-      <!-- Toggle dark mode -->
-      <button @click="toggleDark" class="auth-btn w-full mb-2" :title="dark ? 'Passer en mode clair' : 'Passer en mode sombre'">
-        <svg v-if="dark" class="nav-icon flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 7a5 5 0 100 10A5 5 0 0012 7z"/>
+      <!-- Choix du thème -->
+      <button @click="toggleSection('theme')" class="auth-btn w-full mb-2" title="Thème" :aria-expanded="isOpen && themeOpen">
+        <svg class="nav-icon flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 100 18c.8 0 1.5-.7 1.5-1.5 0-.4-.15-.74-.39-1-.23-.26-.38-.6-.38-1 0-.83.67-1.5 1.5-1.5H16a5 5 0 005-5c0-4.42-4.03-8-9-8zM7.5 11.5h.01M10.5 7.5h.01M15 7.5h.01"/>
         </svg>
-        <svg v-else class="nav-icon flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
-        </svg>
-        <span class="sb-label">{{ dark ? 'Mode clair' : 'Mode sombre' }}</span>
+        <span class="sb-label">Thème : {{ themeNom }}</span>
       </button>
+      <Transition name="expand">
+        <div v-if="isOpen && themeOpen" class="mb-2 grid grid-cols-2 gap-1">
+          <button
+            v-for="t in THEMES" :key="t.id"
+            @click="setTheme(t.id)"
+            class="theme-choice" :class="{ 'theme-choice--active': theme === t.id }"
+            :aria-pressed="theme === t.id"
+          >
+            <span class="theme-dot" :style="{ background: t.fond, borderColor: t.accent }" />
+            {{ t.nom }}
+          </button>
+        </div>
+      </Transition>
 
       <!-- Connecté : info user + logout -->
       <div v-if="isAuthenticated" class="space-y-2">
-        <RouterLink to="/profil" class="profile-link text-xs flex items-center gap-1.5 group" style="color: #6B7280;" :title="user?.username">
+        <RouterLink to="/profil" class="profile-link text-xs flex items-center gap-1.5 group" style="color: rgb(var(--c-text-2));" :title="user?.username">
           <svg class="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
           </svg>
@@ -224,7 +234,7 @@ import { useRouter } from 'vue-router'
 import { useSidebar } from '../composables/useSidebar'
 import { useAuth } from '../composables/useAuth'
 import { useToast } from '../composables/useToast'
-import { useDarkMode } from '../composables/useDarkMode'
+import { useTheme, THEMES } from '../composables/useTheme'
 import { useHistory } from '../composables/useHistory'
 
 const { isOpen, toggle } = useSidebar()
@@ -232,7 +242,9 @@ const { isAuthenticated, user, authHeaders, logout } = useAuth()
 const isAdmin = computed(() => user.value?.role === 'admin')
 const toast = useToast()
 const router = useRouter()
-const { dark, toggle: toggleDark } = useDarkMode()
+const { theme, setTheme } = useTheme()
+const themeNom = computed(() => THEMES.find(t => t.id === theme.value)?.nom)
+const themeOpen = ref(false)
 const { getHistory } = useHistory()
 
 const favOpen = ref(false)
@@ -248,7 +260,7 @@ watch(isOpen, () => { history.value = getHistory().slice(0, 5) })
 
 // Rail plié : cliquer sur une section déplie la barre et ouvre la section
 function toggleSection(name) {
-  const section = name === 'fav' ? favOpen : histOpen
+  const section = { fav: favOpen, hist: histOpen, theme: themeOpen }[name]
   if (!isOpen.value) {
     toggle()
     section.value = true
@@ -306,12 +318,12 @@ function handleLogout() {
 
 <style scoped>
 .sidebar-panel {
-  background: rgba(255, 255, 255, 0.9);
+  background: rgb(var(--c-surface) / 0.9);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-radius: 0 16px 16px 0;
-  box-shadow: 8px 0 32px rgba(27, 42, 74, 0.12);
-  border-right: 1px solid rgba(27, 42, 74, 0.08);
+  box-shadow: 8px 0 32px rgb(var(--c-shadow) / 0.12);
+  border-right: 1px solid rgb(var(--c-ink) / 0.08);
   overflow: hidden;
   white-space: nowrap;
   transition: width 250ms ease-out;
@@ -326,12 +338,12 @@ function handleLogout() {
 .is-collapsed .sb-label { opacity: 0; pointer-events: none; }
 
 .menu-btn { padding: 0.625rem; border-radius: 0.625rem; transition: background 150ms ease; }
-.menu-btn:hover { background: rgba(224, 120, 64, 0.08); }
-.menu-btn .nav-icon { color: #1B2A4A; }
-.menu-btn:hover .nav-icon { color: #E07840; }
+.menu-btn:hover { background: rgb(var(--c-cta) / 0.08); }
+.menu-btn .nav-icon { color: rgb(var(--c-heading)); }
+.menu-btn:hover .nav-icon { color: rgb(var(--c-cta)); }
 
-.separator { height: 1px; background: rgba(0, 0, 0, 0.06); }
-.nav-icon { width: 20px; height: 20px; color: #4AADCE; }
+.separator { height: 1px; background: rgb(var(--c-shadow) / 0.06); }
+.nav-icon { width: 20px; height: 20px; color: rgb(var(--c-accent)); }
 
 .sidebar-item {
   display: flex;
@@ -344,16 +356,16 @@ function handleLogout() {
   font-weight: 500;
   font-family: 'Montserrat', system-ui, sans-serif;
   letter-spacing: 0.02em;
-  color: #2D3748;
+  color: rgb(var(--c-text));
   cursor: pointer;
   transition: color 150ms ease, transform 150ms ease;
   width: 100%;
 }
-.sidebar-item:hover { color: #E07840; }
+.sidebar-item:hover { color: rgb(var(--c-cta)); }
 .sidebar-panel:not(.is-collapsed) .sidebar-item:hover { transform: translateX(4px); }
-.sidebar-item:hover .nav-icon { color: #E07840; }
-.sidebar-item-active { color: #E07840 !important; }
-.sidebar-item-active .nav-icon { color: #E07840 !important; }
+.sidebar-item:hover .nav-icon { color: rgb(var(--c-cta)); }
+.sidebar-item-active { color: rgb(var(--c-cta)) !important; }
+.sidebar-item-active .nav-icon { color: rgb(var(--c-cta)) !important; }
 
 .sidebar-subitem {
   display: flex;
@@ -362,11 +374,11 @@ function handleLogout() {
   font-size: 13px;
   font-family: 'Montserrat', system-ui, sans-serif;
   letter-spacing: 0.03em;
-  color: #6B7280;
+  color: rgb(var(--c-text-2));
   transition: color 150ms ease, transform 150ms ease;
   text-decoration: none;
 }
-.sidebar-subitem:hover { color: #E07840; transform: translateX(4px); }
+.sidebar-subitem:hover { color: rgb(var(--c-cta)); transform: translateX(4px); }
 
 .hist-type {
   flex-shrink: 0;
@@ -376,9 +388,9 @@ function handleLogout() {
   padding: 0.05rem 0.35rem;
   border-radius: 4px;
 }
-.hist-type--pdf { background: rgba(239,68,68,0.12); color: #EF4444; }
-.hist-type--md  { background: rgba(59,130,246,0.12); color: #3B82F6; }
-.hist-type--txt { background: rgba(34,197,94,0.12);  color: #22C55E; }
+.hist-type--pdf { background: rgb(var(--c-danger) / 0.12); color: rgb(var(--c-danger)); }
+.hist-type--md  { background: rgb(var(--c-info) / 0.12); color: rgb(var(--c-info)); }
+.hist-type--txt { background: rgb(var(--c-success) / 0.12);  color: rgb(var(--c-success)); }
 
 .auth-btn {
   display: flex;
@@ -390,43 +402,35 @@ function handleLogout() {
   font-size: 15px;
   font-weight: 500;
   font-family: 'Montserrat', system-ui, sans-serif;
-  color: #6B7280;
+  color: rgb(var(--c-text-2));
   cursor: pointer;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgb(var(--c-shadow) / 0.08);
+  background: rgb(var(--c-shadow) / 0.03);
   transition: color 150ms ease, background 150ms ease;
   width: 100%;
 }
 .auth-btn { padding-left: calc(0.625rem - 1px); }
-.auth-btn .nav-icon { color: #6B7280; }
+.auth-btn .nav-icon { color: rgb(var(--c-text-2)); }
 .profile-link { padding-left: 0.625rem; overflow: hidden; }
 .profile-link svg { width: 20px; height: 20px; }
-.auth-btn:hover { color: #E07840; background: rgba(224, 120, 64, 0.06); }
-.auth-btn:hover .nav-icon { color: #E07840; }
+.auth-btn:hover { color: rgb(var(--c-cta)); background: rgb(var(--c-cta) / 0.06); }
+.auth-btn:hover .nav-icon { color: rgb(var(--c-cta)); }
+
+.theme-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  font-size: 13px;
+  color: rgb(var(--c-text-2));
+}
+.theme-choice:hover { color: rgb(var(--c-cta)); }
+.theme-choice--active { border-color: rgb(var(--c-accent)); color: rgb(var(--c-text)); }
+.theme-dot { width: 14px; height: 14px; flex-shrink: 0; border-radius: 9999px; border: 3px solid; }
 
 .expand-enter-active, .expand-leave-active { transition: all 0.2s ease; overflow: hidden; }
 .expand-enter-from, .expand-leave-to { opacity: 0; max-height: 0; }
 .expand-enter-to, .expand-leave-from { opacity: 1; max-height: 300px; }
-</style>
-
-<style>
-/* Dark mode overrides pour les éléments scoped de la sidebar */
-.dark .sidebar-panel {
-  background: rgba(15, 23, 42, 0.96);
-  box-shadow: 8px 0 32px rgba(0, 0, 0, 0.35);
-  border-right-color: rgba(255, 255, 255, 0.06);
-}
-.dark .menu-btn .nav-icon { color: #CBD5E1; }
-.dark .menu-btn:hover .nav-icon { color: #E07840; }
-.dark .separator { background: rgba(255, 255, 255, 0.07); }
-.dark .sidebar-item { color: #CBD5E1; }
-.dark .sidebar-item:hover { color: #E07840; }
-.dark .sidebar-subitem { color: #94A3B8; }
-.dark .sidebar-subitem:hover { color: #E07840; }
-.dark .auth-btn {
-  color: #94A3B8;
-  border-color: rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.04);
-}
-.dark .auth-btn .nav-icon { color: #94A3B8; }
 </style>

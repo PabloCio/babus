@@ -73,18 +73,18 @@ const visiblePages = computed(() => {
   height: 2rem;
   padding: 0 0.5rem;
   border-radius: 8px;
-  border: 1px solid rgba(27, 42, 74, 0.1);
-  background: rgba(255, 255, 255, 0.9);
-  color: #4B5563;
+  border: 1px solid rgb(var(--c-ink) / 0.1);
+  background: rgb(var(--c-surface) / 0.9);
+  color: rgb(var(--c-text-2));
   font-size: 13px;
   font-family: 'Montserrat', system-ui, sans-serif;
   cursor: pointer;
   transition: all 150ms ease;
 }
 .page-btn--active {
-  background: #E07840;
-  border-color: #E07840;
-  color: white;
+  background: rgb(var(--c-cta));
+  border-color: rgb(var(--c-cta));
+  color: rgb(var(--c-surface));
   font-weight: 600;
 }
 </style>

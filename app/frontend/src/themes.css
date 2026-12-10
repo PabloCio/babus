@@ -1,0 +1,109 @@
+/* Palettes : triplets RGB, pour garder la transparence (rgb(var(--c-x) / .5)). */
+:root,
+[data-theme='light'] {
+  --c-bg: 240 246 250;
+  --c-surface: 255 255 255;
+  --c-surface-2: 244 246 249;
+  --c-surface-3: 232 237 244;
+  --c-border: 209 217 230;
+  --c-heading: 27 58 92;
+  --c-text: 27 58 92;
+  --c-text-2: 74 96 112;
+  --c-muted: 143 160 176;
+  --c-accent: 77 184 184;
+  --c-accent-hover: 61 168 168;
+  --c-accent-light: 127 207 207;
+  --c-cta: 232 132 90;
+  --c-cta-hover: 213 112 74;
+  --c-on-accent: 255 255 255;
+  --c-danger: 239 68 68;
+  --c-success: 22 163 74;
+  --c-info: 59 130 246;
+  --c-warning: 217 119 6;
+  --c-purple: 124 58 237;
+  --c-code-bg: 30 41 59;
+  --c-ink: 27 42 74;
+  --c-shadow: 27 42 74;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --c-bg: 15 23 42;
+  --c-surface: 30 41 59;
+  --c-surface-2: 22 32 50;
+  --c-surface-3: 39 52 73;
+  --c-border: 51 65 85;
+  --c-heading: 241 245 249;
+  --c-text: 226 232 240;
+  --c-text-2: 163 177 198;
+  --c-muted: 124 139 161;
+  --c-accent: 77 184 184;
+  --c-accent-hover: 61 168 168;
+  --c-accent-light: 127 207 207;
+  --c-cta: 232 132 90;
+  --c-cta-hover: 213 112 74;
+  --c-on-accent: 255 255 255;
+  --c-danger: 248 113 113;
+  --c-success: 74 222 128;
+  --c-info: 96 165 250;
+  --c-warning: 251 191 36;
+  --c-purple: 167 139 250;
+  --c-code-bg: 11 18 32;
+  --c-ink: 255 255 255;
+  --c-shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+[data-theme='monokai'] {
+  --c-bg: 39 40 34;
+  --c-surface: 47 48 42;
+  --c-surface-2: 52 53 46;
+  --c-surface-3: 62 61 50;
+  --c-border: 73 72 62;
+  --c-heading: 248 248 242;
+  --c-text: 248 248 242;
+  --c-text-2: 207 207 194;
+  --c-muted: 144 144 138;
+  --c-accent: 102 217 239;
+  --c-accent-hover: 79 199 222;
+  --c-accent-light: 161 239 255;
+  --c-cta: 249 38 114;
+  --c-cta-hover: 224 30 102;
+  --c-on-accent: 30 31 28;
+  --c-danger: 255 97 136;
+  --c-success: 166 226 46;
+  --c-info: 102 217 239;
+  --c-warning: 253 151 31;
+  --c-purple: 174 129 255;
+  --c-code-bg: 30 31 28;
+  --c-ink: 248 248 242;
+  --c-shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+[data-theme='dracula'] {
+  --c-bg: 40 42 54;
+  --c-surface: 49 51 66;
+  --c-surface-2: 45 47 61;
+  --c-surface-3: 59 62 80;
+  --c-border: 68 71 90;
+  --c-heading: 248 248 242;
+  --c-text: 248 248 242;
+  --c-text-2: 191 194 213;
+  --c-muted: 139 147 184;
+  --c-accent: 189 147 249;
+  --c-accent-hover: 168 123 240;
+  --c-accent-light: 214 188 250;
+  --c-cta: 255 121 198;
+  --c-cta-hover: 245 95 181;
+  --c-on-accent: 40 42 54;
+  --c-danger: 255 85 85;
+  --c-success: 80 250 123;
+  --c-info: 139 233 253;
+  --c-warning: 255 184 108;
+  --c-purple: 189 147 249;
+  --c-code-bg: 33 34 44;
+  --c-ink: 248 248 242;
+  --c-shadow: 0 0 0;
+  color-scheme: dark;
+}

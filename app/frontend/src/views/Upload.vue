@@ -36,7 +36,7 @@
             :key="tag"
             @click="toggleTag(tag)"
             :class="form.tags.includes(tag)
-              ? 'bg-accent text-white border-accent'
+              ? 'bg-accent text-on-accent border-accent'
               : 'bg-surface-secondary text-text-secondary border-surface-border hover:border-accent/50'"
             class="tag-pill border text-sm transition-all duration-150"
           >
@@ -121,7 +121,7 @@
         <div class="w-full bg-surface-border rounded-full h-2 overflow-hidden">
           <div
             class="h-2 rounded-full transition-all duration-200"
-            style="background: linear-gradient(90deg, #4AADCE, #E07840);"
+            style="background: linear-gradient(90deg, rgb(var(--c-accent)), rgb(var(--c-cta)));"
             :style="{ width: uploadProgress + '%' }"
           />
         </div>
@@ -248,7 +248,7 @@ async function submit() {
   letter-spacing: 0.04em;
   flex-shrink: 0;
 }
-.file-icon--pdf { background: rgba(239, 68, 68, 0.12); color: #EF4444; }
-.file-icon--md  { background: rgba(74, 173, 206, 0.12); color: #4AADCE; }
-.file-icon--txt { background: rgba(22, 163, 74, 0.12);  color: #16A34A; }
+.file-icon--pdf { background: rgb(var(--c-danger) / 0.12); color: rgb(var(--c-danger)); }
+.file-icon--md  { background: rgb(var(--c-accent) / 0.12); color: rgb(var(--c-accent)); }
+.file-icon--txt { background: rgb(var(--c-success) / 0.12);  color: rgb(var(--c-success)); }
 </style>
