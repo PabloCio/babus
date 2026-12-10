@@ -2,8 +2,9 @@
   <!-- Bouton flèche — seul et unique contrôle -->
   <button
     @click="toggle"
-    class="arrow-btn fixed top-1/2 -translate-y-1/2 z-[60] w-8 h-8 flex items-center justify-center rounded-full transition-all duration-[250ms] ease-out"
-    :style="{ left: isOpen ? '292px' : '56px' }"
+    class="arrow-btn fixed top-1/2 -translate-y-1/2 z-[60] flex items-center justify-center rounded-full transition-all duration-[250ms] ease-out"
+    :class="isOpen ? 'w-8 h-8' : 'w-6 h-6'"
+    :style="{ left: isOpen ? '292px' : '40px' }"
     aria-label="Ouvrir/Fermer le menu"
   >
     <svg
@@ -18,7 +19,7 @@
   <!-- Panneau glassmorphism -->
   <!-- Pliée : rail d'icônes ; dépliée : panneau complet -->
   <div class="sidebar-panel fixed left-0 top-0 h-full z-50 flex flex-col"
-       :class="isOpen ? 'w-[284px]' : 'w-[72px] is-collapsed'">
+       :class="isOpen ? 'w-[284px]' : 'w-[52px] is-collapsed'">
 
     <!-- Header -->
     <div class="sidebar-header px-7 pt-8 pb-6">
@@ -322,13 +323,17 @@ function handleLogout() {
 .is-collapsed .label { display: none; }
 .is-collapsed .sidebar-header { padding-left: 0; padding-right: 0; text-align: center; }
 .is-collapsed .sidebar-nav,
-.is-collapsed .sidebar-footer { padding-left: 0.5rem; padding-right: 0.5rem; }
-.is-collapsed .separator { margin-left: 0.75rem; margin-right: 0.75rem; }
+.is-collapsed .sidebar-footer { padding-left: 0.375rem; padding-right: 0.375rem; }
+.is-collapsed .separator { margin-left: 0.5rem; margin-right: 0.5rem; }
+.is-collapsed .sidebar-item,
+.is-collapsed .auth-btn { padding: 0.625rem 0; }
+.is-collapsed .nav-icon { width: 20px; height: 20px; }
 .is-collapsed .sidebar-item,
 .is-collapsed .auth-btn,
 .is-collapsed .profile-link { justify-content: center; }
 .is-collapsed .sidebar-item:hover { transform: none; }
-.is-collapsed .profile-link svg { width: 22px; height: 22px; }
+.is-collapsed .profile-link { padding-left: 0; padding-right: 0; }
+.is-collapsed .profile-link svg { width: 20px; height: 20px; }
 
 .arrow-btn {
   background: rgba(255, 255, 255, 0.94);
