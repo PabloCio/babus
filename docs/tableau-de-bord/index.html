@@ -145,7 +145,6 @@ footer{color:var(--muted);font-size:13px;margin-top:32px}
     </div>
     <ul class="retenir" id="retenir"></ul>
     <div class="cons" id="cons"></div>
-    <p class="mode" id="cons-src"></p>
   </section>
 
   <section id="taches">
@@ -309,8 +308,6 @@ function drawConsignes() {
   $("#cons").innerHTML = ss.map(s => `<details id="c-${esc(s.id)}"><summary><div class="n"><span>${esc(s.titre)}${s.pour === "tous" ? "" : ` <span class="tag b2">${esc(s.pour)}</span>`}</span></div><div class="r">${esc(s.resume)}</div></summary>
     <ul>${s.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul><div class="src">Source : ${esc(s.source)}</div></details>`).join("");
   $("#cons-tout").textContent = "Tout déplier";
-  const src = repo ? `https://github.com/${repo.owner}/${repo.name}/blob/main/projet/consignes/consignes.toml` : "";
-  $("#cons-src").innerHTML = `Synthèse de l'équipe, d'après : ${esc(c.meta.documents.join(" ; "))}. Originaux dans OpenInov.${src ? ` Modifier : <a href="${src}" target="_blank" rel="noopener">projet/consignes/consignes.toml</a>.` : ""}`;
 }
 
 function drawAll() { drawKpis(); drawBoard(); drawTimeline(); drawTeam(); drawLists(); }

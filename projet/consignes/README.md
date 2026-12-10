@@ -10,7 +10,6 @@ Documents d'origine, hors dépôt (dossier `sources/`, ignoré par git), téléc
 
 - Le 23/06/2027, on présente la version finale industrialisée, avec tous ses documents et ses preuves.
 - Au Forum, on est une entreprise sur un salon : on démontre, on vante et on vend notre solution.
-- Le coach suit le projet à tout moment dans notre outil : la répartition M2 / B2 doit vivre, jamais rester figée.
 
 ## L'objectif de l'année
 
@@ -57,19 +56,6 @@ Source : Note pédagogique, phase Innov-Lead §2 et §4.
 
 Source : Consignes §2 ; note pédagogique, phase Innov-Member §4.
 
-## Comment on est évalués
-
-**Une note annuelle qui mélange notre sérieux toute l'année et les notes des jurys du Forum.**
-
-- Suivi annuel : présence aux réunions, participation, respect des consignes, professionnalisme.
-- Contenu du CDC, des documentations annexes et du livrable final.
-- Notes des jurys au Forum : chaque jury note les projets qu'il choisit, en scannant le QR-code du totem. Une note par jury, confidentielle.
-- Les jurys : enseignants, équipes administratives, pédagogiques et de développement du campus, professionnels (tuteurs, directions), partenaires (organisme financier, parrain).
-- Les jurys vont où ils veulent : un stand qui n'attire pas n'est pas noté.
-- Les pondérations ne sont pas communiquées.
-
-Source : Note pédagogique, Notation et Jurys.
-
 ## Le jour du Forum
 
 **Mercredi 23/06/2027 à 10h00, sur un stand préparé par le coach, que l'équipe complète.**
@@ -92,53 +78,3 @@ Source : Consignes §1 ; note pédagogique, Forum de l'Innovation.
 - Le jour de la réunion, les versions déposées sont verrouillées ; on redépose une nouvelle version pour la réunion suivante.
 
 Source : Consignes §1 et §5.
-
-## Les rendus OpenInov
-
-**Tout se redépose cette année, logo et CDC compris, et les versions repartent à v1. Tous les membres peuvent déposer.**
-
-- Logo : .svg, .png ou .jpg, 512 × 512 px. Obligatoire.
-- Cahier des charges : .docx, modèle 2026-27 uniquement. Obligatoire.
-- Lien vers l'outil de gestion de projet. Obligatoire.
-- Application finale : un .zip par partie (« Front web », « API back-end »…), qui permet de la reconstruire et de l'installer, 500 Mo au plus. Obligatoire.
-- Autres documents, un titre clair chacun : documentations technique, d'installation, de maintenance, utilisateur ; rapport de tests et de recette ; affiche produit ; étude financière. Obligatoire.
-- Lien Figma. Facultatif.
-- OpenInov nomme et range les fichiers dans le Drive du campus : rien à renommer, aucun dossier à gérer.
-
-Source : Consignes §3.3 et §5.
-
-## Le cahier des charges
-
-**Le document de référence de chaque suivi : il doit vivre toute l'année.**
-
-- Modèle 2026-27 obligatoire, téléchargé dans OpenInov sur la page du projet ; y recopier le CDC de l'an dernier.
-- Nouveaux chapitres : modèle économique, tests et recette, risques du projet, usage de l'IA générative.
-- Ne supprimer aucun chapitre ; laisser vides ceux qui ne concernent pas notre niveau ; on peut en ajouter.
-- En M2, soigner : tests et recette, spécificités et livrables en exploitation, modèle économique, risques.
-- À chaque dépôt : incrémenter la version (v1, v2…) et compléter le tableau « Historique des versions ».
-- Le lien de l'outil de gestion de projet figure au chapitre 8.
-
-Source : Consignes §4.
-
-## L'outil de gestion de projet
-
-**Ce tableau de bord : le coach le lit quand il veut, il doit montrer qui fait quoi et comment ça évolue.**
-
-- Outil au choix ; le nôtre est ce tableau de bord, public, alimenté par projet/plan.toml (décision Q5).
-- Le coach y a accès en simple lecture et peut s'y connecter librement toute l'année.
-- La répartition des tâches entre M2 et B2 et son évolution sont un élément majeur de la note : l'outil doit évoluer, jamais rester figé.
-- Son lien se dépose dans OpenInov et figure dans le CDC.
-
-Source : Consignes §6 ; note pédagogique, outil web.
-
-## Nos accès
-
-**Des identifiants OpenInov neufs, envoyés par email par le campus.**
-
-- Identifiant prenom.nom (celui de l'an dernier s'il existait) et nouveau mot de passe, valables jusqu'au 31/08/2027. Les accès de l'an dernier ne marchent plus.
-- Adresse de connexion : dans l'email des identifiants.
-- Une question, un mot de passe perdu : répondre à cet email, la réponse arrive au coach.
-- « Mes rendus » garde un onglet par année pour consulter les dépôts précédents.
-- Consignes de 2025-26 : dans le dossier Google Drive de l'ancien groupe, avec le CDC v5 et le logo v2. Celles de cette année les remplacent.
-
-Source : Consignes §3.2 et §3.3.
