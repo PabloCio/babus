@@ -1,5 +1,5 @@
 <template>
-  <div class="app-root min-h-screen flex flex-col relative pl-[72px]">
+  <div class="app-root min-h-screen flex flex-col relative pl-[52px]">
 
     <!-- Motifs décoratifs — uniquement sur les pages secondaires -->
     <div v-if="!isHome" class="fixed inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
