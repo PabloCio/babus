@@ -3,11 +3,11 @@
   <!-- Non authentifié -->
   <div v-if="!isAuthenticated" class="flex items-center justify-center min-h-[60vh]">
     <div class="text-center">
-      <svg class="w-16 h-16 mx-auto mb-4 opacity-30" fill="none" stroke="#1B2A4A" stroke-width="1.5" viewBox="0 0 24 24">
+      <svg class="w-16 h-16 mx-auto mb-4 opacity-30" fill="none" style="stroke: rgb(var(--c-heading))" stroke-width="1.5" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
       </svg>
-      <h1 class="font-display text-2xl font-bold mb-2" style="color: #1B2A4A;">Mes Favoris</h1>
-      <p class="text-sm mb-6" style="color: #9CA3AF;">Connecte-toi pour accéder à tes favoris.</p>
+      <h1 class="font-display text-2xl font-bold mb-2" style="color: rgb(var(--c-heading));">Mes Favoris</h1>
+      <p class="text-sm mb-6" style="color: rgb(var(--c-muted));">Connecte-toi pour accéder à tes favoris.</p>
       <RouterLink to="/login" class="btn-primary px-8 py-3 text-base inline-block">Se connecter</RouterLink>
     </div>
   </div>
@@ -18,19 +18,19 @@
     <!-- Vue dossier sélectionné : liste des fiches -->
     <div v-if="dossierActif">
       <div class="flex items-center gap-3 mb-8">
-        <button @click="retourDossiers" class="flex items-center gap-1.5 text-sm transition-colors" style="color: #9CA3AF;" @mouseenter="e => e.currentTarget.style.color='#E07840'" @mouseleave="e => e.currentTarget.style.color='#9CA3AF'">
+        <button @click="retourDossiers" class="flex items-center gap-1.5 text-sm transition-colors" style="color: rgb(var(--c-muted));" @mouseenter="e => e.currentTarget.style.color='rgb(var(--c-cta))'" @mouseleave="e => e.currentTarget.style.color='rgb(var(--c-muted))'">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
           </svg>
           Tous les dossiers
         </button>
-        <span style="color: #D1D9E6;">/</span>
-        <h1 class="font-display font-bold text-xl" style="color: #1B2A4A;">{{ dossierActif.nom }}</h1>
+        <span style="color: rgb(var(--c-border));">/</span>
+        <h1 class="font-display font-bold text-xl" style="color: rgb(var(--c-heading));">{{ dossierActif.nom }}</h1>
       </div>
 
       <!-- Chargement -->
       <div v-if="loadingFiches" class="flex justify-center py-20">
-        <svg class="animate-spin w-8 h-8" style="color: #4AADCE;" fill="none" viewBox="0 0 24 24">
+        <svg class="animate-spin w-8 h-8" style="color: rgb(var(--c-accent));" fill="none" viewBox="0 0 24 24">
           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
           <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
         </svg>
@@ -38,8 +38,8 @@
 
       <!-- Vide -->
       <div v-else-if="fiches.length === 0" class="text-center py-20">
-        <p class="text-sm" style="color: #9CA3AF;">Aucune fiche dans ce dossier.</p>
-        <RouterLink to="/recherche" class="mt-4 inline-block text-sm font-medium transition-colors" style="color: #E07840;">
+        <p class="text-sm" style="color: rgb(var(--c-muted));">Aucune fiche dans ce dossier.</p>
+        <RouterLink to="/recherche" class="mt-4 inline-block text-sm font-medium transition-colors" style="color: rgb(var(--c-cta));">
           Rechercher des fiches →
         </RouterLink>
       </div>
@@ -50,11 +50,11 @@
           <FicheCard :fiche="fiche" />
           <button
             @click.prevent="retirerFiche(fiche.id)"
-            class="absolute top-2 right-2 w-6 h-6 flex items-center justify-center rounded-full bg-white/90 opacity-0 group-hover:opacity-100 transition-all shadow-sm"
+            class="absolute top-2 right-2 w-6 h-6 flex items-center justify-center rounded-full bg-surface/90 opacity-0 group-hover:opacity-100 transition-all shadow-sm"
             title="Retirer des favoris"
-            style="color: #9CA3AF;"
-            @mouseenter="e => e.currentTarget.style.color='#EF4444'"
-            @mouseleave="e => e.currentTarget.style.color='#9CA3AF'"
+            style="color: rgb(var(--c-muted));"
+            @mouseenter="e => e.currentTarget.style.color='rgb(var(--c-danger))'"
+            @mouseleave="e => e.currentTarget.style.color='rgb(var(--c-muted))'"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
@@ -66,11 +66,11 @@
 
     <!-- Vue liste des dossiers -->
     <div v-else>
-      <h1 class="font-display font-bold text-2xl mb-8" style="color: #1B2A4A;">Mes Favoris</h1>
+      <h1 class="font-display font-bold text-2xl mb-8" style="color: rgb(var(--c-heading));">Mes Favoris</h1>
 
       <!-- Chargement -->
       <div v-if="loadingDossiers" class="flex justify-center py-20">
-        <svg class="animate-spin w-8 h-8" style="color: #4AADCE;" fill="none" viewBox="0 0 24 24">
+        <svg class="animate-spin w-8 h-8" style="color: rgb(var(--c-accent));" fill="none" viewBox="0 0 24 24">
           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
           <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
         </svg>
@@ -78,11 +78,11 @@
 
       <!-- Vide -->
       <div v-else-if="dossiers.length === 0" class="text-center py-20">
-        <svg class="w-14 h-14 mx-auto mb-4 opacity-20" fill="none" stroke="#1B2A4A" stroke-width="1.5" viewBox="0 0 24 24">
+        <svg class="w-14 h-14 mx-auto mb-4 opacity-20" fill="none" style="stroke: rgb(var(--c-heading))" stroke-width="1.5" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>
         </svg>
-        <p class="text-sm mb-1" style="color: #9CA3AF;">Aucun dossier de favoris.</p>
-        <p class="text-xs" style="color: #9CA3AF;">Crée un dossier depuis le menu latéral.</p>
+        <p class="text-sm mb-1" style="color: rgb(var(--c-muted));">Aucun dossier de favoris.</p>
+        <p class="text-xs" style="color: rgb(var(--c-muted));">Crée un dossier depuis le menu latéral.</p>
       </div>
 
       <!-- Grid dossiers -->
@@ -94,19 +94,19 @@
         >
           <!-- Zone cliquable -->
           <RouterLink :to="`/favoris?dossier=${d.id}`" class="flex-1 block">
-            <svg class="w-8 h-8 mb-3 transition-colors" style="color: #4AADCE;" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <svg class="w-8 h-8 mb-3 transition-colors" style="color: rgb(var(--c-accent));" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>
             </svg>
-            <p class="font-semibold text-base" style="color: #1B2A4A;">{{ d.nom }}</p>
-            <p class="text-xs mt-1" style="color: #9CA3AF;">{{ formatDate(d.created_at) }}</p>
+            <p class="font-semibold text-base" style="color: rgb(var(--c-heading));">{{ d.nom }}</p>
+            <p class="text-xs mt-1" style="color: rgb(var(--c-muted));">{{ formatDate(d.created_at) }}</p>
           </RouterLink>
 
           <!-- Actions partage -->
-          <div class="flex items-center gap-2 mt-3 pt-3" style="border-top: 1px solid rgba(27,42,74,0.07);">
+          <div class="flex items-center gap-2 mt-3 pt-3" style="border-top: 1px solid rgb(var(--c-ink) / 0.07);">
             <button
               @click.stop="toggleVisibility(d)"
               class="flex items-center gap-1 text-xs px-2 py-1 rounded-full transition-colors"
-              :style="d.public ? 'background:#E0F7F4;color:#2E9E7A;' : 'background:#F3F4F6;color:#9CA3AF;'"
+              :style="d.public ? 'background:rgb(var(--c-accent) / .14);color:rgb(var(--c-accent));' : 'background:rgb(var(--c-surface-2));color:rgb(var(--c-muted));'"
               :title="d.public ? 'Rendre privé' : 'Rendre public'"
             >
               <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -119,7 +119,7 @@
               v-if="d.public && d.share_token"
               @click.stop="copyShareLink(d.share_token)"
               class="flex items-center gap-1 text-xs px-2 py-1 rounded-full transition-colors"
-              style="background:#EFF6FF;color:#3B82F6;"
+              style="background:rgb(var(--c-info) / .12);color:rgb(var(--c-info));"
               title="Copier le lien de partage"
             >
               <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -223,13 +223,13 @@ watch(dossierId, (id) => { if (id) loadFiches(id) }, { immediate: true })
   flex-direction: column;
   padding: 1.5rem;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(27, 42, 74, 0.08);
-  box-shadow: 0 2px 12px rgba(27, 42, 74, 0.06);
+  background: rgb(var(--c-surface) / 0.88);
+  border: 1px solid rgb(var(--c-ink) / 0.08);
+  box-shadow: 0 2px 12px rgb(var(--c-shadow) / 0.06);
   transition: transform 150ms ease, box-shadow 150ms ease;
 }
 .dossier-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(27, 42, 74, 0.12);
+  box-shadow: 0 6px 20px rgb(var(--c-shadow) / 0.12);
 }
 </style>

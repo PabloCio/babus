@@ -47,12 +47,12 @@ const { toasts } = useToast()
   font-size: 13.5px;
   font-family: 'Montserrat', system-ui, sans-serif;
   font-weight: 500;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 16px rgb(var(--c-shadow) / 0.12);
   max-width: 320px;
 }
 
-.toast--success { background: #fff; border: 1px solid rgba(22, 163, 74, 0.25); color: #15803d; }
-.toast--error   { background: #fff; border: 1px solid rgba(239, 68, 68, 0.25); color: #dc2626; }
+.toast--success { background: rgb(var(--c-surface)); border: 1px solid rgb(var(--c-success) / 0.25); color: rgb(var(--c-success)); }
+.toast--error   { background: rgb(var(--c-surface)); border: 1px solid rgb(var(--c-danger) / 0.25); color: rgb(var(--c-danger)); }
 
 .toast-enter-active, .toast-leave-active { transition: opacity 200ms ease, transform 200ms ease; }
 .toast-enter-from { opacity: 0; transform: translateY(8px); }

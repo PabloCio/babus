@@ -20,14 +20,14 @@
     <div v-if="availableDomaines.length" class="flex flex-wrap gap-2 mb-3">
       <button
         @click="toggleDomaine(null)"
-        :class="selectedDomaine === null ? 'bg-accent text-white border-accent' : 'bg-surface-secondary text-text-secondary border-surface-border hover:border-accent/50'"
+        :class="selectedDomaine === null ? 'bg-accent text-on-accent border-accent' : 'bg-surface-secondary text-text-secondary border-surface-border hover:border-accent/50'"
         class="tag-pill border text-sm font-medium transition-all duration-150"
       >Tous</button>
       <button
         v-for="d in availableDomaines"
         :key="d.domaine"
         @click="toggleDomaine(d.domaine)"
-        :class="selectedDomaine === d.domaine ? 'bg-accent text-white border-accent' : 'bg-surface-secondary text-text-secondary border-surface-border hover:border-accent/50'"
+        :class="selectedDomaine === d.domaine ? 'bg-accent text-on-accent border-accent' : 'bg-surface-secondary text-text-secondary border-surface-border hover:border-accent/50'"
         class="tag-pill border text-sm font-medium transition-all duration-150"
       >{{ d.domaine }} <span class="opacity-60">{{ d.count }}</span></button>
     </div>
@@ -52,7 +52,7 @@
         v-for="t in ['pdf','md','txt']"
         :key="t"
         @click="toggleType(t)"
-        :class="selectedType === t ? 'bg-accent text-white border-accent' : 'bg-surface-secondary text-text-secondary border-surface-border hover:border-accent/50'"
+        :class="selectedType === t ? 'bg-accent text-on-accent border-accent' : 'bg-surface-secondary text-text-secondary border-surface-border hover:border-accent/50'"
         class="tag-pill border text-xs font-semibold uppercase tracking-wide transition-all duration-150"
       >{{ t }}</button>
     </div>
@@ -76,7 +76,7 @@
           v-for="tag in availableTags"
           :key="tag"
           @click="toggleTag(tag)"
-          :class="selectedTags.includes(tag) ? 'bg-accent text-white border-accent' : 'bg-surface-secondary text-text-secondary border-surface-border hover:border-accent/50'"
+          :class="selectedTags.includes(tag) ? 'bg-accent text-on-accent border-accent' : 'bg-surface-secondary text-text-secondary border-surface-border hover:border-accent/50'"
           class="tag-pill border text-sm transition-all duration-150"
         >{{ tag }}</button>
       </div>

@@ -65,9 +65,9 @@
               <!-- Dropdown dossiers -->
               <Transition name="fade-drop">
                 <div v-if="favMenuOpen" class="fav-dropdown">
-                  <p class="px-3 pt-2.5 pb-1 text-xs font-semibold" style="color: #9CA3AF; letter-spacing: 0.06em;">AJOUTER DANS…</p>
-                  <div v-if="loadingDossiers" class="px-3 py-2 text-xs" style="color: #9CA3AF;">Chargement…</div>
-                  <div v-else-if="dossiers.length === 0" class="px-3 py-2 text-xs" style="color: #9CA3AF;">Aucun dossier — crée-en un depuis le menu.</div>
+                  <p class="px-3 pt-2.5 pb-1 text-xs font-semibold" style="color: rgb(var(--c-muted)); letter-spacing: 0.06em;">AJOUTER DANS…</p>
+                  <div v-if="loadingDossiers" class="px-3 py-2 text-xs" style="color: rgb(var(--c-muted));">Chargement…</div>
+                  <div v-else-if="dossiers.length === 0" class="px-3 py-2 text-xs" style="color: rgb(var(--c-muted));">Aucun dossier — crée-en un depuis le menu.</div>
                   <button
                     v-for="d in dossiers"
                     :key="d.id"
@@ -148,7 +148,7 @@
         <div
           v-else-if="fiche.filetype === 'md'"
           ref="mdContainer"
-          class="prose prose-sm md-content max-w-none p-8 bg-white"
+          class="prose prose-sm md-content max-w-none p-8 bg-surface"
           v-html="renderedMd"
         />
         <!-- TXT -->
@@ -159,7 +159,7 @@
       </div>
       <!-- Fiches similaires -->
       <div v-if="similarFiches.length > 0" class="mt-10">
-        <h2 class="font-display font-bold text-lg mb-4" style="color: #1B2A4A;">Fiches similaires</h2>
+        <h2 class="font-display font-bold text-lg mb-4" style="color: rgb(var(--c-heading));">Fiches similaires</h2>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <FicheCard v-for="f in similarFiches" :key="f.id" :fiche="f" />
         </div>
@@ -167,7 +167,7 @@
 
       <!-- Section commentaires -->
       <div class="mt-8">
-        <h2 class="font-display font-bold text-lg mb-4" style="color: #1B2A4A;">
+        <h2 class="font-display font-bold text-lg mb-4" style="color: rgb(var(--c-heading));">
           Commentaires
           <span class="text-sm font-normal text-text-muted ml-2">{{ comments.length }}</span>
         </h2>
@@ -205,7 +205,7 @@
             <div class="flex items-start justify-between gap-3">
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2 mb-1">
-                  <span class="text-sm font-semibold" style="color: #1B2A4A;">{{ c.username }}</span>
+                  <span class="text-sm font-semibold" style="color: rgb(var(--c-heading));">{{ c.username }}</span>
                   <span class="text-xs text-text-muted">{{ formatDate(c.created_at) }}</span>
                 </div>
                 <p class="text-sm text-text-secondary leading-relaxed whitespace-pre-wrap">{{ c.contenu }}</p>
@@ -230,7 +230,7 @@
     <Transition name="modal-fade">
       <div v-if="editModalOpen" class="modal-backdrop" @click.self="editModalOpen = false">
         <div class="modal-box">
-          <h2 class="font-display font-bold text-lg mb-5" style="color: #1B2A4A;">Modifier la fiche</h2>
+          <h2 class="font-display font-bold text-lg mb-5" style="color: rgb(var(--c-heading));">Modifier la fiche</h2>
           <div class="space-y-4">
             <div>
               <label class="label">Titre</label>
@@ -507,7 +507,11 @@ const renderedMd = computed(() =>
 )
 
 // Mermaid : sécurité stricte (contenu non fiable), pas de rendu auto.
-mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'default' })
+const initMermaid = () => mermaid.initialize({
+  startOnLoad: false,
+  securityLevel: 'strict',
+  theme: document.documentElement.dataset.theme === 'light' ? 'default' : 'dark',
+})
 
 // Lance Mermaid sur les diagrammes présents dans le conteneur Markdown.
 async function runMermaid() {
@@ -517,6 +521,7 @@ async function runMermaid() {
   if (!el) return  // div pas encore monté (ex. loading encore true)
   const nodes = el.querySelectorAll('.mermaid:not([data-processed])')
   if (nodes.length) {
+    initMermaid()
     try { await mermaid.run({ nodes: Array.from(nodes) }) } catch { /* diagramme invalide → ignoré */ }
   }
 }
@@ -540,25 +545,25 @@ function typeColor(type) {
   gap: 0.375rem;
   padding: 0.375rem 0.75rem;
   border-radius: 8px;
-  border: 1px solid rgba(27, 42, 74, 0.12);
-  background: rgba(255, 255, 255, 0.9);
-  color: #4B5563;
+  border: 1px solid rgb(var(--c-ink) / 0.12);
+  background: rgb(var(--c-surface) / 0.9);
+  color: rgb(var(--c-text-2));
   cursor: pointer;
   transition: all 150ms ease;
   font-family: 'Montserrat', system-ui, sans-serif;
 }
-.fav-btn:hover { color: #E07840; border-color: rgba(224, 120, 64, 0.3); background: rgba(224, 120, 64, 0.05); }
-.fav-btn--ok { color: #16A34A !important; border-color: rgba(22, 163, 74, 0.3) !important; background: rgba(22, 163, 74, 0.06) !important; }
+.fav-btn:hover { color: rgb(var(--c-cta)); border-color: rgb(var(--c-cta) / 0.3); background: rgb(var(--c-cta) / 0.05); }
+.fav-btn--ok { color: rgb(var(--c-success)) !important; border-color: rgb(var(--c-success) / 0.3) !important; background: rgb(var(--c-success) / 0.06) !important; }
 
 .fav-dropdown {
   position: absolute;
   right: 0;
   top: calc(100% + 6px);
   min-width: 200px;
-  background: rgba(255, 255, 255, 0.97);
-  border: 1px solid rgba(27, 42, 74, 0.1);
+  background: rgb(var(--c-surface) / 0.97);
+  border: 1px solid rgb(var(--c-ink) / 0.1);
   border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(27, 42, 74, 0.14);
+  box-shadow: 0 8px 24px rgb(var(--c-shadow) / 0.14);
   z-index: 100;
   overflow: hidden;
 }
@@ -571,12 +576,12 @@ function typeColor(type) {
   padding: 0.5rem 0.75rem;
   font-size: 13px;
   font-family: 'Montserrat', system-ui, sans-serif;
-  color: #374151;
+  color: rgb(var(--c-text));
   cursor: pointer;
   transition: background 120ms ease, color 120ms ease;
   text-align: left;
 }
-.fav-dropdown-item:hover { background: rgba(224, 120, 64, 0.08); color: #E07840; }
+.fav-dropdown-item:hover { background: rgb(var(--c-cta) / 0.08); color: rgb(var(--c-cta)); }
 
 .fade-drop-enter-active, .fade-drop-leave-active { transition: opacity 150ms ease, transform 150ms ease; }
 .fade-drop-enter-from, .fade-drop-leave-to { opacity: 0; transform: translateY(-6px); }
@@ -592,15 +597,15 @@ function typeColor(type) {
   transition: all 150ms ease;
   font-family: 'Montserrat', system-ui, sans-serif;
 }
-.admin-btn--edit { border-color: rgba(74, 173, 206, 0.3); background: rgba(74, 173, 206, 0.08); color: #4AADCE; }
-.admin-btn--edit:hover { background: rgba(74, 173, 206, 0.18); }
-.admin-btn--delete { border-color: rgba(239, 68, 68, 0.25); background: rgba(239, 68, 68, 0.07); color: #EF4444; }
-.admin-btn--delete:hover { background: rgba(239, 68, 68, 0.15); }
+.admin-btn--edit { border-color: rgb(var(--c-accent) / 0.3); background: rgb(var(--c-accent) / 0.08); color: rgb(var(--c-accent)); }
+.admin-btn--edit:hover { background: rgb(var(--c-accent) / 0.18); }
+.admin-btn--delete { border-color: rgb(var(--c-danger) / 0.25); background: rgb(var(--c-danger) / 0.07); color: rgb(var(--c-danger)); }
+.admin-btn--delete:hover { background: rgb(var(--c-danger) / 0.15); }
 
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.35);
+  background: rgb(var(--c-shadow) / 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -608,12 +613,12 @@ function typeColor(type) {
   padding: 1rem;
 }
 .modal-box {
-  background: #fff;
+  background: rgb(var(--c-surface));
   border-radius: 16px;
   padding: 2rem;
   width: 100%;
   max-width: 480px;
-  box-shadow: 0 16px 48px rgba(27, 42, 74, 0.18);
+  box-shadow: 0 16px 48px rgb(var(--c-shadow) / 0.18);
 }
 .modal-fade-enter-active, .modal-fade-leave-active { transition: opacity 200ms ease; }
 .modal-fade-enter-from, .modal-fade-leave-to { opacity: 0; }
@@ -624,73 +629,73 @@ function typeColor(type) {
   gap: 0.25rem;
   padding: 0.3rem 0.6rem;
   border-radius: 8px;
-  border: 1px solid rgba(27, 42, 74, 0.12);
-  background: rgba(255, 255, 255, 0.9);
-  color: #9CA3AF;
+  border: 1px solid rgb(var(--c-ink) / 0.12);
+  background: rgb(var(--c-surface) / 0.9);
+  color: rgb(var(--c-muted));
   cursor: pointer;
   transition: all 150ms ease;
   font-family: 'Montserrat', system-ui, sans-serif;
 }
-.like-btn:hover { color: #EF4444; border-color: rgba(239, 68, 68, 0.3); }
-.like-btn--active { color: #EF4444 !important; border-color: rgba(239, 68, 68, 0.3) !important; background: rgba(239, 68, 68, 0.06) !important; }
+.like-btn:hover { color: rgb(var(--c-danger)); border-color: rgb(var(--c-danger) / 0.3); }
+.like-btn--active { color: rgb(var(--c-danger)) !important; border-color: rgb(var(--c-danger) / 0.3) !important; background: rgb(var(--c-danger) / 0.06) !important; }
 
 .comment-card {
   padding: 1rem 1.25rem;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(27, 42, 74, 0.07);
-  box-shadow: 0 1px 6px rgba(27, 42, 74, 0.05);
+  background: rgb(var(--c-surface) / 0.88);
+  border: 1px solid rgb(var(--c-ink) / 0.07);
+  box-shadow: 0 1px 6px rgb(var(--c-shadow) / 0.05);
 }
 </style>
 
 <style>
 /* ── Rendu Markdown des fiches (thème clair, fond blanc) ───────────────────── */
-.md-content { color: #374151; }
+.md-content { color: rgb(var(--c-text)); }
 .md-content h1, .md-content h2, .md-content h3, .md-content h4 {
-  color: #1B3A5C; font-family: 'Montserrat', system-ui, sans-serif; font-weight: 700;
+  color: rgb(var(--c-heading)); font-family: 'Montserrat', system-ui, sans-serif; font-weight: 700;
 }
 .md-content h1 { font-size: 1.7em; margin: 0 0 .6em; }
-.md-content h2 { font-size: 1.3em; margin: 1.4em 0 .5em; padding-bottom: .25em; border-bottom: 1px solid #E8EDF4; }
+.md-content h2 { font-size: 1.3em; margin: 1.4em 0 .5em; padding-bottom: .25em; border-bottom: 1px solid rgb(var(--c-border)); }
 .md-content h3 { font-size: 1.1em; margin: 1.1em 0 .4em; }
 .md-content p, .md-content li { line-height: 1.75; }
-.md-content strong { color: #1B3A5C; font-weight: 700; }
-.md-content a { color: #3DA8A8; text-decoration: underline; }
+.md-content strong { color: rgb(var(--c-heading)); font-weight: 700; }
+.md-content a { color: rgb(var(--c-accent)); text-decoration: underline; }
 .md-content ul { list-style: disc; padding-left: 1.4em; }
 .md-content ol { list-style: decimal; padding-left: 1.4em; }
-.md-content code { background: #EEF2F7; color: #0E7C7B; padding: .12em .4em; border-radius: 4px; font-size: .88em; }
-.md-content pre { background: #1B2A4A; color: #e6e6e6; padding: 1rem; border-radius: 10px; overflow-x: auto; }
+.md-content code { background: rgb(var(--c-surface-3)); color: rgb(var(--c-accent)); padding: .12em .4em; border-radius: 4px; font-size: .88em; }
+.md-content pre { background: rgb(var(--c-code-bg)); color: #E2E8F0; padding: 1rem; border-radius: 10px; overflow-x: auto; }
 .md-content pre code { background: none; color: inherit; padding: 0; }
-.md-content blockquote { border-left: 3px solid #4DB8B8; padding: .2em 0 .2em 1rem; color: #4A6070; font-style: italic; }
-.md-content hr { border: none; border-top: 1px solid #D1D9E6; margin: 1.6em 0; }
+.md-content blockquote { border-left: 3px solid rgb(var(--c-accent)); padding: .2em 0 .2em 1rem; color: rgb(var(--c-text-2)); font-style: italic; }
+.md-content hr { border: none; border-top: 1px solid rgb(var(--c-border)); margin: 1.6em 0; }
 
 /* Tableaux */
 .md-content table { width: 100%; border-collapse: collapse; margin: 1.2em 0; font-size: .92em; }
-.md-content th, .md-content td { border: 1px solid #D1D9E6; padding: .55em .8em; text-align: left; }
-.md-content thead th { background: #1B3A5C; color: #fff; font-weight: 600; }
-.md-content tbody tr:nth-child(even) { background: #F4F6F9; }
+.md-content th, .md-content td { border: 1px solid rgb(var(--c-border)); padding: .55em .8em; text-align: left; }
+.md-content thead th { background: rgb(var(--c-surface-3)); color: rgb(var(--c-heading)); font-weight: 600; }
+.md-content tbody tr:nth-child(even) { background: rgb(var(--c-surface-2)); }
 
 /* ── Callouts (façon Obsidian) ────────────────────────────────────────────── */
 .md-content .callout {
-  border-left: 4px solid var(--cl, #4DB8B8);
-  background: var(--clbg, #EAF7F7);
+  border-left: 4px solid var(--cl, rgb(var(--c-accent)));
+  background: var(--clbg, rgb(var(--c-accent) / .12));
   border-radius: 8px; padding: .8em 1em; margin: 1.2em 0;
 }
-.md-content .callout-title { margin: 0 0 .3em; font-weight: 700; color: var(--cl, #1B3A5C); font-family: 'Montserrat', system-ui, sans-serif; }
-.md-content .callout-body { color: #374151; }
+.md-content .callout-title { margin: 0 0 .3em; font-weight: 700; color: var(--cl, rgb(var(--c-heading))); font-family: 'Montserrat', system-ui, sans-serif; }
+.md-content .callout-body { color: rgb(var(--c-text)); }
 .md-content .callout-body :last-child { margin-bottom: 0; }
 .md-content .callout-body p { margin: .3em 0; }
 
-.md-content .callout-info,    .md-content .callout-note     { --cl:#2563eb; --clbg:#eff4ff; }
+.md-content .callout-info,    .md-content .callout-note     { --cl:rgb(var(--c-info)); --clbg:rgb(var(--c-info) / .12); }
 .md-content .callout-tip,     .md-content .callout-success,
-.md-content .callout-check                                  { --cl:#0e9f6e; --clbg:#eafaf2; }
-.md-content .callout-warning, .md-content .callout-caution  { --cl:#d97706; --clbg:#fff7ec; }
-.md-content .callout-danger,  .md-content .callout-bug      { --cl:#dc2626; --clbg:#fdecec; }
-.md-content .callout-important                              { --cl:#7c3aed; --clbg:#f4efff; }
-.md-content .callout-example                                { --cl:#0891b2; --clbg:#e8f8fc; }
-.md-content .callout-question, .md-content .callout-faq     { --cl:#9333ea; --clbg:#f8effc; }
+.md-content .callout-check                                  { --cl:rgb(var(--c-success)); --clbg:rgb(var(--c-success) / .12); }
+.md-content .callout-warning, .md-content .callout-caution  { --cl:rgb(var(--c-warning)); --clbg:rgb(var(--c-warning) / .12); }
+.md-content .callout-danger,  .md-content .callout-bug      { --cl:rgb(var(--c-danger)); --clbg:rgb(var(--c-danger) / .12); }
+.md-content .callout-important                              { --cl:rgb(var(--c-purple)); --clbg:rgb(var(--c-purple) / .1); }
+.md-content .callout-example                                { --cl:rgb(var(--c-accent)); --clbg:rgb(var(--c-accent) / .12); }
+.md-content .callout-question, .md-content .callout-faq     { --cl:rgb(var(--c-purple)); --clbg:rgb(var(--c-purple) / .1); }
 .md-content .callout-abstract, .md-content .callout-summary,
-.md-content .callout-key, .md-content .callout-quote        { --cl:#0d9488; --clbg:#e9f7f6; }
+.md-content .callout-key, .md-content .callout-quote        { --cl:rgb(var(--c-accent)); --clbg:rgb(var(--c-accent) / .12); }
 
 /* Diagrammes Mermaid */
-.md-content .mermaid { display: flex; justify-content: center; background: #fff; border: 1px solid #E8EDF4; border-radius: 10px; padding: 1em; margin: 1.4em 0; overflow-x: auto; }
+.md-content .mermaid { display: flex; justify-content: center; background: rgb(var(--c-surface)); border: 1px solid rgb(var(--c-border)); border-radius: 10px; padding: 1em; margin: 1.4em 0; overflow-x: auto; }
 </style>

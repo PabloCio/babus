@@ -21,7 +21,7 @@
     <p class="text-text-secondary line-clamp-2 mb-3" style="font-size: 15px;">{{ fiche.description }}</p>
 
     <!-- Vues -->
-    <div class="flex items-center gap-1 mb-3 text-xs" style="color: #9CA3AF;">
+    <div class="flex items-center gap-1 mb-3 text-xs" style="color: rgb(var(--c-muted));">
       <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
         <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
@@ -75,8 +75,8 @@ function tagColor(type) {
   align-items: center;
   padding: 0.1rem 0.5rem;
   border-radius: 9999px;
-  background: rgba(22, 163, 74, 0.12);
-  color: #16A34A;
+  background: rgb(var(--c-success) / 0.12);
+  color: rgb(var(--c-success));
   font-size: 11px;
   font-weight: 600;
   font-family: 'Montserrat', system-ui, sans-serif;
@@ -87,8 +87,8 @@ function tagColor(type) {
   align-items: center;
   padding: 0.1rem 0.55rem;
   border-radius: 9999px;
-  background: rgba(224, 120, 64, 0.12);
-  color: #C2622E;
+  background: rgb(var(--c-cta) / 0.12);
+  color: rgb(var(--c-cta));
   font-size: 11px;
   font-weight: 600;
   font-family: 'Montserrat', system-ui, sans-serif;

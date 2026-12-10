@@ -1,16 +1,16 @@
 <template>
   <div class="max-w-4xl mx-auto px-6 py-10">
-    <h1 class="font-display font-bold text-2xl mb-2" style="color: #1B2A4A;">Tags</h1>
-    <p class="text-sm mb-8" style="color: #9CA3AF;">{{ tags.length }} tag{{ tags.length !== 1 ? 's' : '' }} utilisés dans la base</p>
+    <h1 class="font-display font-bold text-2xl mb-2" style="color: rgb(var(--c-heading));">Tags</h1>
+    <p class="text-sm mb-8" style="color: rgb(var(--c-muted));">{{ tags.length }} tag{{ tags.length !== 1 ? 's' : '' }} utilisés dans la base</p>
 
     <div v-if="loading" class="flex justify-center py-20">
-      <svg class="animate-spin w-7 h-7" style="color: #4AADCE;" fill="none" viewBox="0 0 24 24">
+      <svg class="animate-spin w-7 h-7" style="color: rgb(var(--c-accent));" fill="none" viewBox="0 0 24 24">
         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
       </svg>
     </div>
 
-    <div v-else-if="tags.length === 0" class="text-center py-20 text-sm" style="color: #9CA3AF;">
+    <div v-else-if="tags.length === 0" class="text-center py-20 text-sm" style="color: rgb(var(--c-muted));">
       Aucun tag pour l'instant.
     </div>
 
@@ -57,24 +57,24 @@ function tagSize(count) {
   gap: 0.375rem;
   padding: 0.5rem 1rem;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(27, 42, 74, 0.1);
-  color: #1B2A4A;
+  background: rgb(var(--c-surface) / 0.88);
+  border: 1px solid rgb(var(--c-ink) / 0.1);
+  color: rgb(var(--c-heading));
   font-weight: 500;
   font-family: 'Montserrat', system-ui, sans-serif;
   transition: all 150ms ease;
   text-decoration: none;
 }
 .tag-link:hover {
-  background: rgba(224, 120, 64, 0.08);
-  border-color: rgba(224, 120, 64, 0.4);
-  color: #E07840;
+  background: rgb(var(--c-cta) / 0.08);
+  border-color: rgb(var(--c-cta) / 0.4);
+  color: rgb(var(--c-cta));
 }
 .tag-count {
   font-size: 11px;
   font-weight: 600;
-  color: #9CA3AF;
-  background: rgba(27, 42, 74, 0.06);
+  color: rgb(var(--c-muted));
+  background: rgb(var(--c-ink) / 0.06);
   padding: 0.1rem 0.4rem;
   border-radius: 9999px;
 }

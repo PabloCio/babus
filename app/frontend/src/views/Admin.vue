@@ -2,11 +2,11 @@
   <!-- Accès refusé -->
   <div v-if="!isAdmin" class="flex items-center justify-center min-h-[60vh]">
     <div class="text-center">
-      <svg class="w-14 h-14 mx-auto mb-4 opacity-30" fill="none" stroke="#1B2A4A" stroke-width="1.5" viewBox="0 0 24 24">
+      <svg class="w-14 h-14 mx-auto mb-4 opacity-30" fill="none" style="stroke: rgb(var(--c-heading))" stroke-width="1.5" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
       </svg>
-      <h1 class="font-display text-2xl font-bold mb-2" style="color: #1B2A4A;">Accès restreint</h1>
-      <p class="text-sm mb-6" style="color: #9CA3AF;">Cette page est réservée aux administrateurs.</p>
+      <h1 class="font-display text-2xl font-bold mb-2" style="color: rgb(var(--c-heading));">Accès restreint</h1>
+      <p class="text-sm mb-6" style="color: rgb(var(--c-muted));">Cette page est réservée aux administrateurs.</p>
       <RouterLink to="/" class="btn-primary px-8 py-3 text-base inline-block">Retour à l'accueil</RouterLink>
     </div>
   </div>
@@ -14,7 +14,7 @@
   <!-- Dashboard admin -->
   <div v-else class="max-w-6xl mx-auto px-6 py-10">
     <div class="flex items-center justify-between mb-6">
-      <h1 class="font-display font-bold text-2xl" style="color: #1B2A4A;">Administration</h1>
+      <h1 class="font-display font-bold text-2xl" style="color: rgb(var(--c-heading));">Administration</h1>
       <RouterLink to="/upload" class="btn-primary text-sm px-4 py-2">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
@@ -39,7 +39,7 @@
       </div>
       <div class="stat-card">
         <p class="stat-label">Likes</p>
-        <p class="stat-value" style="color: #EF4444;">{{ stats.total_likes }}</p>
+        <p class="stat-value" style="color: rgb(var(--c-danger));">{{ stats.total_likes }}</p>
       </div>
     </div>
 
@@ -51,15 +51,15 @@
         <div class="space-y-3 mt-3">
           <div v-for="(type, label) in { PDF: 'pdf', Markdown: 'md', TXT: 'txt' }" :key="label">
             <div class="flex justify-between text-sm mb-1">
-              <span style="color: #374151;">{{ label }}</span>
-              <span class="font-medium" style="color: #1B2A4A;">{{ stats.by_type[type] ?? 0 }}</span>
+              <span style="color: rgb(var(--c-text));">{{ label }}</span>
+              <span class="font-medium" style="color: rgb(var(--c-heading));">{{ stats.by_type[type] ?? 0 }}</span>
             </div>
-            <div class="h-2 rounded-full overflow-hidden" style="background: rgba(27,42,74,0.08);">
+            <div class="h-2 rounded-full overflow-hidden" style="background: rgb(var(--c-ink) / 0.08);">
               <div
                 class="h-2 rounded-full transition-all duration-500"
                 :style="{
                   width: stats.total_fiches ? ((stats.by_type[type] ?? 0) / stats.total_fiches * 100) + '%' : '0%',
-                  background: { pdf: '#EF4444', md: '#4AADCE', txt: '#16A34A' }[type]
+                  background: { pdf: 'rgb(var(--c-danger))', md: 'rgb(var(--c-accent))', txt: 'rgb(var(--c-success))' }[type]
                 }"
               />
             </div>
@@ -72,14 +72,14 @@
         <h3 class="stat-panel-title">Top 5 fiches les plus aimées</h3>
         <div class="mt-3 space-y-2">
           <div v-for="(f, i) in stats.top_fiches" :key="f.id" class="flex items-center gap-3">
-            <span class="text-xs font-bold w-4 text-center" style="color: #9CA3AF;">{{ i + 1 }}</span>
-            <RouterLink :to="`/fiche/${f.id}`" class="flex-1 text-sm truncate hover:underline" style="color: #1B2A4A;">{{ f.titre }}</RouterLink>
-            <span class="flex items-center gap-1 text-xs" style="color: #EF4444;">
+            <span class="text-xs font-bold w-4 text-center" style="color: rgb(var(--c-muted));">{{ i + 1 }}</span>
+            <RouterLink :to="`/fiche/${f.id}`" class="flex-1 text-sm truncate hover:underline" style="color: rgb(var(--c-heading));">{{ f.titre }}</RouterLink>
+            <span class="flex items-center gap-1 text-xs" style="color: rgb(var(--c-danger));">
               <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
               {{ f.likes }}
             </span>
           </div>
-          <p v-if="stats.top_fiches.length === 0" class="text-sm text-center py-2" style="color: #9CA3AF;">Aucun like pour l'instant</p>
+          <p v-if="stats.top_fiches.length === 0" class="text-sm text-center py-2" style="color: rgb(var(--c-muted));">Aucun like pour l'instant</p>
         </div>
       </div>
     </div>
@@ -103,7 +103,7 @@
     <!-- Tableau -->
     <div class="admin-table-wrap">
       <div v-if="loading" class="flex justify-center py-16">
-        <svg class="animate-spin w-7 h-7" style="color: #4AADCE;" fill="none" viewBox="0 0 24 24">
+        <svg class="animate-spin w-7 h-7" style="color: rgb(var(--c-accent));" fill="none" viewBox="0 0 24 24">
           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
           <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
         </svg>
@@ -130,7 +130,7 @@
             class="admin-row"
           >
             <td class="td text-text-muted font-mono">#{{ f.id }}</td>
-            <td class="td font-medium" style="color: #1B2A4A; max-width: 260px;">
+            <td class="td font-medium" style="color: rgb(var(--c-heading)); max-width: 260px;">
               <RouterLink :to="`/fiche/${f.id}`" class="hover:underline truncate block">{{ f.titre }}</RouterLink>
             </td>
             <td class="td">
@@ -176,7 +176,7 @@
     <Transition name="modal-fade">
       <div v-if="editTarget" class="modal-backdrop" @click.self="editTarget = null">
         <div class="modal-box">
-          <h2 class="font-display font-bold text-lg mb-5" style="color: #1B2A4A;">Modifier la fiche #{{ editTarget.id }}</h2>
+          <h2 class="font-display font-bold text-lg mb-5" style="color: rgb(var(--c-heading));">Modifier la fiche #{{ editTarget.id }}</h2>
           <div class="space-y-4">
             <div>
               <label class="label">Titre</label>
@@ -331,17 +331,17 @@ onMounted(() => { load(); loadStats() })
 
 <style scoped>
 .admin-table-wrap {
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(27, 42, 74, 0.08);
+  background: rgb(var(--c-surface) / 0.9);
+  border: 1px solid rgb(var(--c-ink) / 0.08);
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 2px 12px rgba(27, 42, 74, 0.06);
+  box-shadow: 0 2px 12px rgb(var(--c-shadow) / 0.06);
 }
-.admin-thead-row { background: rgba(27, 42, 74, 0.03); border-bottom: 1px solid rgba(27, 42, 74, 0.08); }
-.th { padding: 0.75rem 1rem; text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9CA3AF; }
-.td { padding: 0.75rem 1rem; border-bottom: 1px solid rgba(27, 42, 74, 0.05); vertical-align: middle; }
+.admin-thead-row { background: rgb(var(--c-ink) / 0.03); border-bottom: 1px solid rgb(var(--c-ink) / 0.08); }
+.th { padding: 0.75rem 1rem; text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(var(--c-muted)); }
+.td { padding: 0.75rem 1rem; border-bottom: 1px solid rgb(var(--c-ink) / 0.05); vertical-align: middle; }
 .admin-row:last-child .td { border-bottom: none; }
-.admin-row:hover { background: rgba(27, 42, 74, 0.02); }
+.admin-row:hover { background: rgb(var(--c-ink) / 0.02); }
 
 .action-btn {
   display: inline-flex;
@@ -354,38 +354,38 @@ onMounted(() => { load(); loadStats() })
   cursor: pointer;
   transition: all 130ms ease;
 }
-.action-btn--edit { background: rgba(74, 173, 206, 0.1); color: #4AADCE; border-color: rgba(74, 173, 206, 0.2); }
-.action-btn--edit:hover { background: rgba(74, 173, 206, 0.2); }
-.action-btn--delete { background: rgba(239, 68, 68, 0.08); color: #EF4444; border-color: rgba(239, 68, 68, 0.2); }
-.action-btn--delete:hover { background: rgba(239, 68, 68, 0.18); }
+.action-btn--edit { background: rgb(var(--c-accent) / 0.1); color: rgb(var(--c-accent)); border-color: rgb(var(--c-accent) / 0.2); }
+.action-btn--edit:hover { background: rgb(var(--c-accent) / 0.2); }
+.action-btn--delete { background: rgb(var(--c-danger) / 0.08); color: rgb(var(--c-danger)); border-color: rgb(var(--c-danger) / 0.2); }
+.action-btn--delete:hover { background: rgb(var(--c-danger) / 0.18); }
 
 .modal-backdrop {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.35);
+  position: fixed; inset: 0; background: rgb(var(--c-shadow) / 0.35);
   display: flex; align-items: center; justify-content: center; z-index: 200; padding: 1rem;
 }
 .modal-box {
-  background: #fff; border-radius: 16px; padding: 2rem;
-  width: 100%; max-width: 480px; box-shadow: 0 16px 48px rgba(27,42,74,0.18);
+  background: rgb(var(--c-surface)); border-radius: 16px; padding: 2rem;
+  width: 100%; max-width: 480px; box-shadow: 0 16px 48px rgb(var(--c-shadow) / 0.18);
 }
 .modal-fade-enter-active, .modal-fade-leave-active { transition: opacity 200ms ease; }
 .modal-fade-enter-from, .modal-fade-leave-to { opacity: 0; }
 
 .stat-card {
-  background: rgba(255,255,255,0.9);
-  border: 1px solid rgba(27,42,74,0.08);
+  background: rgb(var(--c-surface) / 0.9);
+  border: 1px solid rgb(var(--c-ink) / 0.08);
   border-radius: 12px;
   padding: 1.25rem 1.5rem;
-  box-shadow: 0 2px 8px rgba(27,42,74,0.05);
+  box-shadow: 0 2px 8px rgb(var(--c-shadow) / 0.05);
 }
-.stat-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 0.5rem; }
-.stat-value { font-size: 2rem; font-weight: 700; color: #1B2A4A; line-height: 1; }
+.stat-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(var(--c-muted)); margin-bottom: 0.5rem; }
+.stat-value { font-size: 2rem; font-weight: 700; color: rgb(var(--c-heading)); line-height: 1; }
 
 .stat-panel {
-  background: rgba(255,255,255,0.9);
-  border: 1px solid rgba(27,42,74,0.08);
+  background: rgb(var(--c-surface) / 0.9);
+  border: 1px solid rgb(var(--c-ink) / 0.08);
   border-radius: 12px;
   padding: 1.25rem 1.5rem;
-  box-shadow: 0 2px 8px rgba(27,42,74,0.05);
+  box-shadow: 0 2px 8px rgb(var(--c-shadow) / 0.05);
 }
-.stat-panel-title { font-size: 13px; font-weight: 600; color: #1B2A4A; }
+.stat-panel-title { font-size: 13px; font-weight: 600; color: rgb(var(--c-heading)); }
 </style>

@@ -19,5 +19,5 @@
 
 - Mobile d'abord : chaque écran se vérifie à 375 px de large, puis sur tablette et ordinateur.
 - Contraste AA minimum, tout se fait au clavier.
-- Mode sombre disponible sur chaque écran.
+- Quatre thèmes (clair, sombre, Monokai, Dracula) sur chaque écran ; les couleurs viennent de `app/frontend/src/themes.css`, jamais en dur.
 - Un nouvel écran se maquette avant d'être codé (T26) ; la maquette validée va dans `docs/`.

@@ -1,21 +1,21 @@
 <template>
   <div class="max-w-2xl mx-auto px-6 py-10">
 
-    <h1 class="font-display font-bold text-2xl mb-8" style="color: #1B2A4A;">Mon profil</h1>
+    <h1 class="font-display font-bold text-2xl mb-8" style="color: rgb(var(--c-heading));">Mon profil</h1>
 
     <!-- Infos compte -->
     <div class="card mb-6">
-      <h2 class="font-semibold text-base mb-4" style="color: #1B2A4A;">Informations</h2>
+      <h2 class="font-semibold text-base mb-4" style="color: rgb(var(--c-heading));">Informations</h2>
       <div class="space-y-3 text-sm">
         <div class="flex justify-between items-center">
-          <span style="color: #9CA3AF;">Email</span>
-          <span class="font-medium" style="color: #374151;">{{ user?.email }}</span>
+          <span style="color: rgb(var(--c-muted));">Email</span>
+          <span class="font-medium" style="color: rgb(var(--c-text));">{{ user?.email }}</span>
         </div>
         <div class="flex justify-between items-center">
-          <span style="color: #9CA3AF;">Rôle</span>
+          <span style="color: rgb(var(--c-muted));">Rôle</span>
           <span
             class="text-xs px-2 py-0.5 rounded-full font-medium"
-            :style="user?.role === 'admin' ? 'background:#FEF3C7;color:#D97706;' : 'background:#EFF6FF;color:#3B82F6;'"
+            :style="user?.role === 'admin' ? 'background:rgb(var(--c-warning) / .16);color:rgb(var(--c-warning));' : 'background:rgb(var(--c-info) / .12);color:rgb(var(--c-info));'"
           >{{ user?.role }}</span>
         </div>
       </div>
@@ -23,7 +23,7 @@
 
     <!-- Changer le nom d'utilisateur -->
     <div class="card mb-6">
-      <h2 class="font-semibold text-base mb-4" style="color: #1B2A4A;">Nom d'utilisateur</h2>
+      <h2 class="font-semibold text-base mb-4" style="color: rgb(var(--c-heading));">Nom d'utilisateur</h2>
       <div class="flex gap-3">
         <input
           v-model="newUsername"
@@ -41,7 +41,7 @@
 
     <!-- Changer le mot de passe -->
     <div class="card">
-      <h2 class="font-semibold text-base mb-4" style="color: #1B2A4A;">Changer le mot de passe</h2>
+      <h2 class="font-semibold text-base mb-4" style="color: rgb(var(--c-heading));">Changer le mot de passe</h2>
       <div class="space-y-3">
         <div>
           <label class="label">Mot de passe actuel</label>
@@ -139,10 +139,10 @@ async function savePassword() {
 
 <style scoped>
 .card {
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(27, 42, 74, 0.08);
+  background: rgb(var(--c-surface) / 0.88);
+  border: 1px solid rgb(var(--c-ink) / 0.08);
   border-radius: 14px;
   padding: 1.5rem;
-  box-shadow: 0 2px 12px rgba(27, 42, 74, 0.06);
+  box-shadow: 0 2px 12px rgb(var(--c-shadow) / 0.06);
 }
 </style>
