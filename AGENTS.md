@@ -7,6 +7,11 @@ Ce fichier s'adresse aux agents (Claude Code, Codex, Copilot…) et aux humains.
 | Besoin | Où |
 |---|---|
 | Ce qu'il faut faire, pour quand, qui | `projet/plan.toml`, source unique ; lecture rapide : `python3 scripts/plan.py prochain` |
+| Le périmètre et les priorités (Must, Should…) | `SPEC.md` ; le cap : `ROADMAP.md` |
+| La sécurité, les limites connues | `SECURITY.md` |
+| Le vocabulaire | `DOMAIN.md` |
+| La carte du code, la configuration | `ARCHITECTURE.md` |
+| Pourquoi un choix, qui décide | `docs/decisions/`, `docs/gouvernance/` ; index complet : `docs/README.md` |
 | Ce que l'école exige | `projet/consignes/README.md` (synthèse) ; les PDF originaux restent hors dépôt |
 | Le produit (vision, PRD, charte) | `docs/produit/` |
 | L'architecture, l'API | `docs/technique/` |
@@ -17,12 +22,12 @@ Ce fichier s'adresse aux agents (Claude Code, Codex, Copilot…) et aux humains.
 
 ## Prendre et terminer une tâche
 
-Statuts d'une tâche : `propose` (proposée, pas encore validée par l'équipe), `a-faire`, `en-cours`, `bloque`, `fait`. Un agent ne valide pas une tâche proposée et ne s'attribue pas une tâche : c'est l'équipe qui le fait.
+Statuts d'une tâche : `propose` (proposée, pas encore validée par l'équipe), `a-faire`, `en-cours`, `bloque`, `fait`. Une tâche a une `priorite` MoSCoW (`must`, `should`, `could`, `wont`, voir `SPEC.md`) et une liste `responsables`, vide ou de plusieurs personnes. Un agent ne valide pas une tâche proposée, ne change pas une priorité et ne s'attribue pas une tâche : c'est l'équipe qui le fait.
 
-1. Choisir une tâche `a-faire` dans `projet/plan.toml`, de préférence celle du prochain jalon qui vous est attribuée.
+1. Choisir une tâche `a-faire` dans `projet/plan.toml` : une `must` avant une `should`, de préférence celle du prochain jalon qui vous est attribuée.
 2. Passer son `statut` à `"en-cours"` dans la même branche que le travail.
 3. Travailler sur une branche `<type>/<tTT>-<sujet>`, par exemple `docs/t23-installation`. Types : `feat`, `fix`, `docs`, `chore`, `refactor`.
-4. Quand c'est fini : `statut = "fait"`, puis `python3 scripts/plan.py check`.
+4. Quand c'est fini : `statut = "fait"`, puis `just check`.
 5. Ouvrir une pull request dont le titre commence par l'identifiant : `T23 docs: documentation d'installation`. La CI doit être verte.
 
 Une tâche est **faite** quand son livrable existe dans le dépôt (le chemin `livrable` s'il est indiqué), qu'il a été relu par un humain de l'équipe, et que la CI passe.
@@ -41,11 +46,13 @@ Conventional Commits en français : `feat(backend): ...`, `docs(livrables): ...`
 - Ajouter des supports de cours de tiers dans `app/demo-content/` : seulement des fiches écrites par l'équipe.
 - Écrire le nom de famille d'un membre de l'équipe : prénoms uniquement.
 - Déposer quoi que ce soit dans OpenInov, ou décider à la place de l'équipe d'une question listée dans `[[decisions]]`.
-- Pousser directement sur `main` : tout passe par une pull request. Seule exception : les changements de statut, de responsable ou de jalon faits depuis le kanban du tableau de bord, qui commitent `projet/plan.toml` directement.
+- Pousser directement sur `main` : tout passe par une pull request. Seule exception : les changements de statut, de responsables, de priorité ou de jalon faits depuis le kanban du tableau de bord, qui commitent `projet/plan.toml` directement.
 
 ## Vérifier avant de proposer
 
 ```bash
-python3 scripts/plan.py check
-cd app && docker compose up --build        # l'application démarre
+just check                                 # plan, structure, documentation, construction
+just dev                                   # l'application démarre
 ```
+
+Sans `just` : `python3 scripts/plan.py check`, `python3 scripts/check-depot.py`, puis `cd app && docker compose up --build`.

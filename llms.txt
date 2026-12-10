@@ -1,0 +1,19 @@
+# Babbus
+
+Plateforme EdTech de partage de fiches de connaissances, « Wikipedia rencontre Notion ». Projet EPSI M2B2 2026-27, version finale au Forum de l'Innovation du 23/06/2027. Backend FastAPI (Python 3.11) et PostgreSQL 16, frontend Vue 3, Vite et Tailwind, Docker Compose, Caddy.
+
+## Documents d'entrée
+- `README.md` : présentation et organisation du dépôt.
+- `AGENTS.md` : règles des agents, prise de tâche, interdits.
+- `projet/plan.toml` : jalons, tâches, responsables, priorités, décisions. Source unique du suivi.
+- `SPEC.md` : stories MoSCoW et invariants. Fait foi pour le code.
+- `ROADMAP.md` : phases et décisions en attente.
+- `ARCHITECTURE.md` : carte du code et configuration.
+- `SECURITY.md` : surface, défenses, limites connues.
+- `DOMAIN.md` : vocabulaire.
+- `docs/README.md` : qui lit quoi dans la documentation.
+
+## Commandes
+- `just check` : plan, documentation et construction, avant chaque push.
+- `python3 scripts/plan.py prochain` : le prochain jalon et ses tâches ouvertes.
+- `cd app && docker compose up --build` : l'application en local.

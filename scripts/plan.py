@@ -4,7 +4,7 @@
 Usage :
   python3 scripts/plan.py check                      valide le plan (code 1 si erreur)
   python3 scripts/plan.py export [SORTIE]            ecrit le JSON du tableau de bord
-  python3 scripts/plan.py taches [--qui ID] [--jalon ID] [--lot L] [--statut S] [--ouvertes]
+  python3 scripts/plan.py taches [--qui ID] [--jalon ID] [--lot L] [--statut S] [--priorite P] [--ouvertes]
   python3 scripts/plan.py prochain                   prochain jalon et ses taches ouvertes
 
 Bibliotheque standard uniquement (Python 3.11+).
@@ -24,6 +24,7 @@ SORTIE = RACINE / "docs" / "tableau-de-bord" / "data.json"
 STATUTS = {"propose", "a-faire", "en-cours", "bloque", "fait"}
 LOTS = {"gestion", "cdc", "produit", "qualite", "exploitation", "docs", "forum", "depot"}
 STATUTS_DECISION = {"ouverte", "tranchee"}
+PRIORITES = {"must", "should", "could", "wont"}
 
 
 def charger() -> dict:
@@ -53,8 +54,19 @@ def verifier(plan: dict) -> list[str]:
                 erreurs.append(f"tache {tid} : champ {champ} manquant")
         if t.get("jalon") and t["jalon"] not in jalons:
             erreurs.append(f"tache {tid} : jalon inconnu {t['jalon']!r}")
-        if t.get("responsable") and t["responsable"] not in membres:
-            erreurs.append(f"tache {tid} : responsable inconnu {t['responsable']!r}")
+        if "responsable" in t:
+            erreurs.append(f"tache {tid} : `responsable` remplace par la liste `responsables`")
+        resp = t.get("responsables", [])
+        if not isinstance(resp, list):
+            erreurs.append(f"tache {tid} : `responsables` doit etre une liste")
+        else:
+            for r in resp:
+                if r not in membres:
+                    erreurs.append(f"tache {tid} : responsable inconnu {r!r}")
+            if len(set(resp)) != len(resp):
+                erreurs.append(f"tache {tid} : responsable en double")
+        if t.get("priorite") not in PRIORITES:
+            erreurs.append(f"tache {tid} : priorite {t.get('priorite')!r} hors de {sorted(PRIORITES)}")
         if t.get("statut") and t["statut"] not in STATUTS:
             erreurs.append(f"tache {tid} : statut {t['statut']!r} hors de {sorted(STATUTS)}")
         if t.get("lot") and t["lot"] not in LOTS:
@@ -78,7 +90,7 @@ def echeance(tache: dict, jalons: dict) -> str:
 
 def exporter(plan: dict) -> dict:
     jalons = {j["id"]: j for j in plan["jalons"]}
-    taches = [dict(t, echeance=echeance(t, jalons)) for t in plan["taches"]]
+    taches = [dict(t, echeance=echeance(t, jalons), responsables=t.get("responsables", [])) for t in plan["taches"]]
     return {
         "genere_le": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
         "projet": plan["projet"],
@@ -92,8 +104,8 @@ def exporter(plan: dict) -> dict:
 
 def afficher(taches: list[dict]) -> None:
     for t in taches:
-        qui = t.get("responsable") or "personne"
-        print(f"{t['id']}  {t['statut']:<8}  {t.get('lot', ''):<12}  {t['jalon']:<3}  {t['echeance']}  {qui:<8}  {t['titre']}")
+        qui = ",".join(t.get("responsables", [])) or "personne"
+        print(f"{t['id']}  {t['statut']:<8}  {t['priorite']:<6}  {t.get('lot', ''):<12}  {t['jalon']:<3}  {t['echeance']}  {qui:<14}  {t['titre']}")
 
 
 def main() -> int:
@@ -103,7 +115,8 @@ def main() -> int:
     ex = sub.add_parser("export")
     ex.add_argument("sortie", nargs="?", default=str(SORTIE))
     ta = sub.add_parser("taches")
-    ta.add_argument("--qui")
+    ta.add_argument("--qui", help="id d'equipe, ou \"\" pour les taches non attribuees")
+    ta.add_argument("--priorite", choices=sorted(PRIORITES))
     ta.add_argument("--jalon")
     ta.add_argument("--statut", choices=sorted(STATUTS))
     ta.add_argument("--lot", choices=sorted(LOTS))
@@ -131,7 +144,9 @@ def main() -> int:
     taches = data["taches"]
     if args.cmd == "taches":
         if args.qui is not None:
-            taches = [t for t in taches if t.get("responsable", "") == args.qui]
+            taches = [t for t in taches if (args.qui in t["responsables"] if args.qui else not t["responsables"])]
+        if args.priorite:
+            taches = [t for t in taches if t["priorite"] == args.priorite]
         if args.jalon:
             taches = [t for t in taches if t["jalon"] == args.jalon]
         if args.lot:

@@ -4,6 +4,9 @@ site_url: https://pablocio.github.io/babus/
 repo_url: https://github.com/PabloCio/babus
 edit_uri: edit/main/docs/
 docs_dir: docs
+# docs/README.md est l'index du dépôt sur GitHub ; le site a docs/index.md.
+exclude_docs: |
+  /README.md
 
 theme:
   name: material
@@ -44,6 +47,14 @@ validation:
 nav:
   - Accueil: index.md
   - Tableau de bord: tableau-de-bord/index.html
+  - Projet:
+      - Contexte: contexte/README.md
+      - Gouvernance: gouvernance/README.md
+      - Décisions: decisions/README.md
+      - ADR 001, GitHub: decisions/001-github-depot-unique.md
+      - Comptes rendus: sessions/README.md
+      - Preuves de recette: validation/README.md
+      - Structure du dépôt: template-depot.md
   - Produit:
       - Vision: produit/vision.md
       - PRD: produit/prd.md
