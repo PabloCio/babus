@@ -20,6 +20,7 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-docs.txt
       - run: python3 scripts/plan.py check
+      - run: python3 scripts/check-depot.py
       - run: pip install -r requirements-docs.txt
       - run: python3 scripts/plan.py export && mkdocs build
 

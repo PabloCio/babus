@@ -11,10 +11,11 @@ Projet du Cycle d'Innovation Digitale de l'EPSI Montpellier (promotion 2427, sou
 
 | Dossier | Contenu |
 |---|---|
+| Racine | Les points d'entrée : [`SPEC.md`](SPEC.md) (périmètre et priorités), [`ROADMAP.md`](ROADMAP.md), [`PRODUCT.md`](PRODUCT.md), [`ARCHITECTURE.md`](ARCHITECTURE.md), [`DOMAIN.md`](DOMAIN.md), [`DESIGN.md`](DESIGN.md), [`SECURITY.md`](SECURITY.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CHANGELOG.md`](CHANGELOG.md) |
 | [`app/`](app/) | L'application : `backend/` (FastAPI), `frontend/` (Vue 3), `compose.yaml`, contenu de démo |
-| [`docs/`](docs/) | La documentation, publiée sur GitHub Pages, dont les livrables écrits (`docs/livrables/`) |
+| [`docs/`](docs/README.md) | La documentation, publiée sur GitHub Pages : livrables écrits, décisions (ADR), gouvernance, comptes rendus, preuves de recette. Index : [`docs/README.md`](docs/README.md) |
 | [`projet/`](projet/) | La gestion du projet : `plan.toml` (source unique du suivi), consignes, Scrum, livrables non écrits (logo, affiche) |
-| [`scripts/`](scripts/) | Outils du dépôt : `plan.py` lit, valide et exporte le plan |
+| [`scripts/`](scripts/) | Outils du dépôt : `plan.py` lit, valide et exporte le plan ; `check-depot.py` vérifie la structure et les liens |
 | [`.github/`](.github/) | Intégration continue et publication du site |
 
 ## Démarrer
@@ -27,17 +28,19 @@ Frontend sur http://localhost:5173, API sur http://localhost:8000/docs. Détails
 
 ## Suivre et faire avancer le projet
 
-Tout le suivi tient dans [`projet/plan.toml`](projet/plan.toml) : jalons, tâches, responsables, rendus, décisions. Le tableau de bord l'affiche en kanban, et un membre connecté peut y déplacer les cartes ou changer le responsable : chaque modification devient un commit sur ce fichier.
+Tout le suivi tient dans [`projet/plan.toml`](projet/plan.toml) : jalons, tâches, responsables, priorités, rendus, décisions. Le tableau de bord l'affiche en kanban, et un membre connecté peut y déplacer les cartes, y attribuer une tâche à une ou plusieurs personnes, ou changer sa priorité : chaque modification devient un commit sur ce fichier.
 
 ```bash
 python3 scripts/plan.py prochain              # le prochain jalon et ce qui reste à faire
 python3 scripts/plan.py taches --qui jeremy   # les tâches d'une personne
 python3 scripts/plan.py taches --statut propose --lot cdc   # les tâches du CDC à valider
-python3 scripts/plan.py check                 # valider le plan après une modification
+python3 scripts/plan.py taches --priorite must --ouvertes   # l'indispensable qui reste
+just check                                    # tout vérifier avant de pousser
 ```
 
-Règles de contribution, pour les humains comme pour les agents : [`AGENTS.md`](AGENTS.md).
+Règles de contribution : [`CONTRIBUTING.md`](CONTRIBUTING.md) ; règles des agents : [`AGENTS.md`](AGENTS.md).
 
 ## Équipe
 
-Pablo (Scrum Master, backend, infra), Jérémy (frontend, UI/UX), Adil (infra, déploiement), Khalid (infra), Rayane.
+Innov-Leads (M2) : Pablo (Scrum Master, backend, infra), Jérémy (frontend, UI/UX), Adil (infra, déploiement), Khalid (infra).
+Innov-Member (B2) : Rayane, en stage du 14/12/2026 au 26/02/2027.
