@@ -115,8 +115,9 @@ En local, `compose.yaml` crée cinq comptes de démo avec le mot de passe `demo-
 |----------|--------|-------------|
 | `DATABASE_URL` | — | URL PostgreSQL |
 | `UPLOADS_DIR` | `/uploads` | Dossier de stockage des fichiers |
-| `ALLOWED_ORIGINS` | `*` | Origines CORS autorisées (séparées par virgules en prod) |
-| `SECRET_KEY` | (voir auth.py) | Clé de signature JWT |
+| `APP_ENV` | vide (production) | `development` autorise la clé et les origines par défaut |
+| `ALLOWED_ORIGINS` | `*` en développement | Origines CORS ; obligatoire en production, `*` refusé |
+| `SECRET_KEY` | clé de test en développement | Signature des JWT ; en production, 32 caractères minimum |
 | `DEMO_PASSWORD` | vide | Mot de passe des comptes de démo ; vide = aucun compte créé |
 
 ---

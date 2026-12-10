@@ -24,6 +24,7 @@ services:
       - "8000:8000"
     environment:
       DATABASE_URL: postgresql://babus:babus@db:5432/babus
+      APP_ENV: development   # dev uniquement : autorise la clé et les origines par défaut
       UPLOADS_DIR: /uploads
       ALLOWED_ORIGINS: "http://localhost:5173"
       DEMO_PASSWORD: "demo-local"   # dev uniquement

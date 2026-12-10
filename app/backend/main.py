@@ -9,6 +9,7 @@ from sqlalchemy import text
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
+from app.config import ALLOWED_ORIGINS
 from app.database import Base, SessionLocal, engine
 from app.routers import fiches, search, auth, favoris, comments, admin, reports
 from app.models import User, Fiche, Comment, Like
@@ -349,12 +350,9 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="BABUS API", version="1.0.0", lifespan=lifespan)
 
-_raw_origins = os.getenv("ALLOWED_ORIGINS", "*")
-_allowed_origins = ["*"] if _raw_origins == "*" else [o.strip() for o in _raw_origins.split(",")]
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=_allowed_origins,
+    allow_origins=ALLOWED_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
     expose_headers=["X-Total-Count"],
