@@ -337,6 +337,20 @@ Supprime la fiche, son fichier, ses commentaires, ses likes et ses favoris.
 
 ---
 
+## Signalements
+
+Modération a posteriori : une fiche est publiée sans validation, puis peut être signalée.
+
+| Méthode | URL | Auth | Description |
+|---|---|---|---|
+| `POST` | `/reports/fiches/{id}` | JWT | Corps `{"motif": "…"}` (5 à 500 caractères) ; `409` si déjà signalée par ce membre |
+| `GET` | `/reports` | modérateur | Signalements ouverts |
+| `POST` | `/reports/{id}/dismiss` | modérateur | Classer sans suite |
+
+Supprimer la fiche (`DELETE /fiches/{id}`) retire aussi ses signalements.
+
+---
+
 ## Recherche
 
 ### GET `/search`

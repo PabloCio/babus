@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app.database import Base, SessionLocal, engine
-from app.routers import fiches, search, auth, favoris, comments, admin
+from app.routers import fiches, search, auth, favoris, comments, admin, reports
 from app.models import User, Fiche, Comment, Like
 from app.auth import hash_password
 
@@ -370,6 +370,7 @@ app.include_router(auth.router)
 app.include_router(favoris.router)
 app.include_router(comments.router)
 app.include_router(admin.router)
+app.include_router(reports.router)
 
 
 @app.get("/")

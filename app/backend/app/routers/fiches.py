@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import text, func
 
 from app.database import get_db
-from app.models import Comment, Fiche, FavoriDossierFiche, Like, User
+from app.models import Comment, Fiche, FavoriDossierFiche, Like, Report, User
 from app.schemas import FicheOut, FichePatch
 from app.auth import get_current_contributor, get_current_user, has_role
 
@@ -217,7 +217,7 @@ def patch_fiche(fiche_id: int, body: FichePatch, db: Session = Depends(get_db),
 def delete_fiche(fiche_id: int, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     fiche = _get_editable(fiche_id, user, db)
     # Les tables liées n'ont pas de suppression en cascade : on les vide d'abord.
-    for model in (FavoriDossierFiche, Comment, Like):
+    for model in (FavoriDossierFiche, Comment, Like, Report):
         db.query(model).filter(model.fiche_id == fiche_id).delete()
     filepath = os.path.join(UPLOADS_DIR, fiche.filename)
     db.delete(fiche)

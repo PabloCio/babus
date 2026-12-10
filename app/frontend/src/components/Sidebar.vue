@@ -69,6 +69,14 @@
         <span class="sb-label">Tags</span>
       </RouterLink>
 
+      <!-- Modération — modérateurs et admins -->
+      <RouterLink v-if="canModerate" to="/moderation" class="sidebar-item" title="Modération" active-class="sidebar-item-active">
+        <svg class="nav-icon flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 21V5a1 1 0 011-1h11l-2 4 2 4H4"/>
+        </svg>
+        <span class="sb-label">Modération</span>
+      </RouterLink>
+
       <!-- Admin — admin uniquement -->
       <RouterLink v-if="isAdmin" to="/admin" class="sidebar-item" title="Admin" active-class="sidebar-item-active">
         <svg class="nav-icon flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
@@ -245,7 +253,7 @@ import { useTheme, THEMES } from '../composables/useTheme'
 import { useHistory } from '../composables/useHistory'
 
 const { isOpen, toggle } = useSidebar()
-const { isAuthenticated, isAdmin, canContribute, user, authHeaders, logout } = useAuth()
+const { isAuthenticated, isAdmin, canContribute, canModerate, user, authHeaders, logout } = useAuth()
 const toast = useToast()
 const router = useRouter()
 const { theme, setTheme } = useTheme()

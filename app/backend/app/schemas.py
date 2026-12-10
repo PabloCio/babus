@@ -148,3 +148,23 @@ class LikeOut(BaseModel):
     fiche_id: int
     liked: bool
     like_count: int
+
+
+# ── Signalements ─────────────────────────────────────────────────────────────
+
+class ReportCreate(BaseModel):
+    motif: str = Field(min_length=5, max_length=500)
+
+    @field_validator("motif", mode="before")
+    @classmethod
+    def strip_motif(cls, v):
+        return v.strip() if isinstance(v, str) else v
+
+
+class ReportOut(BaseModel):
+    id: int
+    fiche_id: int
+    fiche_titre: str
+    username: str
+    motif: str
+    created_at: datetime
