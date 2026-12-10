@@ -1,30 +1,25 @@
 <template>
-  <!-- Bouton flèche — seul et unique contrôle -->
-  <button
-    @click="toggle"
-    class="arrow-btn fixed top-1/2 -translate-y-1/2 z-[60] flex items-center justify-center rounded-full transition-all duration-[250ms] ease-out"
-    :class="isOpen ? 'w-8 h-8' : 'w-6 h-6'"
-    :style="{ left: isOpen ? '292px' : '40px' }"
-    aria-label="Ouvrir/Fermer le menu"
-  >
-    <svg
-      class="arrow-icon w-4 h-4 transition-transform duration-[250ms]"
-      :class="isOpen ? 'rotate-180' : ''"
-      fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
-    >
-      <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/>
-    </svg>
-  </button>
-
-  <!-- Panneau glassmorphism -->
   <!-- Pliée : rail d'icônes ; dépliée : panneau complet -->
   <div class="sidebar-panel fixed left-0 top-0 h-full z-50 flex flex-col"
        :class="isOpen ? 'w-[284px]' : 'w-[52px] is-collapsed'">
 
-    <!-- Header -->
-    <div class="sidebar-header pt-8 pb-6">
-      <span class="font-display font-bold tracking-wide" style="font-size: 22px; color: #1B2A4A;">B<span class="sb-label">ABUS</span></span>
-      <p class="sb-label mt-1 italic" style="font-size: 13px; color: #6B7280;">Base de connaissances</p>
+    <!-- Header : le bouton menu est le seul contrôle pour plier / déplier -->
+    <div class="sidebar-header pt-6 pb-4">
+      <div class="flex items-center gap-4">
+        <button
+          @click="toggle"
+          class="menu-btn flex-shrink-0"
+          :title="isOpen ? 'Plier le menu' : 'Déplier le menu'"
+          :aria-label="isOpen ? 'Plier le menu' : 'Déplier le menu'"
+          :aria-expanded="isOpen"
+        >
+          <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <span class="sb-label font-display font-bold tracking-wide" style="font-size: 22px; color: #1B2A4A;">BABUS</span>
+      </div>
+      <p class="sb-label mt-1 italic" style="font-size: 13px; color: #6B7280; padding-left: 3.5rem;">Base de connaissances</p>
     </div>
 
     <div class="separator mx-2" />
@@ -324,19 +319,16 @@ function handleLogout() {
 
 /* Même mise en page pliée ou dépliée : les icônes ne bougent pas,
    seule la largeur change et les libellés apparaissent en fondu. */
-.sidebar-header { padding-left: 18px; }
+.sidebar-header,
 .sidebar-nav,
 .sidebar-footer { padding-left: 0.375rem; padding-right: 0.375rem; }
 .sb-label { transition: opacity 200ms ease-out; }
 .is-collapsed .sb-label { opacity: 0; pointer-events: none; }
 
-.arrow-btn {
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(27, 42, 74, 0.12);
-  box-shadow: 2px 0 10px rgba(27, 42, 74, 0.1);
-}
-.arrow-icon { color: #1B2A4A; }
-.arrow-btn:hover .arrow-icon { color: #E07840; }
+.menu-btn { padding: 0.625rem; border-radius: 0.625rem; transition: background 150ms ease; }
+.menu-btn:hover { background: rgba(224, 120, 64, 0.08); }
+.menu-btn .nav-icon { color: #1B2A4A; }
+.menu-btn:hover .nav-icon { color: #E07840; }
 
 .separator { height: 1px; background: rgba(0, 0, 0, 0.06); }
 .nav-icon { width: 20px; height: 20px; color: #4AADCE; }
@@ -424,11 +416,8 @@ function handleLogout() {
   box-shadow: 8px 0 32px rgba(0, 0, 0, 0.35);
   border-right-color: rgba(255, 255, 255, 0.06);
 }
-.dark .arrow-btn {
-  background: rgba(15, 23, 42, 0.95);
-  border-color: rgba(255, 255, 255, 0.1);
-}
-.dark .arrow-icon { color: #CBD5E1; }
+.dark .menu-btn .nav-icon { color: #CBD5E1; }
+.dark .menu-btn:hover .nav-icon { color: #E07840; }
 .dark .separator { background: rgba(255, 255, 255, 0.07); }
 .dark .sidebar-item { color: #CBD5E1; }
 .dark .sidebar-item:hover { color: #E07840; }
