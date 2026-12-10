@@ -500,7 +500,7 @@ titre = "Migrations de base de données versionnées (Alembic)"
 lot = "qualite"
 jalon = "D3"
 responsables = ["adil"]
-statut = "a-faire"
+statut = "fait"
 priorite = "must"
 
 [[taches]]

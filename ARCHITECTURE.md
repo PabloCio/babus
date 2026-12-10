@@ -12,7 +12,8 @@ navigateur ──HTTPS──> Caddy ──> frontend (Vue 3, fichiers statiques)
 
 | Chemin | Rôle |
 |---|---|
-| `app/backend/main.py` | démarrage, CORS, migrations « maison », comptes de démo |
+| `app/backend/main.py` | démarrage, CORS, application des migrations, comptes de démo |
+| `app/backend/migrations/` | versions du schéma de la base (Alembic) |
 | `app/backend/app/routers/` | routes de l'API : `auth`, `fiches`, `comments`, `favoris`… |
 | `app/backend/app/models.py`, `schemas.py` | tables SQLAlchemy, validation Pydantic |
 | `app/backend/app/auth.py`, `captcha.py`, `ratelimit.py` | JWT et bcrypt, captcha, limiteur de tentatives |

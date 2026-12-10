@@ -173,7 +173,7 @@ Légende : ✅ livré · 🟡 partiel/prévu · ❌ hors périmètre du jalon ·
 | Fonctionnalité | Statut | Où |
 |---|:---:|---|
 | Environnement Docker Compose complet (`db` + `backend` + `frontend`) | ✅ | [compose.yaml](https://github.com/PabloCio/babus/blob/main/app/compose.yaml) |
-| Création auto du schéma + micro-migrations au démarrage | 🟡 | [main.py](https://github.com/PabloCio/babus/blob/main/app/backend/main.py) — `ALTER TABLE … IF NOT EXISTS` (pas d'Alembic) |
+| Migrations versionnées du schéma, appliquées au démarrage | ✅ | [migrations/](https://github.com/PabloCio/babus/tree/main/app/backend/migrations) (Alembic) |
 | Documentation API auto (Swagger `/docs`) | ✅ | FastAPI |
 | Documentation projet (Vision, Archi, API, Onboarding, Charte) | ✅ | [Docs/](.) |
 | Artefacts Scrum (backlog, roadmap, DoD, sprints) | ✅ | [Scrum/](https://github.com/PabloCio/babus/tree/main/projet/scrum) |

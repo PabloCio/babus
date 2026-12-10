@@ -1,5 +1,5 @@
 import datetime
-from sqlalchemy import Column, Integer, String, Text, DateTime, ForeignKey, Boolean
+from sqlalchemy import Column, Integer, String, Text, DateTime, ForeignKey, Boolean, Index
 # ARRAY dialecte PostgreSQL : indispensable pour .contains()/.overlap()
 # (le type ARRAY générique de SQLAlchemy ne les implémente pas → 500).
 from sqlalchemy.dialects.postgresql import ARRAY, TSVECTOR
@@ -9,6 +9,7 @@ from app.database import Base
 
 class Fiche(Base):
     __tablename__ = "fiches"
+    __table_args__ = (Index("idx_fiches_search_vector", "search_vector", postgresql_using="gin"),)
 
     id = Column(Integer, primary_key=True, index=True)
     titre = Column(String(255), nullable=False)
@@ -38,7 +39,7 @@ class User(Base):
     username = Column(String(100), unique=True, nullable=False, index=True)
     email = Column(String(255), unique=True, nullable=False, index=True)
     hashed_password = Column(String(255), nullable=False)
-    role = Column(String(20), nullable=False, default="contributeur")
+    role = Column(String(20), nullable=False, default="contributeur", server_default="contributeur")
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
 
     dossiers = relationship("FavoriDossier", back_populates="user", cascade="all, delete-orphan")
@@ -83,6 +84,7 @@ class Comment(Base):
 
 class Like(Base):
     __tablename__ = "likes"
+    __table_args__ = (Index("uq_likes_fiche_user", "fiche_id", "user_id", unique=True),)
 
     id = Column(Integer, primary_key=True, index=True)
     fiche_id = Column(Integer, ForeignKey("fiches.id"), nullable=False)
