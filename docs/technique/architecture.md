@@ -147,6 +147,8 @@ Au lancement, `main.py` scanne le dossier `/uploads` et importe automatiquement 
 
 ### 2.3 Base de Données — PostgreSQL 16
 
+**Table `reports` :** signalements (`fiche_id`, `user_id`, `motif`, `created_at`, `resolved_at`).
+
 **Table `fiches` :**
 
 ```sql

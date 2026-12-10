@@ -61,3 +61,9 @@ def get_current_admin(user: User = Depends(get_current_user)) -> User:
     if user.role != "admin":
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Accès réservé aux administrateurs")
     return user
+
+
+def get_current_moderator(user: User = Depends(get_current_user)) -> User:
+    if not has_role(user, "moderateur"):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Accès réservé aux modérateurs")
+    return user

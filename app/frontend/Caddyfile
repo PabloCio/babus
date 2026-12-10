@@ -11,7 +11,7 @@
 	}
 
 	@api {
-		path /auth* /fiches* /search* /favoris* /admin* /uploads* /docs /redoc /openapi.json
+		path /auth* /fiches* /search* /favoris* /admin* /reports* /uploads* /docs /redoc /openapi.json
 	}
 	handle @api {
 		reverse_proxy backend:8000

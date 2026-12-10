@@ -12,6 +12,7 @@ export default defineConfig({
             '/uploads': { target: 'http://backend:8000', changeOrigin: true },
             '/auth':    { target: 'http://backend:8000', changeOrigin: true },
             '/favoris': { target: 'http://backend:8000', changeOrigin: true },
+            '/reports': { target: 'http://backend:8000', changeOrigin: true },
             '/admin':   { target: 'http://backend:8000', changeOrigin: true },
         },
     },

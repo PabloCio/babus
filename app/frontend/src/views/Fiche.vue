@@ -46,6 +46,14 @@
               </button>
             </template>
 
+            <!-- Signaler : tout membre, sauf sur sa propre fiche -->
+            <button v-if="isAuthenticated && fiche.user_id !== user?.id" @click="signaler" class="fav-btn" title="Signaler la fiche">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 21V5a1 1 0 011-1h11l-2 4 2 4H4"/>
+              </svg>
+              <span class="text-xs font-medium">Signaler</span>
+            </button>
+
             <!-- Bouton Ajouter aux favoris — connecté uniquement -->
             <div v-if="isAuthenticated" class="relative" ref="favMenuRef">
               <button
@@ -360,6 +368,21 @@ async function ajouterAuDossier(dossierId) {
   }
   ajoutConfirm.value = true
   setTimeout(() => { ajoutConfirm.value = false }, 2500)
+}
+
+// ── Signalement ────────────────────────────────────────────────────────────
+async function signaler() {
+  const motif = prompt('Pourquoi signaler cette fiche ? (5 à 500 caractères)')?.trim()
+  if (!motif) return
+  if (motif.length < 5 || motif.length > 500) return toast.error('Le motif doit faire entre 5 et 500 caractères')
+  const res = await fetch(`/reports/fiches/${fiche.value.id}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...authHeaders() },
+    body: JSON.stringify({ motif }),
+  })
+  if (res.ok) toast.success('Signalement envoyé aux modérateurs')
+  else if (res.status === 409) toast.error('Tu as déjà signalé cette fiche')
+  else toast.error('Impossible d\'envoyer le signalement')
 }
 
 // ── Similaires ─────────────────────────────────────────────────────────────

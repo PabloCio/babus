@@ -87,3 +87,18 @@ class Like(Base):
     id = Column(Integer, primary_key=True, index=True)
     fiche_id = Column(Integer, ForeignKey("fiches.id"), nullable=False)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+
+
+class Report(Base):
+    """Signalement d'une fiche par un membre, traité après publication par un modérateur."""
+    __tablename__ = "reports"
+
+    id = Column(Integer, primary_key=True, index=True)
+    fiche_id = Column(Integer, ForeignKey("fiches.id"), nullable=False, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    motif = Column(Text, nullable=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+    resolved_at = Column(DateTime, nullable=True)  # vide tant que le signalement est ouvert
+
+    fiche = relationship("Fiche")
+    user = relationship("User")
