@@ -12,7 +12,7 @@ Les mots du projet, à employer tels quels dans le code, l'interface et les docu
 | tag | mot-clé libre posé sur une fiche |
 | dossier | ensemble de fiches favorites d'un membre, privé ou partagé par lien |
 | visiteur | personne sans compte : lit et cherche |
-| lecteur, contributeur, modérateur, admin | les rôles cibles (S11) ; le POC n'a que `standard` et `admin` |
+| lecteur, contributeur, modérateur, admin | les rôles (S11), du moins au plus permissif ; un nouveau compte est contributeur |
 | signalement | alerte d'un membre sur une fiche ; traitée par un modérateur après publication |
 | vote | note de 1 à 5 étoiles d'un membre sur une fiche |
 | Premium, Campus | offres payantes : outils de révision ; licence pour un établissement |

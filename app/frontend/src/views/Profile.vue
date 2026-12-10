@@ -16,7 +16,7 @@
           <span
             class="text-xs px-2 py-0.5 rounded-full font-medium"
             :style="user?.role === 'admin' ? 'background:rgb(var(--c-warning) / .16);color:rgb(var(--c-warning));' : 'background:rgb(var(--c-info) / .12);color:rgb(var(--c-info));'"
-          >{{ user?.role }}</span>
+          >{{ ROLE_LABELS[user?.role] }}</span>
         </div>
       </div>
     </div>
@@ -70,7 +70,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { useAuth } from '../composables/useAuth'
+import { useAuth, ROLE_LABELS } from '../composables/useAuth'
 import { useToast } from '../composables/useToast'
 
 const { user, authHeaders } = useAuth()

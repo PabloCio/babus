@@ -1,9 +1,11 @@
-from fastapi import APIRouter, Depends
+from typing import List
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 
 from app.database import get_db
 from app.models import Fiche, User, Comment, Like
+from app.schemas import RoleUpdate, UserOut
 from app.auth import get_current_admin
 
 router = APIRouter(prefix="/admin", tags=["admin"])
@@ -40,3 +42,23 @@ def get_stats(db: Session = Depends(get_db), _=Depends(get_current_admin)):
         "by_type": by_type,
         "top_fiches": [{"id": r.id, "titre": r.titre, "likes": r.likes} for r in top_fiches],
     }
+
+
+@router.get("/users", response_model=List[UserOut])
+def list_users(db: Session = Depends(get_db), _=Depends(get_current_admin)):
+    return db.query(User).order_by(User.username).all()
+
+
+@router.patch("/users/{user_id}/role", response_model=UserOut)
+def set_role(user_id: int, body: RoleUpdate, db: Session = Depends(get_db),
+             admin: User = Depends(get_current_admin)):
+    # Interdit sur soi-même : il reste ainsi toujours au moins un administrateur.
+    if user_id == admin.id:
+        raise HTTPException(status_code=400, detail="Impossible de modifier ton propre rôle")
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="Utilisateur non trouvé")
+    user.role = body.role
+    db.commit()
+    db.refresh(user)
+    return user

@@ -9,8 +9,8 @@ const router = createRouter({
     routes: [
         { path: '/',          component: () => import('./views/Home.vue') },
         { path: '/recherche', component: () => import('./views/Search.vue') },
-        { path: '/upload',    component: () => import('./views/Upload.vue'), meta: { requiresAuth: true } },
-        { path: '/creer',     component: () => import('./views/CreateFiche.vue'), meta: { requiresAuth: true } },
+        { path: '/upload',    component: () => import('./views/Upload.vue'), meta: { requiresContributor: true } },
+        { path: '/creer',     component: () => import('./views/CreateFiche.vue'), meta: { requiresContributor: true } },
         { path: '/mes-fiches', component: () => import('./views/MesFiches.vue'), meta: { requiresAuth: true } },
         { path: '/tags',      component: () => import('./views/Tags.vue') },
         { path: '/fiche/:id', component: () => import('./views/Fiche.vue') },
@@ -24,12 +24,15 @@ const router = createRouter({
     ],
 })
 
-// Pages réservées aux membres : un visiteur est envoyé vers la connexion
-const { isAuthenticated } = useAuth()
-router.beforeEach((to) => {
-    if (to.meta.requiresAuth && !isAuthenticated.value) {
-        return { path: '/login', query: { redirect: to.fullPath } }
-    }
+// Pages réservées : un visiteur va à la connexion, un lecteur revient à l'accueil
+const { isAuthenticated, canContribute, user, checkAuth } = useAuth()
+router.beforeEach(async (to) => {
+    const { requiresAuth, requiresContributor } = to.meta
+    if (!requiresAuth && !requiresContributor) return
+    // Au chargement direct d'une page, le rôle n'est pas encore connu
+    if (isAuthenticated.value && !user.value) await checkAuth()
+    if (!isAuthenticated.value) return { path: '/login', query: { redirect: to.fullPath } }
+    if (requiresContributor && !canContribute.value) return '/'
 })
 
 createApp(App).use(router).mount('#app')

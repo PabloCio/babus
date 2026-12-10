@@ -25,8 +25,8 @@
 | `GET` | `/fiches/{id}` | — | Détail d'une fiche |
 | `POST` | `/fiches/upload` | JWT | Upload d'une nouvelle fiche |
 | `GET` | `/fiches/mine` | JWT | Fiches déposées par le membre connecté |
-| `PATCH` | `/fiches/{id}` | JWT, auteur ou admin | Mise à jour du titre, de la description et des tags |
-| `DELETE` | `/fiches/{id}` | JWT, auteur ou admin | Suppression d'une fiche et de son fichier |
+| `PATCH` | `/fiches/{id}` | JWT, auteur ou modérateur | Mise à jour du titre, de la description et des tags |
+| `DELETE` | `/fiches/{id}` | JWT, auteur ou modérateur | Suppression d'une fiche et de son fichier |
 | `GET` | `/search` | — | Recherche full-text + filtres |
 | `GET` | `/favoris` | JWT | Fiches favorites de l'utilisateur |
 | `POST` | `/favoris/{fiche_id}` | JWT | Ajouter une fiche aux favoris |
@@ -289,7 +289,7 @@ curl -X POST http://localhost:9000/fiches/upload \
 
 Met à jour les métadonnées d'une fiche. Le fichier n'est pas modifiable.
 
-**Auth :** JWT, auteur de la fiche ou administrateur  
+**Auth :** JWT, auteur de la fiche ou modérateur  
 **Content-Type :** `application/json`
 
 **Corps de la requête** (chaque champ est facultatif) :
@@ -306,7 +306,7 @@ Met à jour les métadonnées d'une fiche. Le fichier n'est pas modifiable.
 
 Supprime la fiche, son fichier, ses commentaires, ses likes et ses favoris.
 
-**Auth :** JWT, auteur de la fiche ou administrateur  
+**Auth :** JWT, auteur de la fiche ou modérateur  
 **Réponse :** `204 No Content`
 
 **Erreurs de PATCH et DELETE :**
@@ -314,8 +314,26 @@ Supprime la fiche, son fichier, ses commentaires, ses likes et ses favoris.
 | Code | Description |
 |---|---|
 | `401 Unauthorized` | Token absent ou invalide |
-| `403 Forbidden` | Ni l'auteur, ni un administrateur |
+| `403 Forbidden` | Ni l'auteur, ni un modérateur |
 | `404 Not Found` | Fiche non trouvée |
+
+---
+
+## Rôles
+
+| Rôle | Droits |
+|---|---|
+| `lecteur` | consulter, rechercher, commenter, aimer, gérer ses favoris |
+| `contributeur` (par défaut à l'inscription) | en plus : déposer des fiches, modifier et supprimer les siennes |
+| `moderateur` | en plus : modifier et supprimer toute fiche et tout commentaire |
+| `admin` | en plus : tableau de bord et attribution des rôles |
+
+`POST /fiches/upload` répond `403` à un lecteur.
+
+| Méthode | URL | Auth | Description |
+|---|---|---|---|
+| `GET` | `/admin/users` | admin | Liste des comptes et de leur rôle |
+| `PATCH` | `/admin/users/{id}/role` | admin | Corps `{"role": "moderateur"}` ; interdit sur son propre compte |
 
 ---
 
