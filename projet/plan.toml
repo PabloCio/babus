@@ -925,3 +925,9 @@ id = "Q7"
 question = "Licence du dépôt public (MIT, AGPL, CC BY-SA pour les fiches) ?"
 statut = "ouverte"
 decision = ""
+
+[[decisions]]
+id = "Q8"
+question = "Comment livrer et déployer la solution ?"
+statut = "tranchee"
+decision = "Docker Compose simple : l'archive finale est installable et testable par le jury. En local jusqu'au Forum, aucun hébergement payé pendant des mois. Pour le Forum : déploiement sur l'hébergement de notre choix, URL publique fonctionnelle (2026-12-10, ADR 002)."

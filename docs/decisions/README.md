@@ -9,5 +9,6 @@ Nom des fichiers : `NNN-sujet-court.md`.
 | ADR | Date | Décision |
 |---|---|---|
 | [001](001-github-depot-unique.md) | 10/12/2026 | GitHub remplace GitLab : un dépôt unique et public, avec son tableau de bord |
+| [002](002-docker-compose-deploiement-forum.md) | 10/12/2026 | Docker Compose simple, en local jusqu'au Forum, déploiement public pour le Forum |
 
 Les choix d'architecture du POC (monorepo, recherche PostgreSQL, FastAPI, stockage local, noms UUID) sont dans [architecture](../technique/architecture.md), section 5.
